@@ -30,7 +30,7 @@ function mount() {
 }
 
 describe("FreeRTOS motion section", () => {
-  it("shows a selectable architecture and four task cards with advanced details", () => {
+  it("shows a selectable architecture and five task cards with advanced details", () => {
     mount();
     expect(screen.getByText(/How C.U.T.Y. translates perception/)).toBeTruthy();
     expect(screen.getByText(/CMSIS-RTOS2/)).toBeTruthy();
@@ -48,8 +48,9 @@ describe("FreeRTOS motion section", () => {
     expect(communication.getAttribute("aria-pressed")).toBe("true");
     expect(
       screen.getByLabelText("Selected task details").textContent,
-    ).toContain("Implemented: portable parser");
-    expect(document.querySelectorAll(".mc-task-card")).toHaveLength(4);
+    ).toContain("V2 UART replies were received");
+    expect(document.querySelectorAll(".mc-task-card")).toHaveLength(5);
+    expect(taskCards.getByRole("button", { name: /UartTxTask/ })).toBeTruthy();
 
     fireEvent.click(screen.getByText("Future extensions"));
     expect(screen.getByText(/IMUTask · not implemented/)).toBeTruthy();
@@ -115,7 +116,9 @@ describe("FreeRTOS motion section", () => {
       fireEvent.click(screen.getByText("ES"));
       expect(screen.getByRole("button", { name: "Siguiente" })).toBeTruthy();
       expect(
-        screen.getByText(/Ruta de software integrada — falta validar calibración/),
+        screen.getByText(
+          /Ruta de software integrada — falta validar calibración/,
+        ),
       ).toBeTruthy();
       const communication = within(
         screen.getByRole("group", { name: "Tareas FreeRTOS" }),
@@ -125,5 +128,32 @@ describe("FreeRTOS motion section", () => {
     } finally {
       window.matchMedia = original;
     }
+  });
+
+  it("loads the local architecture SVG, switches language and opens the zoom dialog", () => {
+    mount();
+    const diagram = screen.getByRole("img", {
+      name: /Diagram of Raspberry Pi 5/,
+    }) as HTMLImageElement;
+    expect(diagram.getAttribute("src")).toBe(
+      "/diagrams/freertos-architecture-en.svg",
+    );
+    expect(
+      screen.getByText(/~125° observation is from bench movement/),
+    ).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "Enlarge diagram" }));
+    expect(screen.getByRole("dialog").hasAttribute("open")).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect(
+      document.querySelector(".mc-architecture-dialog")?.hasAttribute("open"),
+    ).toBe(false);
+
+    fireEvent.click(screen.getByText("ES"));
+    expect(
+      screen
+        .getByRole("img", { name: /Diagrama de Raspberry Pi 5/ })
+        .getAttribute("src"),
+    ).toBe("/diagrams/freertos-architecture-es.svg");
   });
 });
