@@ -10,6 +10,13 @@ software units, not calibrated angles.
 
 # FreeRTOS / Motion Control
 
+The web section shows a localized, corrected version of the historical diagram at
+[`docs/assets/freertos-firmware-architecture.svg`](assets/freertos-firmware-architecture.svg).
+The original came from `firmware-freertos` commit `4550d5d`; the web copies are generated
+from it by `web/scripts/prepare_freertos_architecture.py`. The old 84 MHz clock, FreeRTOS
+11.1 version, ADC battery task, TX ring and several watchdog timings were not retained:
+they do not match the CubeIDE firmware currently on `main`.
+
 ## Actual implementation boundary
 
 The portable C modules implement byte-stream framing, strict V2 command parsing, three
@@ -25,29 +32,36 @@ default, bench and calibration firmware report `none`. The handshake verifies pr
 identity, not the physical calibration or safety of the assembled robot. IMU remains an
 interface declaration; PID is not part of the fixed-base motion path.
 
-The interactive website retains its scripted architecture visualization. A separately
-configured read-only HTTP transport can display Raspberry/STM32 status and commanded
-positions; it cannot send motion commands. Physical output and loaded-profile match are
-shown as unverified until confirmed on hardware.
+The website presents a high-level Raspberry-to-servo signal path, this detailed local
+FreeRTOS diagram, the task explorer, a command-processing simulation, and the safety
+flow. The simulation does not send hardware commands. A separately configured read-only
+HTTP transport can display Raspberry/STM32 status and commanded positions; it cannot
+send motion commands. Physical output and loaded-profile match are shown as unverified
+until confirmed on hardware.
 
 ## Ownership and tasks
 
 Pi 5 retains FaceTracker, visual errors, Gemini Live, voice and behavior/planning.
-STM32 is intended to own local motion and timing. FreeRTOS scheduling separates these
-responsibilities; hardware timers, never task delays, generate PWM.
+STM32 owns local motion state and timing in the firmware. The current CubeIDE image uses
+the 16 MHz HSI clock and a 1 kHz FreeRTOS tick. Hardware timers, never task delays,
+generate PWM. Source configuration is not a measurement of runtime timing.
 
-| Task | CMSIS priority | Activation proposal | Stack budget (bytes) | Responsibility |
+| Task | Configured CMSIS priority | Activation in source | Stack allocation (bytes) | Responsibility |
 | --- | --- | --- | --- | --- |
-| CommunicationTask | AboveNormal | RX event, batch <=64 bytes then yield 1 tick | 1536 | Frame/validate input, coalesce targets, queue control events |
-| ServoControlTask | High | Poll 10 ms; trajectory update 20 ms | 1536 | Sole controller-state owner; apply events, safety and trajectory |
-| SafetyTask | High1 | Absolute 10 ms deadline | 768 | Supervision notification, no shared state writes |
-| DiagnosticsTask | Low | 200 ms / <=5 Hz | 1024 | Copy snapshots to bounded TX queue |
+| CommunicationTask | AboveNormal | RX event; batch <=64 bytes, then yield 1 tick | 1536 | Parse V2, coalesce per-axis targets and queue control events |
+| ServoControlTask | High | Poll 10 ms; trajectory step after 20 ms elapsed | 1536 | Sole controller-state owner; apply safety, FIR and bounded trajectory |
+| SafetyTask | High1 | Absolute 10 ms deadline | 768 | Monitor controller progress; stop IWDG refresh after a stall |
+| DiagnosticsTask | Low | 200 ms | 1024 | Move the latest controller snapshot to telemetry |
+| UartTxTask | BelowNormal | Poll queues every 10 ms | 768 | Sole HAL UART writer for replies and telemetry |
 | IMUTask | TBD | No task created | 0 | Future sensor interface |
 
-These are budgets, not measured execution times or proven priorities. The initial safety
-thread only requests supervision: the sole control owner enforces heartbeat and limits on
-its 10 ms poll. It is NOT an independent safety monitor if that owner stalls.
-An independently validated task-liveness watchdog is still required before physical use.
+Priority names and stack sizes above are source settings; stack high-water marks and task
+execution times have not been measured. SafetyTask checks the ServoControlTask progress
+counter every 10 ms. After 100 ms without progress, it disables bound outputs and stops
+refreshing the independently clocked IWDG; the configured reset period is approximately
+2 seconds and varies with LSI frequency. These software paths have not been validated by
+fault injection on the assembled hardware. The monitor does not prove electrical safety
+while the MCU is resetting.
 All loops block/yield; ISR work is a queue put plus optional error flag, not parsing/logging.
 No mutex is needed for the single-owner controller. Queue messages copy snapshots.
 FreeRTOS syscall-safe IRQ priority is mandatory for the RX hook.
@@ -58,7 +72,7 @@ RTOS resources:
 - Control events: 8 envelopes; targets: three one-entry mailboxes, one per joint; the latest goal wins per joint.
   Each message commands one joint; a coordinated atomic pose is not implemented.
 - Snapshot and telemetry queues: one controller snapshot each; replies: eight entries.
-- Approximate queue payload <4 KiB, four stacks 4864 B; control blocks, allocator,
+- Approximate queue payload <4 KiB, five application task stacks 5632 B; control blocks, allocator,
   idle/timer stacks, driver/DMA buffers and interrupt/main stack are additional.
 - Start with a provisional 20 KiB FreeRTOS heap only after checking the actual device RAM,
   link map and total static/dynamic budget. It is not a guaranteed fitting configuration.
@@ -69,8 +83,9 @@ RTOS resources:
   CMSIS-RTOS2 and FreeRTOS from the STM32 project sources.
 - Before scheduler start: osKernelInitialize(), cuty_rtos_create(), cuty_rtos_start().
   Board initialization configures TIM4 but leaves PB6/PB7/PB8 low, compare at zero and
-  PWM channels stopped. The physical-output compile gate remains disabled by default;
-  this application does not bind output callbacks.
+  PWM channels stopped. The default image does not bind physical output callbacks. The
+  one-channel bench image and profile image have separate compile-time gates; neither
+  turns on during boot.
 
 Communication owns the target producer; overwriting uses nonblocking Get + Put with a
 single producer and a single consumer. The consumer processes at most eight state events
@@ -83,7 +98,7 @@ resynchronize after UART framing/overrun errors. The board's HAL RX error callba
 aborts and rearms one-byte reception, and posts a fault to the safety owner.
 
 Snapshots, reply queues and telemetry use timeout zero; congestion drops records.
-The board TX task drains `cuty_take_reply` and `cuty_take_telemetry`, encodes V2
+`UartTxTask` drains `cuty_take_reply` and `cuty_take_telemetry`, encodes V2
 ACK/NACK/STATE/TELEM lines, and serializes HAL transmit calls. Malformed or overflow
 frames generate `V2,NACK,FRAME,UNKNOWN`. Diagnostics counters
 include RX fault notifications and reply/snapshot congestion; final TX-queue losses,

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowRight, ChevronDown, RotateCcw } from "lucide-react";
 import {
   motionSteps,
@@ -23,7 +23,10 @@ export default function MotionControl() {
   const [playing, setPlaying] = useState(false);
   const [selectedNode, setSelectedNode] = useState<NodeId | null>(null);
   const [selectedTask, setSelectedTask] = useState("servo");
-  const [robot, setRobot] = useState<RobotSnapshot>(() => robotTransport.getSnapshot());
+  const [robot, setRobot] = useState<RobotSnapshot>(() =>
+    robotTransport.getSnapshot(),
+  );
+  const architectureDialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => robotTransport.subscribe(setRobot), []);
 
@@ -93,59 +96,114 @@ export default function MotionControl() {
         </li>
         <li>
           <strong>CMSIS-RTOS2</strong>
-          <span>{t(bi("compiled; physical profile pending", "compilado; perfil físico pendiente"))}</span>
+          <span>
+            {t(
+              bi(
+                "compiled; physical profile pending",
+                "compilado; perfil físico pendiente",
+              ),
+            )}
+          </span>
         </li>
         <li>
           <strong>UART / PWM</strong>
-          <span>{t(bi("UART tested; integrated image pending recheck", "UART probado; falta revalidar imagen integrada"))}</span>
+          <span>
+            {t(
+              bi(
+                "UART tested; integrated image pending recheck",
+                "UART probado; falta revalidar imagen integrada",
+              ),
+            )}
+          </span>
         </li>
         <li>
           <strong>{t(bi("Physical motion", "Movimiento físico"))}</strong>
-          <span>{t(bi("integrated motion unverified", "movimiento integrado sin validar"))}</span>
+          <span>
+            {t(
+              bi(
+                "channels moved individually; integrated calibration pending",
+                "canales movidos por separado; falta calibración integrada",
+              ),
+            )}
+          </span>
         </li>
       </ul>
 
       <div className="mc-live-status" aria-live="polite">
         <strong>{t(bi("Robot status", "Estado del robot"))}</strong>
-        <span>{t(bi("Link", "Enlace"))}: {robot.connection}</span>
-        <span>{t(bi("Mode", "Modo"))}: {robot.mode}</span>
-        <span>{t(bi("Safety", "Seguridad"))}: {robot.safetyState}</span>
+        <span>
+          {t(bi("Link", "Enlace"))}: {robot.connection}
+        </span>
+        <span>
+          {t(bi("Mode", "Modo"))}: {robot.mode}
+        </span>
+        <span>
+          {t(bi("Safety", "Seguridad"))}: {robot.safetyState}
+        </span>
         {robot.connection === "offline" && (
           <span>
-            {t(bi("Last known state", "Último estado conocido"))}: {robot.lastKnownState}
+            {t(bi("Last known state", "Último estado conocido"))}:{" "}
+            {robot.lastKnownState}
           </span>
         )}
         <span>
-          {t(bi("Motion authorization", "Autorización de movimiento"))}: {robot.motionAuthorized
+          {t(bi("Motion authorization", "Autorización de movimiento"))}:{" "}
+          {robot.motionAuthorized
             ? t(bi("enabled", "habilitada"))
             : t(bi("disabled", "deshabilitada"))}
         </span>
         <span>
-          {t(bi("Controller", "Controlador"))}: {robot.controllerActive ? "ACTIVE" : "inactive"}
+          {t(bi("Controller", "Controlador"))}:{" "}
+          {robot.controllerActive ? "ACTIVE" : "inactive"}
         </span>
         <span>
-          {t(bi("Physical output", "Salida física"))}: {t(bi("unverified", "sin verificar"))}
+          {t(bi("Physical output", "Salida física"))}:{" "}
+          {t(bi("unverified", "sin verificar"))}
         </span>
         <span>
-          {t(bi("Firmware/profile match", "Coincidencia firmware/perfil"))}: {t(bi(
-            robot.firmwareProfileMatch === "matched" ? "matched" :
-              robot.firmwareProfileMatch === "mismatch" ? "mismatch" : "unverified",
-            robot.firmwareProfileMatch === "matched" ? "coincide" :
-              robot.firmwareProfileMatch === "mismatch" ? "no coincide" : "sin verificar",
-          ))}
+          {t(bi("Firmware/profile match", "Coincidencia firmware/perfil"))}:{" "}
+          {t(
+            bi(
+              robot.firmwareProfileMatch === "matched"
+                ? "matched"
+                : robot.firmwareProfileMatch === "mismatch"
+                  ? "mismatch"
+                  : "unverified",
+              robot.firmwareProfileMatch === "matched"
+                ? "coincide"
+                : robot.firmwareProfileMatch === "mismatch"
+                  ? "no coincide"
+                  : "sin verificar",
+            ),
+          )}
         </span>
         <span>
           {robot.telemetryFresh
             ? t(bi("Telemetry current", "Telemetría actual"))
-            : t(bi("Telemetry unavailable or stale", "Telemetría no disponible o vencida"))}
+            : t(
+                bi(
+                  "Telemetry unavailable or stale",
+                  "Telemetría no disponible o vencida",
+                ),
+              )}
         </span>
         <span>
           {robot.commandedMilliUnits
             ? `${robot.mode === "simulation" ? t(bi("Simulated targets", "Objetivos simulados")) : t(bi("Commanded targets", "Objetivos ordenados"))}: PAN ${robot.commandedMilliUnits.HEAD_PAN} · L ${robot.commandedMilliUnits.LEFT_ARM} · R ${robot.commandedMilliUnits.RIGHT_ARM} mU`
-            : t(bi("No commanded positions received", "Sin consignas recibidas"))}
+            : t(
+                bi(
+                  "No commanded positions received",
+                  "Sin consignas recibidas",
+                ),
+              )}
         </span>
         <small>
-          {t(bi("Commanded references only; no position sensors are installed.", "Solo referencias comandadas; no hay sensores de posición instalados."))}
+          {t(
+            bi(
+              "Commanded references only; no position sensors are installed.",
+              "Solo referencias comandadas; no hay sensores de posición instalados.",
+            ),
+          )}
         </small>
       </div>
 
@@ -220,7 +278,7 @@ export default function MotionControl() {
             lines={[
               "CommunicationTask → FreeRTOS queues (3 targets)",
               "ServoControlTask → FIR low-pass · HEAD_PAN",
-              "SafetyTask · DiagnosticsTask",
+              "SafetyTask · DiagnosticsTask · UartTxTask",
             ]}
           />
           <DiagramLink
@@ -237,8 +295,8 @@ export default function MotionControl() {
             title={t(bi("3 × MG996R", "3 × MG996R"))}
             meta={t(
               bi(
-                "J7–J9 TESTED / PROFILE OUTPUT UNVERIFIED",
-                "J7–J9 PROBADOS / SALIDA POR PERFIL SIN VALIDAR",
+                "J7–J9 BENCH MOVED / PROFILE OUTPUT UNVERIFIED",
+                "J7–J9 MOVIDOS EN BANCO / PERFIL SIN VALIDAR",
               ),
             )}
             lines={["HEAD_PAN · J7", "LEFT_ARM · J8", "RIGHT_ARM · J9"]}
@@ -247,21 +305,151 @@ export default function MotionControl() {
         <p className="mc-carrier-note">
           {t(
             bi(
-              "Carrier has five servo channels; J10 and J11 stay reserved. The web simulation sends no commands to hardware.",
-              "La carrier tiene cinco canales para servos; J10 y J11 quedan reservados. La simulación web no envía comandos al hardware.",
+              "Bench tests moved all three active channels; travel up to about 125° was observed. That is not a safe installed range or a calibrated angle. J10/J11 stay reserved; this web simulation sends no hardware commands.",
+              "Las pruebas de banco movieron los tres canales activos y observaron hasta unos 125° de recorrido. No es un rango seguro instalado ni un ángulo calibrado. J10/J11 siguen reservados; esta simulación web no envía comandos al hardware.",
             ),
           )}
         </p>
       </div>
 
+      <section
+        className="mc-architecture-section"
+        aria-labelledby="mc-architecture-title"
+      >
+        <div className="mc-section-heading">
+          <span className="eyebrow">02 / FIRMWARE ARCHITECTURE</span>
+          <h3 id="mc-architecture-title">
+            {t(bi("Inside the STM32 firmware", "Dentro del firmware STM32"))}
+          </h3>
+          <p>
+            {t(
+              bi(
+                "The local diagram follows the current CubeIDE source: UART RX enters through an interrupt and queue, task-owned logic validates and routes goals, and a single TX task serializes replies. TIM4 output is build-gated.",
+                "El diagrama local sigue el código CubeIDE actual: UART RX entra por interrupción y cola, las tareas validan y distribuyen objetivos, y una sola tarea TX serializa respuestas. La salida TIM4 depende del tipo de build.",
+              ),
+            )}
+          </p>
+        </div>
+        <figure className="mc-architecture-figure">
+          <div className="mc-architecture-toolbar">
+            <figcaption>
+              {t(
+                bi(
+                  "Current firmware queues, task responsibilities and output gates",
+                  "Colas, responsabilidades y compuertas de salida del firmware actual",
+                ),
+              )}
+            </figcaption>
+            <button
+              className="mc-architecture-zoom"
+              type="button"
+              aria-haspopup="dialog"
+              onClick={() => {
+                const dialog = architectureDialog.current;
+                if (!dialog) return;
+                if (typeof dialog.showModal === "function") dialog.showModal();
+                else dialog.setAttribute("open", "");
+              }}
+            >
+              {t(bi("Enlarge diagram", "Ampliar diagrama"))}
+            </button>
+          </div>
+          <div
+            className="mc-architecture-frame"
+            tabIndex={0}
+            aria-label={t(
+              bi(
+                "Scrollable architecture diagram",
+                "Diagrama de arquitectura desplazable",
+              ),
+            )}
+          >
+            <img
+              className="mc-architecture-svg"
+              src={t(
+                bi(
+                  "/diagrams/freertos-architecture-en.svg",
+                  "/diagrams/freertos-architecture-es.svg",
+                ),
+              )}
+              alt={t(
+                bi(
+                  "Diagram of Raspberry Pi 5, USART2, the current STM32 FreeRTOS queues and tasks, TIM4 outputs, watchdog and three servo connectors.",
+                  "Diagrama de Raspberry Pi 5, USART2, colas y tareas FreeRTOS actuales del STM32, salidas TIM4, watchdog y tres conectores de servo.",
+                ),
+              )}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <p className="mc-architecture-note">
+            {t(
+              bi(
+                "The default build keeps PWM off. The single-servo bench image and calibrated profile image have separate compile-time gates. The ~125° observation is from bench movement; axis centers, directions and safe installed limits are still being calibrated. Watchdog/reset and power-cut behavior are not certified by this diagram.",
+                "El build normal mantiene PWM apagado. La imagen de prueba individual y la imagen con perfil calibrado usan compuertas de compilación distintas. Los ~125° se observaron al mover servos en banco; aún se calibran centro, sentido y límites seguros instalados. Este diagrama no certifica watchdog, reset ni corte de potencia.",
+              ),
+            )}
+          </p>
+        </figure>
+        <dialog
+          ref={architectureDialog}
+          className="mc-architecture-dialog"
+          aria-labelledby="mc-architecture-dialog-title"
+          onKeyDown={(event) => {
+            if (event.key === "Escape" && architectureDialog.current?.open) {
+              architectureDialog.current.close();
+            }
+          }}
+        >
+          <div className="mc-architecture-dialog-header">
+            <h4 id="mc-architecture-dialog-title">
+              {t(
+                bi(
+                  "FreeRTOS firmware architecture",
+                  "Arquitectura del firmware FreeRTOS",
+                ),
+              )}
+            </h4>
+            <button
+              type="button"
+              onClick={() => {
+                const dialog = architectureDialog.current;
+                if (dialog?.open && typeof dialog.close === "function")
+                  dialog.close();
+                else dialog?.removeAttribute("open");
+              }}
+            >
+              {t(bi("Close", "Cerrar"))}
+            </button>
+          </div>
+          <div className="mc-architecture-dialog-frame" tabIndex={0}>
+            <img
+              className="mc-architecture-svg"
+              src={t(
+                bi(
+                  "/diagrams/freertos-architecture-en.svg",
+                  "/diagrams/freertos-architecture-es.svg",
+                ),
+              )}
+              alt={t(
+                bi(
+                  "Enlarged current FreeRTOS architecture diagram",
+                  "Diagrama ampliado de la arquitectura FreeRTOS actual",
+                ),
+              )}
+            />
+          </div>
+        </dialog>
+      </section>
+
       <div className="mc-task-section">
         <div className="mc-section-heading">
-          <span className="eyebrow">02 / TASK EXPLORER</span>
+          <span className="eyebrow">03 / TASK EXPLORER</span>
           <h3>
             {t(
               bi(
-                "Four tasks. One control owner.",
-                "Cuatro tareas. Un único dueño del control.",
+                "Five tasks. One controller owner.",
+                "Cinco tareas. Un dueño único del controlador.",
               ),
             )}
           </h3>
@@ -332,7 +520,7 @@ export default function MotionControl() {
           aria-labelledby="mc-simulation-title"
         >
           <div className="mc-section-heading">
-            <span className="eyebrow">03 / LOCAL SIMULATION</span>
+            <span className="eyebrow">04 / LOCAL SIMULATION</span>
             <h3 id="mc-simulation-title">
               {t(bi("Follow a PAN goal", "Sigue un objetivo PAN"))}
             </h3>
@@ -478,7 +666,7 @@ export default function MotionControl() {
 
         <section className="mc-safety" aria-labelledby="mc-safety-title">
           <div className="mc-section-heading">
-            <span className="eyebrow">04 / SAFETY STATES</span>
+            <span className="eyebrow">05 / SAFETY STATES</span>
             <h3 id="mc-safety-title">
               {t(
                 bi(
