@@ -110,14 +110,123 @@
   background: var(--mc-panel-raised);
   font-size: 13px;
 }
-.mc-live-status strong { color: var(--orange-strong); }
-.mc-live-status small { flex-basis: 100%; color: var(--muted); }
+.mc-live-status strong {
+  color: var(--orange-strong);
+}
+.mc-live-status small {
+  flex-basis: 100%;
+  color: var(--muted);
+}
 .mc-diagram-shell {
   max-width: 1440px;
   margin: 0 auto;
   padding: clamp(20px, 3vw, 36px);
   background: var(--mc-panel);
   color: var(--ink);
+}
+.mc-architecture-section {
+  max-width: 1440px;
+  margin: 38px auto 0;
+  padding-top: 30px;
+  border-top: 1px solid var(--line);
+}
+.mc-architecture-section .mc-section-heading {
+  margin-bottom: 16px;
+}
+.mc-architecture-figure {
+  margin: 0;
+  padding: clamp(14px, 2vw, 24px);
+  border: 1px solid var(--mc-panel-line);
+  background: var(--mc-panel);
+}
+.mc-architecture-toolbar,
+.mc-architecture-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.mc-architecture-toolbar figcaption {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.mc-architecture-zoom,
+.mc-architecture-dialog-header button {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--orange-line);
+  border-radius: 24px;
+  background: transparent;
+  color: var(--orange-strong);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.mc-architecture-zoom:hover,
+.mc-architecture-dialog-header button:hover {
+  background: var(--orange-wash);
+}
+.mc-architecture-zoom:focus-visible,
+.mc-architecture-dialog-header button:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+.mc-architecture-frame,
+.mc-architecture-dialog-frame {
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--mc-panel-line);
+  background: #fff;
+  scrollbar-color: var(--orange) var(--mc-panel);
+}
+.mc-architecture-frame {
+  max-height: min(72vh, 850px);
+}
+.mc-architecture-svg {
+  display: block;
+  width: 100%;
+  min-width: 880px;
+  height: auto;
+}
+.mc-architecture-frame:focus-visible,
+.mc-architecture-dialog-frame:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+.mc-architecture-note {
+  max-width: none !important;
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.mc-architecture-dialog {
+  width: min(96vw, 1500px);
+  max-width: none;
+  max-height: 94dvh;
+  padding: clamp(12px, 2vw, 24px);
+  border: 1px solid var(--mc-panel-line);
+  background: var(--paper);
+  color: var(--ink);
+}
+.mc-architecture-dialog::backdrop {
+  background: rgb(14 14 14 / 82%);
+}
+.mc-architecture-dialog-header h4 {
+  margin: 0;
+  font-size: clamp(18px, 2vw, 24px);
+}
+.mc-architecture-dialog-frame {
+  max-height: calc(94dvh - 92px);
+}
+.mc-architecture-dialog-frame .mc-architecture-svg {
+  width: 1280px;
+  min-width: 1280px;
+  max-width: none;
 }
 .mc-diagram-heading {
   display: flex;
@@ -143,10 +252,9 @@
 }
 .mc-diagram {
   display: grid;
-  grid-template-columns: minmax(170px, 0.95fr) minmax(82px, 0.35fr) minmax(
-      330px,
-      1.65fr
-    ) minmax(82px, 0.35fr) minmax(170px, 0.95fr);
+  grid-template-columns:
+    minmax(170px, 0.95fr) minmax(82px, 0.35fr) minmax(330px, 1.65fr)
+    minmax(82px, 0.35fr) minmax(170px, 0.95fr);
   align-items: stretch;
   gap: 14px;
 }
@@ -793,6 +901,44 @@
     align-items: flex-start;
     flex-direction: column;
     gap: 7px;
+  }
+  .mc-architecture-section {
+    margin-top: 28px;
+    padding-top: 24px;
+  }
+  .mc-architecture-figure {
+    padding: 12px;
+  }
+  .mc-architecture-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .mc-architecture-zoom {
+    width: 100%;
+  }
+  .mc-architecture-svg {
+    min-width: 780px;
+  }
+  .mc-architecture-dialog {
+    width: 100vw;
+    max-width: 100vw;
+    max-height: 100dvh;
+    margin: 0;
+    padding: 10px;
+    border: 0;
+  }
+  .mc-architecture-dialog-header {
+    align-items: flex-start;
+  }
+  .mc-architecture-dialog-header h4 {
+    font-size: 17px;
+  }
+  .mc-architecture-dialog-header button {
+    min-height: 36px;
+    padding: 6px 12px;
+  }
+  .mc-architecture-dialog-frame {
+    max-height: calc(100dvh - 74px);
   }
   .mc-node {
     padding: 16px;

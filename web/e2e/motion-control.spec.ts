@@ -21,14 +21,38 @@ test("motion section explains architecture, tasks and safe local simulation", as
     ),
   ).toBeVisible();
   await expect(
-    section.getByText(`Software path integrated \u2014 calibration validation pending`),
+    section.getByText(
+      `Software path integrated \u2014 calibration validation pending`,
+    ),
   ).toBeVisible();
   await expect(section.locator(".mc-status-strip")).toContainText(
-    "integrated motion unverified",
+    "channels moved individually; integrated calibration pending",
   );
   await expect(section.locator(".mc-live-status")).toContainText(
     "Firmware/profile match: unverified",
   );
+
+  const architectureImage = section.getByRole("img", {
+    name: /Diagram of Raspberry Pi 5/,
+  });
+  await expect(architectureImage).toHaveAttribute(
+    "src",
+    "/diagrams/freertos-architecture-en.svg",
+  );
+  await expect
+    .poll(() =>
+      architectureImage.evaluate(
+        (image: HTMLImageElement) => image.naturalWidth,
+      ),
+    )
+    .toBeGreaterThan(0);
+  await section.getByRole("button", { name: "Enlarge diagram" }).click();
+  await expect(section.getByRole("dialog")).toBeVisible();
+  await section
+    .getByRole("dialog")
+    .getByRole("button", { name: "Close" })
+    .click();
+  await expect(section.getByRole("dialog")).toBeHidden();
 
   const diagram = section.locator(".mc-diagram");
   const diagramNodes = diagram.locator(".mc-node");
@@ -54,7 +78,9 @@ test("motion section explains architecture, tasks and safe local simulation", as
   const servos = diagram.getByRole("button", { name: /3 \u00d7 MG996R/ });
   const selectedCount = () =>
     diagramNodes.evaluateAll(
-      (nodes) => nodes.filter((node) => node.getAttribute("aria-pressed") === "true").length,
+      (nodes) =>
+        nodes.filter((node) => node.getAttribute("aria-pressed") === "true")
+          .length,
     );
   await expect(pi).toHaveAttribute("aria-pressed", "false");
   await expect(stm).toHaveAttribute("aria-pressed", "false");
@@ -88,16 +114,18 @@ test("motion section explains architecture, tasks and safe local simulation", as
   expect(await selectedCount()).toBe(1);
 
   const tasks = section.locator(".mc-task-grid");
-  await expect(tasks.locator(".mc-task-card")).toHaveCount(4);
+  await expect(tasks.locator(".mc-task-card")).toHaveCount(5);
   const communication = tasks.getByRole("button", {
     name: /CommunicationTask/,
   });
   await communication.click();
   await expect(communication).toHaveAttribute("aria-pressed", "true");
   await expect(section.locator(".mc-task-details")).toContainText(
-    "Implemented: portable parser",
+    "V2 UART replies were received",
   );
-  await expect(section.locator(".mc-task-details")).toContainText("RX bytes");
+  await expect(section.locator(".mc-task-details")).toContainText(
+    "timestamped bytes",
+  );
   for (const name of ["ServoControlTask", "SafetyTask", "DiagnosticsTask"]) {
     const card = tasks.getByRole("button", { name: new RegExp(name) });
     await card.click();
@@ -134,7 +162,9 @@ test("motion section explains architecture, tasks and safe local simulation", as
     .click();
   await expect(section.getByRole("status")).toContainText("Step 3 of 8");
   expect(await selectedCount()).toBe(1);
-  await expect.poll(() => stm.evaluate((node) => getComputedStyle(node).backgroundColor)).toBe("rgb(252, 250, 248)");
+  await expect
+    .poll(() => stm.evaluate((node) => getComputedStyle(node).backgroundColor))
+    .toBe("rgb(252, 250, 248)");
   await expect(stm).toHaveCSS("border-top-color", "rgb(229, 225, 219)");
   await expect(stm).toHaveCSS("box-shadow", "none");
   await expect(pi).toHaveCSS("border-top-color", "rgb(255, 106, 0)");
@@ -155,7 +185,9 @@ test("motion section explains architecture, tasks and safe local simulation", as
   await section
     .getByRole("button", { name: "Simulate heartbeat loss" })
     .click();
-  await expect(section.getByRole("status")).toContainText(`ACTIVE \u2192 FAULT`);
+  await expect(section.getByRole("status")).toContainText(
+    `ACTIVE \u2192 FAULT`,
+  );
   await expect(section.locator(".mc-fault-branch strong")).toHaveAttribute(
     "data-current",
     "true",
@@ -186,12 +218,17 @@ test("motion section explains architecture, tasks and safe local simulation", as
 
   await page.getByRole("button", { name: `Espa\u00f1ol`, exact: true }).click();
   await expect(
+    section.getByRole("img", { name: /Diagrama de Raspberry Pi 5/ }),
+  ).toHaveAttribute("src", "/diagrams/freertos-architecture-es.svg");
+  await expect(
     section.getByRole("button", { name: "Siguiente" }),
   ).toBeVisible();
   await expect(
     section.getByRole("button", { name: `Simular p\u00e9rdida de heartbeat` }),
   ).toBeVisible();
-  await expect(section).toContainText(`La Raspberry Pi procesa visi\u00f3n e IA`);
+  await expect(section).toContainText(
+    `La Raspberry Pi procesa visi\u00f3n e IA`,
+  );
   const overflow = await section.evaluate(
     (element) => element.scrollWidth > element.clientWidth,
   );
@@ -212,7 +249,9 @@ test("motion section explains architecture, tasks and safe local simulation", as
     section.getByRole("button", { name: "Siguiente" }),
   ).toBeEnabled();
 
-  const nav = page.getByRole("navigation", { name: `Navegaci\u00f3n principal` });
+  const nav = page.getByRole("navigation", {
+    name: `Navegaci\u00f3n principal`,
+  });
   if (info.project.name !== "desktop")
     await page.getByRole("button", { name: `Abrir navegaci\u00f3n` }).click();
   await nav.getByRole("link", { name: "FreeRTOS", exact: true }).click();
