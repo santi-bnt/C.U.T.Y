@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Assembly and bring-up guides (ES)
+    url: https://github.com/santi-bnt/C.U.T.Y/tree/main/docs/guides
+    about: Most build questions are answered step by step here.

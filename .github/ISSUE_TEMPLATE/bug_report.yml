@@ -1,0 +1,40 @@
+name: Bug report
+description: Something in the software, firmware or hardware does not work as documented.
+labels: [bug]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Raspberry Pi software (voice, face, vision, menu)
+        - STM32 firmware / UART protocol
+        - Carrier PCB / wiring / power
+        - Enclosure / CAD
+        - Website
+        - Guides / documentation
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: Commands, steps of the guide, firmware build options (`--calibration`, `--profile`...).
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or photos
+      description: Terminal output, UART records (`V2,...`), multimeter readings or a photo of the board. Remove API keys first.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Commit or date
+      placeholder: e.g. 609087d or 2026-12-01

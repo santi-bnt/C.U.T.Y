@@ -1,0 +1,16 @@
+name: Idea or improvement
+description: Propose a new behaviour, part or document.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What C.U.T.Y should do and why it would help.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: What it touches
+      description: Subsystems involved (Raspberry, STM32, PCB, CAD, web) and any safety or power impact.
