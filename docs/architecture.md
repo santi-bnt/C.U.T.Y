@@ -42,4 +42,4 @@ Python TODO modules and C/H comment templates define locations only; they are no
 
 ## Compact repository
 
-Five main areas: `raspberry/`, `stm32/`, `hardware/` (CAD/electronics), `web/`, and `docs/` (including `protocol/`). Setup scripts live in `raspberry/scripts/`. Root Python/shell wrappers exist only to preserve old launch commands and services, not duplicate implementation.
+Five code and design areas: `raspberry/`, `stm32/`, `hardware/` (CAD/electronics), `web/` and `docs/` (guides, protocol and subsystem notes, indexed in [docs/README.md](README.md)), plus `media/` for videos. Setup scripts live in `raspberry/scripts/`. The root holds only documentation, licensing and repository configuration; the old launcher wrappers were removed (see [history](history/reorganization.md)).

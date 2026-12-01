@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use C.U.T.Y in your work, please cite it like this."
+title: "C.U.T.Y — Companion Unit That Yaps"
+abstract: >-
+  An expressive desk companion robot: Raspberry Pi 5 voice, vision and animated face,
+  STM32F401 FreeRTOS motion firmware for three servos, a custom KiCad carrier board
+  and a 3D-printed parametric CadQuery enclosure.
+type: software
+authors:
+  - family-names: Benavent
+    given-names: Santiago
+    affiliation: "Tecnológico de Monterrey, Campus Guadalajara"
+  - family-names: Menchaca Ramirez
+    given-names: Joshua Ricardo
+    affiliation: "Tecnológico de Monterrey, Campus Guadalajara"
+  - family-names: Pinto
+    given-names: Andre
+    affiliation: "Tecnológico de Monterrey, Campus Guadalajara"
+repository-code: "https://github.com/santi-bnt/C.U.T.Y"
+license: MIT
+date-released: "2026-12-01"
+keywords:
+  - robotics
+  - companion robot
+  - raspberry-pi
+  - stm32
+  - freertos
+  - kicad
+  - cadquery
