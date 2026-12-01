@@ -1,19 +1,27 @@
 # C.U.T.Y CAD
 
-SolidWorks native files are the mechanical source of truth.
+The enclosure is a **parametric CadQuery model** (millimetres, Z up, front −Y). Both variants come from the same source in [`carcasa_v17/fuente_cad/`](carcasa_v17/fuente_cad); every part fits the 180 × 180 mm bed of a Bambu A1 mini and prints without glue.
 
-| Area | Contents |
+| Folder | Contents |
 | --- | --- |
-| `solidworks/parts/` | Native `.SLDPRT` parts |
-| `solidworks/assemblies/` | Native `.SLDASM` assemblies |
-| `step/` | Exported interoperability files |
-| `stl/` | 3D-printing exports |
-| `glb/` | Visualization exports, including `CUTY_V17_Ensamble_completo.glb` |
-| `carcasa_v17/` | Printable V17 “Nido” enclosure: 30 STL files, renders, verification, and parametric CadQuery source |
-| `carcasa_v17_fija/` | Fixed V17 variant on a low pedestal; only head and arms move. Includes 27 STL files, renders, and verification; generated from the same `carcasa_v17/` source with `CUTY_FIJO=1` |
+| [`carcasa_v17_fija/`](carcasa_v17_fija/LEEME.md) | **Fixed version — the robot that was built.** Low pedestal, only head (±90°) and arms (±120°) move. 27 STL ready to print, renders, collision report and the assembly guide (screws, printing, step order). 31.6 cm tall. |
+| [`carcasa_v17/`](carcasa_v17/LEEME.md) | V17 “Nido” variant, with the body on a gimbal inside the base. 30 STL, renders, verification and the CadQuery generator (`fuente_cad/`). |
+| [`glb/`](glb) | Visualization exports: `CUTY_V17_Ensamble_completo.glb` (full assembly) and the archived Nido web model. |
 
-STEP/STL/GLB are derived exports, never replacements for native sources. Record units, source revision, and export purpose with future assets.
+## Rebuild the parts
 
-`glb/CUTY_V17_Ensamble_completo.glb` is the supplied V17 visualization assembly: 110 meshes and 116,741 triangles, with CAD coordinates interpreted as millimeters and Z vertical (source extents 180 × 173.02 × 365). It was moved from the repository root without conversion or geometry changes. The web copy remains at `web/public/models/cuty.glb`; black materials and the animated LCD are runtime effects described in [the web README](../../web/README.md).
+```sh
+cd hardware/cad/carcasa_v17/fuente_cad/v17
+pip install cadquery==2.8.0 trimesh manifold3d
+CUTY_FIJO=1 python3 build.py --rebuild     # fixed version parts
+CUTY_FIJO=1 python3 meshcheck.py           # collisions at rest and while moving head and arms
+CUTY_FIJO=1 python3 export.py              # STL, STEP and .glb package
+```
 
-`carcasa_v17/` is generated from its own CadQuery source (`carcasa_v17/fuente_cad/`): millimetres, Z up, front −Y; revision V17, 2026-11-05, prepared for a Bambu A1 mini and Fusion.
+Without `CUTY_FIJO=1` the same commands build the Nido variant.
+
+## Notes
+
+- STL, STEP and GLB are derived exports; the CadQuery source is the reference.
+- `glb/CUTY_V17_Ensamble_completo.glb` is the supplied V17 visualization assembly: 110 meshes and 116,741 triangles, millimetres with Z vertical (extents 180 × 173.02 × 365). The website uses its own copy at `web/public/models/cuty.glb`; its black materials and animated LCD are runtime effects described in the [web README](../../web/README.md).
+- Step-by-step assembly for people without an engineering background: [assembly guide](../../docs/guides/armado-cuty-fijo/README.md).

@@ -1,6 +1,6 @@
 ﻿# Continuous product experience — change map
 
-The current implementation follows [EXPERIENCE_PLAN.md](EXPERIENCE_PLAN.md), written after repository/reference inspection and before implementation. It replaces the earlier intro-only camera transition with a single persistent scene across the homepage. [README.md](README.md) documents execution, deployment, source assets, file responsibilities and electrical limitations.
+The current implementation follows [EXPERIENCE_PLAN.md](EXPERIENCE_PLAN.md), written after repository/reference inspection and before implementation. It replaces the earlier intro-only camera transition with a single persistent scene across the homepage. [README.md](../README.md) documents execution, deployment, source assets, file responsibilities and electrical limitations.
 
 ## Modified
 

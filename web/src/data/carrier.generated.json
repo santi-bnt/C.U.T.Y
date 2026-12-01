@@ -8,8 +8,8 @@
   "layers": 2,
   "pcbModel": null,
   "source": "hardware/electronics/kicad/cuty_carrier",
-  "pcbSha256": "c34d382ed3efa45daca3e73cf1253e5825b4e09b0eef3469420685ff0f73c840",
-  "netlistSha256": "550d173111d6a000b8faec731a64b881c2dc4134f6841711eed0756dc7b30ff5",
+  "pcbSha256": "9cc3eff3ea53b3fbc845e741c089ae2e731945179e75356ae190e15fa21e15f8",
+  "netlistSha256": "6e9b08cedc040565a2309fb3c0bd1889c54efd072c98ca36b93afcbb6bed5dd9",
   "piHeader": {
     "1": "+3V3",
     "2": "+5V",

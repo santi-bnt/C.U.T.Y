@@ -1,6 +1,6 @@
 # CubeIDE STM32F401: UART V2 con PWM bloqueado
 
-Existe un [build separado de calibración manual](../../docs/servo-calibration.md).
+Existe un [build separado de calibración manual](../../docs/firmware/servo-calibration.md).
 Genera con `python stm32/blackpill_uart/build.py --calibration` desde la raíz.
 Solo ese build permite `V2,CAL` en READY para un servo; START/TARGET no mueven
 los motores. Las indicaciones de PWM bloqueado de esta página describen el build

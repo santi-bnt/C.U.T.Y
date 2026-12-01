@@ -32,13 +32,13 @@ Vision, face rendering and the dashboard never generate PWM. Keep AI expression 
 
 Implemented: Raspberry touchscreen menu/Wi-Fi and animated face; camera capture, face detection and visual tracking; voice conversation and Gemini hands-free sessions; UART V2 bridge, named-axis independent and coordinated goals, cancellation/stop, simulation/test/robot gates, voice action allowlist, one-axis manual calibration, generated-profile firmware build, optional physical head-follow adapter and read-only telemetry.
 
-Hardware observations: ReSpeaker capture/playback and Gemini replies were tested on the Pi; the SPI screen, touchscreen and camera initialization have also been observed. The user reports physical Pi-to-STM32 UART communication and movement on all three servo channels. Stable operation, end-to-end gaze tracking, calibration and integrated behavior still require the supervised sequence in the [physical validation guide](robot-validation.md). Software tests and builds do not count as those checks.
+Hardware observations: ReSpeaker capture/playback and Gemini replies were tested on the Pi; the SPI screen, touchscreen and camera initialization have also been observed. The user reports physical Pi-to-STM32 UART communication and movement on all three servo channels. Stable operation, end-to-end gaze tracking, calibration and integrated behavior still require the supervised sequence in the [physical validation guide](guides/robot-validation.md). Software tests and builds do not count as those checks.
 
 PCB design: [carrier v1.1](../hardware/electronics/kicad/cuty_carrier/README.md) includes native KiCad sources, Gerbers, BOM and schematic exports for Pi 5, STM32F401 Black Pill, Display-G, ReSpeaker and five servo connectors. Fabrication, assembly and electrical validation of the carrier remain pending.
 
-Implemented in software: consent-based local face templates and unknown-safe matching, plus on-demand still-image description through the existing Gemini key/session voice path. SFace model installation, threshold calibration, dashboard connection to live telemetry and physical integration tests remain pending; see [vision privacy/setup](face-vision.md). Planned: local LLM fallback, standalone STT/TTS, persistent memory/behavior and IMU/body control.
+Implemented in software: consent-based local face templates and unknown-safe matching, plus on-demand still-image description through the existing Gemini key/session voice path. SFace model installation, threshold calibration, dashboard connection to live telemetry and physical integration tests remain pending; see [vision privacy/setup](raspberry/face-vision.md). Planned: local LLM fallback, standalone STT/TTS, persistent memory/behavior and IMU/body control.
 
-Python TODO modules and C/H comment templates define locations only; they are not functional interfaces. Existing dependencies and provider selection are preserved. The [migration inventory](reorganization.md) explains compatibility and untouched local files.
+Python TODO modules and C/H comment templates define locations only; they are not functional interfaces. Existing dependencies and provider selection are preserved. The [migration inventory](history/reorganization.md) explains compatibility and untouched local files.
 
 ## Compact repository
 

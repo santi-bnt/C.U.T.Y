@@ -1,12 +1,12 @@
 # Bill of Materials — as built (Nov 2026)
 
-Current mechanics use the fixed-base `carcasa_v17_fija` variant: fixed pedestal and torso, with head PAN and two moving arms. The old gimbal BOM and build guide remain historical. See [current fixed CAD](../hardware/cad/carcasa_v17_fija/LEEME.md).
+Current mechanics use the fixed-base `carcasa_v17_fija` variant: fixed pedestal and torso, with head PAN and two moving arms. The old gimbal BOM and build guide remain historical. See [current fixed CAD](../../hardware/cad/carcasa_v17_fija/LEEME.md).
 
 ## Carrier PCB — JLCPCB
 
 | Item | Qty | Notes |
 | --- | --- | --- |
-| C.U.T.Y carrier v1.1, THT assembly | 1 | 37 parts soldered; order files and placement fixes in [fab/jlcpcb](../hardware/electronics/kicad/cuty_carrier/fab/jlcpcb/LEEME_JLCPCB.md) |
+| C.U.T.Y carrier v1.1, THT assembly | 1 | 37 parts soldered; order files and placement fixes in [fab/jlcpcb](../../hardware/electronics/kicad/cuty_carrier/fab/jlcpcb/LEEME_JLCPCB.md) |
 
 ## Mouser México
 

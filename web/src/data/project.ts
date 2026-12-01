@@ -48,7 +48,7 @@ export const components = [
       "Pi HAT V2.0 con TLV320AIC3104. El constructor confirmó captura de micrófono y reproducción con respuestas de Gemini, junto a la pantalla SPI. Los ajustes acústicos opcionales son independientes de esta confirmación funcional.",
     ),
     interface: "I²C 0x18 · I²S · ALSA",
-    path: "docs/audio.md",
+    path: "docs/raspberry/audio.md",
     spec: "2 microphones · I²S",
   },
   {

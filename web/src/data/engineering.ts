@@ -235,7 +235,7 @@ add(
   "5.1 V / 5 A target; module & PD unverified",
   "power",
   "unverified",
-  "docs/wiring.md",
+  "docs/hardware/wiring.md",
 );
 add(
   "stm-supply",
@@ -318,7 +318,7 @@ add(
   "Exact cable/orientation unverified / sin verificar",
   "signals",
   "unverified",
-  "docs/bom.md",
+  "docs/hardware/bom.md",
 );
 export const wiringNodes = [
   {

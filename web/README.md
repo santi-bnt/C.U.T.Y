@@ -95,4 +95,4 @@ Live is offline by default. To show Raspberry telemetry, build with `VITE_ROBOT_
 
 Vercel: Root Directory `web`, Vite preset, build `npm run build`, output `dist`. Netlify: base `web`, build `npm run build`, publish `dist`. GitHub Pages: publish complete `web/dist`; relative base supports subdirectories, or set `BASE_PATH=/C.U.T.Y/`. No domain/deployment configuration changed and no production deployment was performed.
 
-Research/file map: [EXPERIENCE_PLAN.md](EXPERIENCE_PLAN.md), [REDESIGN.md](REDESIGN.md), [NIDO_INTEGRATION.md](NIDO_INTEGRATION.md). Validation: [VERIFICATION.md](VERIFICATION.md).
+Research/file map: [EXPERIENCE_PLAN.md](docs/EXPERIENCE_PLAN.md), [REDESIGN.md](docs/REDESIGN.md), [NIDO_INTEGRATION.md](docs/NIDO_INTEGRATION.md). Validation: [VERIFICATION.md](docs/VERIFICATION.md).

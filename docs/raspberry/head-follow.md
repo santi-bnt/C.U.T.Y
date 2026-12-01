@@ -67,7 +67,7 @@ En la cara, mantén pulsado entre 0.7 y 5 segundos para armar o detener. La orde
 | Socket físico | `±0.15` posición normalizada | El servidor IPC limita el recorrido acumulado del objetivo facial |
 | IPC | `0.35 s` | Rechaza consignas vencidas |
 
-Además, el STM32 aplica los límites de pulso, velocidad y aceleración del perfil activo. El controlador de Raspberry limita velocidad/aceleración antes de enviar. Estos valores no son ángulos ni límites mecánicos medidos. No se afinen ganancias hasta completar la prueba supervisada de [validación física](robot-validation.md).
+Además, el STM32 aplica los límites de pulso, velocidad y aceleración del perfil activo. El controlador de Raspberry limita velocidad/aceleración antes de enviar. Estos valores no son ángulos ni límites mecánicos medidos. No se afinen ganancias hasta completar la prueba supervisada de [validación física](../guides/robot-validation.md).
 
 ## Pruebas de software
 

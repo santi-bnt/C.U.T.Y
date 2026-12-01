@@ -36,18 +36,18 @@ robot mode has a complete confirmed profile and live DISARMED UART link, and
 the user manually arms it on the touchscreen. The camera process sends only
 fresh, bounded velocity requests over a local Unix socket; the conversation
 process remains the sole UART owner. Face loss stops and disarms following, so
-another touch is required to resume. See [`docs/head-follow.md`](../../../../docs/head-follow.md)
-and the [19-stage physical validation guide](../../../../docs/robot-validation.md).
+another touch is required to resume. See [`docs/head-follow.md`](../../../../docs/raspberry/head-follow.md)
+and the [19-stage physical validation guide](../../../../docs/guides/robot-validation.md).
 
 Vision never produces PWM, implements body PID or renders the display. The
 same target can feed the optional head-follow goal path. Optional voice-triggered vision and local face templates are
-documented in [`docs/face-vision.md`](../../../../docs/face-vision.md). They
+documented in [`docs/face-vision.md`](../../../../docs/raspberry/face-vision.md). They
 reuse this tracker and camera; they do not add another capture device. SFace
 needs a separately installed OpenCV-contrib runtime and model, is disabled in
 practice until configured, and has not been physically validated. Images are
 not stored, and person embeddings stay on the Pi.
 
 The optional dual-resolution snapshot mode and Pi benchmark procedure are
-documented in [`docs/vision-performance.md`](../../../../docs/vision-performance.md).
+documented in [`docs/vision-performance.md`](../../../../docs/raspberry/vision-performance.md).
 Keep high-resolution mode disabled until OV5647 stream sizes, memory, latency,
 voice, and face rendering have been measured together on the target Pi.

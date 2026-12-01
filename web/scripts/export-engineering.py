@@ -106,7 +106,7 @@ def main():
         ("README.md", "carrier-readme.md"),
     ]:
         shutil.copyfile(SOURCE / src, OUT / dest)
-    shutil.copyfile(ROOT / "docs/bom.md", OUT / "project-bom.md")
+    shutil.copyfile(ROOT / "docs/hardware/bom.md", OUT / "project-bom.md")
     with zipfile.ZipFile(OUT / "carrier-gerbers.zip", "w", zipfile.ZIP_DEFLATED) as bundle:
         for path in sorted((SOURCE / "fab/gerbers").iterdir()):
             if path.is_file():

@@ -1,6 +1,6 @@
 # Firmware STM32 de C.U.T.Y.
 
-Para la primera prueba de movimiento, usa el [modo de calibración manual](../docs/servo-calibration.md):
+Para la primera prueba de movimiento, usa el [modo de calibración manual](../docs/firmware/servo-calibration.md):
 `python stm32/blackpill_uart/build.py --calibration` genera un ELF separado que
 acepta `V2,CAL` para un único eje. La descripción de PWM bloqueado que sigue
 corresponde al build normal; la calibración no habilita el control automático.
@@ -40,6 +40,6 @@ Para pruebas host del controlador y las tareas:
 python stm32/tests/run_host_tests.py
 ```
 
-Consulta [arquitectura FreeRTOS](../docs/freertos-motion-control.md),
-[protocolo](../docs/protocol/protocol.md), [cableado](../docs/wiring.md) y la guía
+Consulta [arquitectura FreeRTOS](../docs/firmware/freertos-motion-control.md),
+[protocolo](../docs/protocol/protocol.md), [cableado](../docs/hardware/wiring.md) y la guía
 del [puente UART de Raspberry](../raspberry/src/cuty/hardware/README.md).

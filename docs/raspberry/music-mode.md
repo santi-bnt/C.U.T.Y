@@ -81,7 +81,7 @@ soloist --device-name 'CUTY Spotify' \
 
 Con el daemon activo, selecciona `CUTY Spotify` en el selector de dispositivos de la app oficial de Spotify del teléfono conectado a la misma red y reproduce algo para completar el emparejamiento. Después revisa `soloist ctl status` y `soloist ctl now`. Soloist conserva la sesión en su carpeta de datos; cada build oficial caduca a los 90 días y hay que actualizarlo desde Spotify.
 
-El ejemplo de servicio es una unidad de usuario para que Soloist vea la sesión PipeWire/PulseAudio. Crea `/home/santi/.config/cuty/spotify.env` con `SOLOIST_API_KEY=...` y permisos `600`, copia [`cuty-spotify-soloist.service.example`](../raspberry/systemd/cuty-spotify-soloist.service.example) a `/home/santi/.config/systemd/user/cuty-spotify-soloist.service`, y luego habilita el gestor de servicios de usuario en el arranque:
+El ejemplo de servicio es una unidad de usuario para que Soloist vea la sesión PipeWire/PulseAudio. Crea `/home/santi/.config/cuty/spotify.env` con `SOLOIST_API_KEY=...` y permisos `600`, copia [`cuty-spotify-soloist.service.example`](../../raspberry/systemd/cuty-spotify-soloist.service.example) a `/home/santi/.config/systemd/user/cuty-spotify-soloist.service`, y luego habilita el gestor de servicios de usuario en el arranque:
 
 ```sh
 sudo loginctl enable-linger santi

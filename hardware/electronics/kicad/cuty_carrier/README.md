@@ -1,6 +1,6 @@
 # C.U.T.Y — Placa base (carrier) v1.1
 
-[Diagrama por bloques interactivo (HTML)](../../../../docs/conexiones.html) · [Señales (SVG)](../../../../docs/assets/conexiones-senales.svg) · [Alimentación (SVG)](../../../../docs/assets/conexiones-alimentacion.svg)
+[Diagrama por bloques interactivo (HTML)](../../../../docs/hardware/conexiones.html) · [Señales (SVG)](../../../../docs/assets/conexiones-senales.svg) · [Alimentación (SVG)](../../../../docs/assets/conexiones-alimentacion.svg)
 
 PCB de 2 capas que reemplaza la protoboard y los cables Dupont. Interconecta
 la Raspberry Pi 5, la STM32F401 Black Pill, la pantalla Display-G de 3.5 in,

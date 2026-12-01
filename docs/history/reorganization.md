@@ -2,8 +2,8 @@
 
 > Nota histórica: este documento describe la reorganización inicial. Las
 > referencias a visión, cara, PCB o publicación pendientes corresponden a
-> aquel momento. Para el estado actual consulta el [roadmap](roadmap.md),
-> la [arquitectura](architecture.md) y la [carrier v1.1](../hardware/electronics/kicad/cuty_carrier/README.md).
+> aquel momento. Para el estado actual consulta el [roadmap](../roadmap.md),
+> la [arquitectura](../architecture.md) y la [carrier v1.1](../../hardware/electronics/kicad/cuty_carrier/README.md).
 
 ## Limpieza de la raíz — 2026-11-05
 

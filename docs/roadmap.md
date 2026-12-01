@@ -40,7 +40,7 @@ Status reviewed on 2026-11-24. Checked implementation items mean code or design 
 - [x] HEAD_PAN low-pass FIR integration into the board FreeRTOS task
 - [ ] Per-axis calibration, profile review and supervised UART/timer/PWM hardware validation
 
-Portable parsing, trajectory control, safety logic, the CMSIS-RTOS2 adapter and HAL UART/PWM callbacks exist under `stm32/App/`, `stm32/Board/` and `stm32/blackpill_uart/`. Separate normal, manual-calibration, bench and profile-gated physical builds are available. See [implementation boundary and tests](freertos-motion-control.md). The [19-stage validation guide](robot-validation.md) tracks the remaining physical profile and system checks.
+Portable parsing, trajectory control, safety logic, the CMSIS-RTOS2 adapter and HAL UART/PWM callbacks exist under `stm32/App/`, `stm32/Board/` and `stm32/blackpill_uart/`. Separate normal, manual-calibration, bench and profile-gated physical builds are available. See [implementation boundary and tests](firmware/freertos-motion-control.md). The [19-stage validation guide](guides/robot-validation.md) tracks the remaining physical profile and system checks.
 
 ## Phase 5 — Electronics and Mechanical Design
 

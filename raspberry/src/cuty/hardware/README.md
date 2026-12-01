@@ -1,7 +1,7 @@
 # C.U.T.Y Hardware Bridge
 
 Para medir un servo desde una terminal interactiva de la Pi, consulta el
-[modo de calibración manual](../../../../docs/servo-calibration.md) y ejecuta
+[modo de calibración manual](../../../../docs/firmware/servo-calibration.md) y ejecuta
 `python -m cuty.hardware.servo_calibration --help`. Necesita el firmware de
 calibración y una confirmación explícita antes de activar el primer pulso.
 
@@ -17,4 +17,4 @@ The voice allowlist includes stop, single-axis head/arm goals, left/right/both-a
 
 Raspberry must NOT continuously send raw servo PWM. The STM32 owns PWM generation, configured pulse limits, trajectories and local safety for the three active servos in a profile build. There is no body stabilization PID or active IMU feedback in the fixed-base design. Final calibrated profile and assembled-robot validation remain pending.
 
-The STM32 project implements HAL UART, ACK/NACK, diagnostic telemetry, FreeRTOS trajectory control and calibrated three-channel PWM callbacks. The default build blocks PWM; `--profile` enables configured automatic output only after the JSON calibration is complete. `--calibration` remains a separate one-axis manual mode. The executor checks DISARMED on connection and never arms on startup or reconnection. See [shared protocol](../../../../docs/protocol/protocol.md), [commands](../../../../docs/protocol/commands.md), [telemetry](../../../../docs/protocol/telemetry.md), and [calibration](../../../../docs/servo-calibration.md).
+The STM32 project implements HAL UART, ACK/NACK, diagnostic telemetry, FreeRTOS trajectory control and calibrated three-channel PWM callbacks. The default build blocks PWM; `--profile` enables configured automatic output only after the JSON calibration is complete. `--calibration` remains a separate one-axis manual mode. The executor checks DISARMED on connection and never arms on startup or reconnection. See [shared protocol](../../../../docs/protocol/protocol.md), [commands](../../../../docs/protocol/commands.md), [telemetry](../../../../docs/protocol/telemetry.md), and [calibration](../../../../docs/firmware/servo-calibration.md).

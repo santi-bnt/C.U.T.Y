@@ -11,7 +11,7 @@ SET_LEFT_ARM,8
 SET_RIGHT_ARM,-8
 STATUS,OK
 ```
-Current V2 input format: LF terminated, optional CR before LF; `V2,HB`, `V2,INFO`, `V2,ARM`, `V2,START`, `V2,DISARM`, `V2,RESET`, and `V2,TARGET,<HEAD_PAN|LEFT_ARM|RIGHT_ARM>,<signed milli-unit integer>`. See [motion control](../freertos-motion-control.md) for the exact parser grammar. The old examples are not accepted by the V2 parser.
+Current V2 input format: LF terminated, optional CR before LF; `V2,HB`, `V2,INFO`, `V2,ARM`, `V2,START`, `V2,DISARM`, `V2,RESET`, and `V2,TARGET,<HEAD_PAN|LEFT_ARM|RIGHT_ARM>,<signed milli-unit integer>`. See [motion control](../firmware/freertos-motion-control.md) for the exact parser grammar. The old examples are not accepted by the V2 parser.
 
 See [commands](commands.md) and [telemetry](telemetry.md).
 

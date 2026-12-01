@@ -2,7 +2,7 @@
 
 Three axes are supported: HEAD_PAN (J7), LEFT_ARM (J8), RIGHT_ARM (J9). J10 and
 J11 are reserved. Protocol V2 accepts named axes only. The CubeIDE project at
-[`stm32/blackpill_uart`](../stm32/blackpill_uart/README.md) links this portable
+[`stm32/blackpill_uart`](../../stm32/blackpill_uart/README.md) links this portable
 application to the STM32F401 HAL and FreeRTOS. USART2 receives V2 frames and returns
 ACK/NACK, STATE and TELEM records. The default build keeps PWM disconnected; the
 profile build links calibrated outputs to the motion tasks. Targets are normalized
@@ -11,7 +11,7 @@ software units, not calibrated angles.
 # FreeRTOS / Motion Control
 
 The web section shows a localized, corrected version of the historical diagram at
-[`docs/assets/freertos-firmware-architecture.svg`](assets/freertos-firmware-architecture.svg).
+[`docs/assets/freertos-firmware-architecture.svg`](../assets/freertos-firmware-architecture.svg).
 The original came from `firmware-freertos` commit `4550d5d`; the web copies are generated
 from it by `web/scripts/prepare_freertos_architecture.py`. The old 84 MHz clock, FreeRTOS
 11.1 version, ADC battery task, TX ring and several watchdog timings were not retained:
@@ -264,7 +264,7 @@ PCB or wiring component is restyled.
 3. Compile and flash the manual-calibration firmware first. Only after reviewing and
    explicitly confirming the three measured axes should the profile build be generated.
 4. Verify the already-built profile firmware with the 19-stage sequence in
-   [`robot-validation.md`](robot-validation.md): isolated axes, coordinated motion,
+   [`robot-validation.md`](../guides/robot-validation.md): isolated axes, coordinated motion,
    head following, voice, UART loss, stop, restart, power and temperature.
 5. The profile-gated build uses explicit ARM/START; the default build keeps PWM
    disabled. Host tests and successful UART ACKs do not certify servo output or
@@ -295,11 +295,11 @@ New files:
 - raspberry/tests/test_speech_bandpass.py — host signal, format, and continuity tests.
 - web/src/components/DigitalSignalProcessing.tsx — bilingual, local calculation and plots.
 - web/e2e/digital-signal-processing.spec.ts — desktop/tablet/mobile coverage.
-- docs/digital-signal-processing-fir.md — DSP math, audio implementation, and A/B procedure.
+- docs/raspberry/digital-signal-processing-fir.md — DSP math, audio implementation, and A/B procedure.
 - stm32/tests/test_rtos.c and fakes/cmsis_os2.h — adapter tests with test doubles.
 - stm32/tests/run_host_tests.py — native compile/run entry point.
 - stm32/tests/compile_arm_objects.py — real ARM object-compilation entry point.
-- docs/freertos-motion-control.md — this architecture, status and bring-up guide.
+- docs/firmware/freertos-motion-control.md — this architecture, status and bring-up guide.
 
 Reused the existing UART, body_control, safety and servo C/H files and the IMU header.
 Updated their README files, STM32/body-control/protocol/head-follow/roadmap documentation.

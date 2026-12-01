@@ -747,7 +747,7 @@ export default function MotionControl() {
             )}
           </p>
           <a
-            href={source("docs/freertos-motion-control.md")}
+            href={source("docs/firmware/freertos-motion-control.md")}
             target="_blank"
             rel="noreferrer"
           >

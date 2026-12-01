@@ -1,8 +1,8 @@
 # C.U.T.Y Electronics
 
-KiCad is the PCB source-of-truth area. `kicad/` contains the carrier project and its `fab/` exports; `schematics/` and `datasheets/` remain available for additional exports and component references.
+KiCad is the PCB source of truth. [`kicad/cuty_carrier`](kicad/cuty_carrier/README.md) holds the carrier project, its schematic and its `fab/` exports (Gerbers, BOM, placement files).
 
-The carrier v1.1 documents the STM32F401 Black Pill, Raspberry UART connection, servo connectors, future IMU connector, display/audio and power distribution. The repository records an assembled THT order placed with JLCPCB; receipt, mechanical fit and electrical validation remain pending. Coordinate wiring, rails and grounding with [wiring](../../docs/wiring.md) before hardware integration.
+The carrier v1.1 documents the STM32F401 Black Pill, Raspberry UART connection, servo connectors, future IMU connector, display/audio and power distribution. The board was ordered assembled from JLCPCB and is installed in the fixed robot; the continuity checks and power bring-up are in the [electrical bring-up guide](../../docs/guides/puesta-en-marcha-electrica/README.md). Coordinate wiring, rails and grounding with [wiring](../../docs/hardware/wiring.md) before hardware integration.
 
 
 ## Carrier board v1.1

@@ -53,4 +53,4 @@ The 146,700-byte PCB GLB contains 45 actual mechanical CAD solids. The CAD sourc
 - No live dashboard, authentication, database, robot transport or API existed to migrate. Existing future transport/frame contracts remain modular; Live stays offline by default.
 - Vercel/domain configuration is unchanged. cuty.mx was not reliably reachable from the research environment; production behavior is not certified by local checks.
 
-See [README.md](README.md), [NIDO_INTEGRATION.md](NIDO_INTEGRATION.md) and [EXPERIENCE_PLAN.md](EXPERIENCE_PLAN.md) for current setup, source traceability and design research.
+See [README.md](../README.md), [NIDO_INTEGRATION.md](NIDO_INTEGRATION.md) and [EXPERIENCE_PLAN.md](EXPERIENCE_PLAN.md) for current setup, source traceability and design research.
