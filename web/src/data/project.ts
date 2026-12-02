@@ -94,10 +94,10 @@ export const components = [
     id: "pcb",
     name: "Carrier PCB V1.1",
     tag: bi("ELECTRONICS", "ELECTRÓNICA"),
-    stage: "fabrication",
+    stage: "implemented",
     detail: bi(
-      "100 × 92 mm, two-layer KiCad carrier. The documented order is a JLCPCB THT assembly: 37 components were soldered there; fuse holders, fuses and the JP1 shunt are fitted by hand. Receipt, integration and electrical checks remain pending.",
-      "Carrier KiCad de dos capas, 100 × 92 mm. El pedido documentado es un ensamble THT de JLCPCB: ahí soldaron 37 componentes; los portafusibles, fusibles y el puente JP1 se montan a mano. Faltan recepción, integración y pruebas eléctricas.",
+      "100 × 92 mm, two-layer KiCad carrier, assembled by JLCPCB (37 THT components) with the fuse holders, fuses and JP1 shunt fitted by hand. It passed the short test and the 6 V / 5 V power checks and is installed in the fixed robot.",
+      "Carrier KiCad de dos capas, 100 × 92 mm, ensamblada por JLCPCB (37 componentes THT) con los portafusibles, fusibles y el puente JP1 montados a mano. Pasó la prueba de cortos y las revisiones de 6 V y 5 V y está instalada en el robot fijo.",
     ),
     interface: "KiCad · 2 layers · THT",
     path: "hardware/electronics/kicad/cuty_carrier",
@@ -201,6 +201,18 @@ export const milestones: { stage: Stage; title: Copy; items: Copy[] }[] = [
         "Touchscreen menu and carrier PCB design",
         "Menú táctil y diseño de PCB carrier",
       ),
+      bi(
+        "Fixed V17 robot printed and assembled; carrier PCB short-tested and installed",
+        "Robot V17 fijo impreso y armado; carrier probada contra cortos e instalada",
+      ),
+      bi(
+        "STM32 FreeRTOS firmware with the UART V2 link to the Pi",
+        "Firmware FreeRTOS en la STM32 con el enlace UART V2 a la Pi",
+      ),
+      bi(
+        "Battery power: 6 V servo rail and independent 5 V Pi converter",
+        "Batería: riel de 6 V para servos y convertidor de 5 V independiente para la Pi",
+      ),
     ],
   },
   {
@@ -216,12 +228,8 @@ export const milestones: { stage: Stage; title: Copy; items: Copy[] }[] = [
         "Documentación final de retroiluminación y overlay",
       ),
       bi(
-        "Battery power distribution and independent Pi regulator",
-        "Distribución de batería y regulador Pi independiente",
-      ),
-      bi(
-        "JLCPCB THT order: hand-fit fuse holders, fuses and JP1 shunt; then inspect and test",
-        "Pedido THT en JLCPCB: montar a mano portafusibles, fusibles y puente JP1; después inspeccionar y probar",
+        "Per-axis servo calibration profile and the 19-stage physical validation",
+        "Perfil de calibración por eje y la validación física de 19 etapas",
       ),
     ],
   },
@@ -230,16 +238,8 @@ export const milestones: { stage: Stage; title: Copy; items: Copy[] }[] = [
     title: bi("The next frontier.", "Lo que sigue."),
     items: [
       bi(
-        "STM32 firmware + validated UART protocol",
-        "Firmware STM32 + protocolo UART validado",
-      ),
-      bi(
-        "PWM, servo limits and motion safety",
-        "PWM, límites de servo y seguridad",
-      ),
-      bi(
-        "Servo-driven head PAN and arm motion; future IMU",
-        "Seguimiento mecánico con servos, IMU y PID de cuerpo",
+        "IMU and body control in a future mechanical revision",
+        "IMU y control del cuerpo en una revisión mecánica futura",
       ),
       bi(
         "Live telemetry and connected dashboard",

@@ -194,8 +194,8 @@ export default function AssemblyStory() {
           <p>
             {t(
               bi(
-                "Fixed base, pedestal and torso; only head PAN and both arms have active servo joints. Physical fit and motion remain unvalidated.",
-                "Base, pedestal y cuerpo fijos; solo la cabeza PAN y ambos brazos tienen servos activos. El ajuste y movimiento físicos siguen sin validar.",
+                "Fixed base, pedestal and torso; only head PAN and both arms have active servo joints. This is the version that was printed and assembled.",
+                "Base, pedestal y cuerpo fijos; solo la cabeza PAN y ambos brazos tienen servos activos. Es la versión que se imprimió y armó.",
               ),
             )}
           </p>
@@ -213,8 +213,8 @@ export default function AssemblyStory() {
           <p className="simulation-note">
             {t(
               bi(
-                "The interactive GLB uses 27 original STL meshes with rigid placement. Purchased components are simplified; some fasteners and cable envelopes are omitted. Physical fit and motion remain unvalidated.",
-                "El GLB interactivo usa 27 mallas STL originales colocadas rígidamente. Los componentes comprados son simplificados; faltan algunos tornillos y envolventes de cables. El ajuste y movimiento físicos siguen sin validar.",
+                "The interactive GLB uses 27 original STL meshes with rigid placement. Purchased components are simplified; some fasteners and cable envelopes are omitted.",
+                "El GLB interactivo usa 27 mallas STL originales colocadas rígidamente. Los componentes comprados son simplificados; faltan algunos tornillos y envolventes de cables.",
               ),
             )}
           </p>

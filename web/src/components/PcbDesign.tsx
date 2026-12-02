@@ -83,16 +83,16 @@ export default function PcbDesign() {
         <strong>
           {t(
             bi(
-              "JLCPCB THT ORDER / HAND-FIT PARTS + ELECTRICAL CHECKS PENDING",
-              "PEDIDO THT EN JLCPCB / FALTAN PIEZAS A MANO Y PRUEBAS ELÉCTRICAS",
+              "ASSEMBLED BY JLCPCB / SHORT-TESTED / INSTALLED IN THE FIXED ROBOT",
+              "ENSAMBLADA POR JLCPCB / PROBADA CONTRA CORTOS / INSTALADA EN EL ROBOT FIJO",
             ),
           )}
         </strong>
         <span>
           {t(
             bi(
-              "Carrier V1.1 · 100 × 92 mm · 2 layers · 1.6 mm. JLCPCB soldered 37 THT parts; F1/F2 fuse holders and fuses, plus the JP1 shunt, are hand-fitted. Receipt and electrical validation remain pending.",
-              "Carrier V1.1 · 100 × 92 mm · 2 capas · 1.6 mm. JLCPCB soldó 37 piezas THT; faltan a mano los portafusibles y fusibles F1/F2, además del puente JP1. Falta recibirla y validarla eléctricamente.",
+              "Carrier V1.1 · 100 × 92 mm · 2 layers · 1.6 mm. JLCPCB soldered 37 THT parts; the F1/F2 fuse holders and fuses and the JP1 shunt were fitted by hand. The board passed the short test and the 6 V / 5 V power checks before going into the robot.",
+              "Carrier V1.1 · 100 × 92 mm · 2 capas · 1.6 mm. JLCPCB soldó 37 piezas THT; los portafusibles y fusibles F1/F2 y el puente JP1 se montaron a mano. La placa pasó la prueba de cortos y las revisiones de 6 V y 5 V antes de entrar al robot.",
             ),
           )}
         </span>
