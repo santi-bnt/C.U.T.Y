@@ -6,7 +6,12 @@ import type { Lang, Mood, Reply } from "./brain";
  * en su navegador y solo viaja a la API de Google; no está en el repositorio
  * ni en el sitio publicado. Si la llamada falla, el gemelo usa el cerebro local.
  */
-export const GEMINI_MODEL = "gemini-3.8-flash";
+/* Si un modelo está saturado (503/429) o no existe (404), se prueba el siguiente. */
+export const GEMINI_MODELS = [
+  "gemini-3.8-flash",
+  "gemini-3.6-flash",
+  "gemini-3.5-flash-lite",
+];
 const MOODS: readonly Mood[] = [
   "idle",
   "happy",
@@ -41,8 +46,28 @@ export async function askGemini(
   lang: Lang,
   signal?: AbortSignal,
 ): Promise<Reply> {
+  let lastError = new Error("Gemini sin modelos");
+  for (const model of GEMINI_MODELS) {
+    try {
+      return await askModel(model, key, history, text, lang, signal);
+    } catch (error) {
+      lastError = error as Error;
+      if (!/HTTP (404|429|500|503)/.test(lastError.message)) throw lastError;
+    }
+  }
+  throw lastError;
+}
+
+async function askModel(
+  model: string,
+  key: string,
+  history: readonly Turn[],
+  text: string,
+  lang: Lang,
+  signal?: AbortSignal,
+): Promise<Reply> {
   const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`,
+    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
     {
       method: "POST",
       signal,
@@ -72,7 +97,7 @@ export async function askGemini(
       }),
     },
   );
-  if (!response.ok) throw new Error(`Gemini HTTP ${response.status}`);
+  if (!response.ok) throw new Error(`${model} HTTP ${response.status}`);
   const data = await response.json();
   const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
   const parsed = JSON.parse(String(raw ?? "{}"));
