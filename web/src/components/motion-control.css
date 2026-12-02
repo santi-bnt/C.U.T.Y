@@ -186,6 +186,12 @@
 .mc-architecture-frame {
   max-height: min(72vh, 850px);
 }
+/* Wide screens show the whole diagram; narrow ones keep the scroll box. */
+@media (min-width: 1101px) {
+  .mc-architecture-frame {
+    max-height: none;
+  }
+}
 .mc-architecture-svg {
   display: block;
   width: 100%;
