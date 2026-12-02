@@ -10,7 +10,7 @@ test("DSP controls update the selected FIR and real plotted data", async ({ page
   const section = page.locator("#dsp-filters");
   await section.waitFor({ state: "attached", timeout: 15_000 });
   await section.scrollIntoViewIfNeeded();
-  expect(await section.evaluate((node) => node.nextElementSibling?.id)).toBe("about");
+  expect(await section.evaluate((node) => node.nextElementSibling?.id)).toBe("build-guide");
   await expect(section).toHaveCSS("background-color", "rgb(23, 23, 23)");
   await expect(section.getByRole("heading", { name: "Digital Signal Processing / FIR Filters" })).toBeVisible();
   await expect(page.locator('nav a[href="#dsp-filters"]')).toHaveAttribute("aria-current", "location");

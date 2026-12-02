@@ -1,0 +1,40 @@
+{
+  "esOverrides": {
+    "intro": { "note": "No necesitas saber electrónica: vas a soldar unos pocos puntos, atornillar y conectar. La guía interactiva trae una lista para ir palomeando." },
+    "imprime": { "note": "La tabla de piezas de la guía de la carcasa dice el color y cómo acomodar cada pieza. El pedestal B1 va boca abajo." },
+    "polaridad": { "lines": { "0": "Algunas piezas tienen un lado + y uno −. JLCPCB ya las soldó: solo compara con la imagen." } },
+    "centrar": { "lines": { "1": "Conecta la Black Pill a la computadora por USB‑C y carga este programa. Los clics exactos están en «Más detalles»." } },
+    "c_listo": { "note": "Si algo no prende, revisa la guía de puesta en marcha eléctrica y la sección «Si algo no funciona» de la guía interactiva." }
+  },
+  "buildNotes": {
+    "multi": {
+      "es": "En el multímetro Steren que usamos, «sin conexión» se ve como un 1 a la izquierda de la pantalla, no como OL. Negra en COM (abajo), roja en VΩmA (en medio); el agujero de 10A no se usa.",
+      "en": "On the Steren multimeter we used, “no connection” shows as a 1 on the left of the screen, not OL. Black in COM (bottom), red in VΩmA (middle); the 10A socket is not used."
+    },
+    "cont": {
+      "es": "J1 no tiene tornillos: mete las puntas en sus 2 agujeros dorados. Si al medir J6 se prende débil la luz roja BAT, es normal y confirma que no hay corto. En J5 los números suben mientras se cargan los capacitores: deja las puntas 15 segundos.",
+      "en": "J1 has no screws: push the probes into its 2 gold holes. If the red BAT light glows faintly while testing J6, that's normal and confirms there's no short. On J5 the numbers climb while the capacitors charge: hold the probes for 15 seconds."
+    },
+    "interr": {
+      "es": "Los interruptores se montan en el pedestal (paso 32): el principal a la izquierda viendo la cara de Cuty y el de servos a la derecha.",
+      "en": "The switches mount in the pedestal (step 32): main on the left as you face Cuty, servos on the right."
+    },
+    "buckreg": {
+      "es": "J6 no es una entrada de 5 V: de ahí sale la batería (11 a 12.6 V) hacia la entrada del convertidor. El convertidor tiene que ser de 5 V y 5 A con USB‑C.",
+      "en": "J6 is not a 5 V input: it outputs battery voltage (11–12.6 V) to the converter's input. The converter must be 5 V, 5 A with USB-C."
+    },
+    "prueba": {
+      "es": "¿Marca 0.00? Casi siempre es que J2 y J3 están vacíos o apagados. Revisa también que el switch ON/OFF del buck esté en ON y gira el potenciómetro CV, no el CC.",
+      "en": "Reads 0.00? Almost always J2 and J3 are empty or off. Also check the buck's ON/OFF switch is on, and turn the CV potentiometer, not CC."
+    },
+    "buckout": {
+      "es": "No uses cables Dupont aquí ni en J4: con los 3 servos se calientan y los servos tiemblan o se reinician. Usa cable rojo y negro de 16 AWG.",
+      "en": "Don't use Dupont wires here or on J4: with 3 servos they heat up and the servos jitter or reset. Use 16 AWG red and black wire."
+    }
+  },
+  "code": {
+    "config": { "lang": "ini", "file": "config.txt", "text": "dtparam=uart0=on\nusb_max_current_enable=1" },
+    "centrar": { "lang": "cpp", "file": "centrar_servos.ino", "text": "// C.U.T.Y Fijo · los 3 servos a 90°\n#include <Servo.h>\n// J7 cabeza = PB6, J8 brazo izq = PB7, J9 brazo der = PB8\nconst uint32_t P[] = {PB6,PB7,PB8};\nServo s[3];\nvoid setup() {\n  for (int i = 0; i < 3; i++) {\n    s[i].attach(P[i], 500, 2500);\n    s[i].write(90);\n  }\n}\nvoid loop() {}" }
+  },
+  "detailImages": ["polaridad", "cont", "servos", "pant", "encender"]
+}

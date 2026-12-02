@@ -1,0 +1,1486 @@
+{
+ "source": "docs/guides/armado-cuty-fijo/index.html",
+ "chapters": [
+  {
+   "id": "inicio",
+   "en": "Before you start",
+   "es": "Antes de empezar",
+   "from": 1,
+   "to": 9
+  },
+  {
+   "id": "placa",
+   "en": "The board",
+   "es": "La placa",
+   "from": 10,
+   "to": 14
+  },
+  {
+   "id": "revisar",
+   "en": "Short test",
+   "es": "Revisión",
+   "from": 15,
+   "to": 15
+  },
+  {
+   "id": "energia",
+   "en": "Power",
+   "es": "Energía",
+   "from": 16,
+   "to": 20
+  },
+  {
+   "id": "modulos",
+   "en": "Modules",
+   "es": "Módulos",
+   "from": 21,
+   "to": 25
+  },
+  {
+   "id": "encender",
+   "en": "First power-up",
+   "es": "Primera prueba",
+   "from": 26,
+   "to": 29
+  },
+  {
+   "id": "carcasa",
+   "en": "The body",
+   "es": "El cuerpo",
+   "from": 30,
+   "to": 44
+  }
+ ],
+ "steps": [
+  {
+   "id": "intro",
+   "chapter": "inicio",
+   "noteKind": "tip",
+   "detailImage": false,
+   "es": {
+    "title": "Guía de ensamble",
+    "lines": [
+     "Vas a armar C.U.T.Y, un robot de escritorio, con piezas impresas en 3D y una placa electrónica.",
+     "Primero preparas y pruebas la electrónica sobre la mesa. Después la metes en el cuerpo del robot.",
+     "Sigue los pasos en orden: cada uno dice qué necesitas y cómo saber que quedó bien."
+    ],
+    "note": "No necesitas saber electrónica: vas a soldar unos pocos puntos, atornillar y conectar. La guía interactiva trae una lista para ir palomeando."
+   },
+   "en": {
+    "title": "Assembly guide",
+    "lines": [
+     "You are going to build C.U.T.Y, a desk robot, from 3D-printed parts and an electronics board.",
+     "First you prepare and test the electronics on the table. Then you put them inside the robot's body.",
+     "Follow the steps in order: each one says what you need and how to know it came out right."
+    ],
+    "note": "You don't need to know electronics: you will solder a few joints, drive some screws and plug things in. The interactive guide has a checklist to tick off as you go."
+   }
+  },
+  {
+   "id": "kit",
+   "chapter": "inicio",
+   "noteKind": "ok",
+   "detailImage": false,
+   "es": {
+    "title": "Lo que llega en las 3 cajas",
+    "lines": [
+     "JLCPCB: la placa verde, con casi todas sus piezas ya soldadas.",
+     "Mouser: 2 portafusibles negros, 4 fusibles de colores y 1 jumper (un puentecito negro de plástico).",
+     "Amazon: la Black Pill (tarjeta negra pequeña con USB), 2 reguladores, 2 interruptores, cables, tornillos y topes de silicón."
+    ],
+    "note": "También se usan cosas que el equipo ya tiene: Raspberry Pi 5 con su tarjeta micro‑SD ya preparada, pantalla, ReSpeaker (micrófonos), cámara, bocina, 3 servos MG996R, la batería con su cargador y cables Dupont."
+   },
+   "en": {
+    "title": "What arrives in the 3 boxes",
+    "lines": [
+     "JLCPCB: the green board, with almost all of its parts already soldered.",
+     "Mouser: 2 black fuse holders, 4 colored fuses and 1 jumper (a small black plastic bridge).",
+     "Amazon: the Black Pill (small black board with USB), 2 regulators, 2 switches, wire, screws and silicone feet."
+    ],
+    "note": "You also use things the team already has: a Raspberry Pi 5 with its micro-SD card ready, the display, the ReSpeaker (microphones), camera, speaker, 3 MG996R servos, the battery with its charger, and Dupont wires."
+   }
+  },
+  {
+   "id": "herr",
+   "chapter": "inicio",
+   "noteKind": "tip",
+   "detailImage": false,
+   "es": {
+    "title": "Herramientas",
+    "lines": [
+     "Cautín de 30 a 60 W con su base, soldadura delgada (0.8 mm) y una esponja húmeda para limpiar la punta.",
+     "Multímetro, desarmador de cruz chico, desarmador plano chico, llave allen de 2.5 mm y pinzas pelacables.",
+     "Pistola de silicón, cinta de aislar y una regla."
+    ],
+    "note": "Trabaja en una mesa despejada y con buena luz, sobre algo que no se dañe si cae soldadura.",
+    "need": [
+     "Todo lo de la imagen"
+    ],
+    "check": "Tienes todo a la mano antes de empezar."
+   },
+   "en": {
+    "title": "Tools",
+    "lines": [
+     "A 30–60 W soldering iron with its stand, thin solder (0.8 mm) and a damp sponge to clean the tip.",
+     "Multimeter, small Phillips screwdriver, small flat screwdriver, 2.5 mm hex key and wire strippers.",
+     "Hot-glue gun, electrical tape and a ruler."
+    ],
+    "note": "Work on a clear, well-lit table, on top of something that won't be damaged if solder drips.",
+    "need": [
+     "Everything in the picture"
+    ],
+    "check": "You have everything at hand before you start."
+   }
+  },
+  {
+   "id": "seguro",
+   "chapter": "inicio",
+   "noteKind": "warn",
+   "detailImage": false,
+   "es": {
+    "title": "Seguridad primero",
+    "lines": [
+     "El cautín llega a unos 350 °C: tómalo solo del mango y déjalo siempre en su base.",
+     "La batería guarda mucha energía: nunca juntes sus dos cables y no la piques, dobles ni aplastes.",
+     "Conecta la batería solo cuando un paso lo pida, con los dos interruptores apagados."
+    ],
+    "note": "Si la batería se infla, se calienta mucho o huele raro, desconéctala y no la vuelvas a usar."
+   },
+   "en": {
+    "title": "Safety first",
+    "lines": [
+     "The soldering iron reaches about 350 °C: hold it only by the handle and always put it back in its stand.",
+     "The battery stores a lot of energy: never touch its two wires together, and never pierce, bend or crush it.",
+     "Connect the battery only when a step asks for it, with both switches off."
+    ],
+    "note": "If the battery swells, gets very hot or smells odd, disconnect it and don't use it again."
+   }
+  },
+  {
+   "id": "aprende",
+   "chapter": "inicio",
+   "noteKind": "ok",
+   "detailImage": false,
+   "es": {
+    "title": "Cómo soldar un punto",
+    "lines": [
+     "Calienta el cautín a unos 350 °C y límpiale la punta en la esponja.",
+     "Toca al mismo tiempo la pata y el anillo metálico de la placa durante 2 segundos.",
+     "Acerca la soldadura por el otro lado hasta que se derrita y cubra el anillo. Retira primero la soldadura y luego el cautín."
+    ],
+    "note": "Un buen punto queda brillante y con forma de volcancito. Si quedó una bola o une dos patas, vuelve a calentarlo.",
+    "more": [
+     "Si nunca has soldado, practica primero con un pedazo de cable.",
+     "No muevas la pieza hasta que el punto se enfríe, unos segundos."
+    ]
+   },
+   "en": {
+    "title": "How to solder a joint",
+    "lines": [
+     "Heat the iron to about 350 °C and wipe the tip on the sponge.",
+     "Touch the pin and the board's metal ring at the same time for 2 seconds.",
+     "Feed solder from the other side until it melts and covers the ring. Remove the solder first, then the iron."
+    ],
+    "note": "A good joint is shiny and shaped like a little volcano. If it turned into a ball or bridges two pins, heat it again.",
+    "more": [
+     "If you have never soldered, practice first on a piece of wire.",
+     "Don't move the part until the joint cools, a few seconds."
+    ]
+   }
+  },
+  {
+   "id": "multi",
+   "chapter": "inicio",
+   "noteKind": "tip",
+   "detailImage": false,
+   "es": {
+    "title": "El multímetro",
+    "lines": [
+     "Punta negra en el agujero COM y punta roja en el que dice V Ω.",
+     "Para buscar cortos, gira la perilla al símbolo del sonido •))): si las puntas se tocan, pita.",
+     "Para medir voltaje, gírala a la V con línea recta (⎓), en la escala de 20."
+    ],
+    "note": "OL en la pantalla quiere decir que no hay conexión. Al medir voltaje, el número son directamente los volts.",
+    "buildNote": "En el multímetro Steren que usamos, «sin conexión» se ve como un 1 a la izquierda de la pantalla, no como OL. Negra en COM (abajo), roja en VΩmA (en medio); el agujero de 10A no se usa."
+   },
+   "en": {
+    "title": "The multimeter",
+    "lines": [
+     "Black probe in the COM socket and red probe in the one marked V Ω.",
+     "To look for shorts, turn the dial to the sound symbol •))): if the probes touch, it beeps.",
+     "To measure voltage, turn it to the V with a straight line (⎓), on the 20 range."
+    ],
+    "note": "OL on the screen means there is no connection. When measuring voltage, the number is the volts.",
+    "buildNote": "On the Steren multimeter we used, “no connection” shows as a 1 on the left of the screen, not OL. Black in COM (bottom), red in VΩmA (middle); the 10A socket is not used."
+   }
+  },
+  {
+   "id": "cablea",
+   "chapter": "inicio",
+   "noteKind": "tip",
+   "detailImage": false,
+   "es": {
+    "title": "Cables y bornes verdes",
+    "lines": [
+     "Corta el cable al largo que pida el paso y pela 7 mm de cada punta.",
+     "Tuerce los hilitos y cúbrelos con un poco de soldadura para que no se abran.",
+     "En los bornes verdes: afloja el tornillo, mete la punta hasta el fondo, aprieta y jala suave para comprobar que no sale."
+    ],
+    "note": "Rojo es siempre + y negro es −. La placa tiene marcados + y − junto a cada borne."
+   },
+   "en": {
+    "title": "Wires and green terminals",
+    "lines": [
+     "Cut the wire to the length the step asks for and strip 7 mm from each end.",
+     "Twist the strands and coat them with a little solder so they don't fray.",
+     "In the green terminals: loosen the screw, push the end all the way in, tighten, and tug gently to check it holds."
+    ],
+    "note": "Red is always + and black is −. The board marks + and − next to every terminal."
+   }
+  },
+  {
+   "id": "tornillos",
+   "chapter": "inicio",
+   "noteKind": "tip",
+   "detailImage": false,
+   "es": {
+    "title": "Cómo reconocer los tornillos",
+    "lines": [
+     "El nombre dice grueso × largo en milímetros: un M3×10 mide 3 mm de grueso y 10 mm de largo, sin contar la cabeza.",
+     "Los de cruz y cabeza redonda (kit Taiss) van en el plástico: abren su propia rosca al entrar.",
+     "Los allen negros (kit M3) van en el eje de los servos y se aprietan con la llave de 2.5 mm."
+    ],
+    "note": "Antes de cada paso separa sus tornillos en un vasito. No los aprietes de más: el plástico se barre."
+   },
+   "en": {
+    "title": "How to recognize the screws",
+    "lines": [
+     "The name gives thickness × length in millimetres: an M3×10 is 3 mm thick and 10 mm long, not counting the head.",
+     "The Phillips round-head ones (Taiss kit) go into the plastic: they cut their own thread.",
+     "The black hex ones (M3 kit) go into the servo shafts and are tightened with the 2.5 mm key."
+    ],
+    "note": "Before each step, put its screws in a small cup. Don't overtighten: the plastic strips."
+   }
+  },
+  {
+   "id": "imprime",
+   "chapter": "inicio",
+   "noteKind": "tip",
+   "detailImage": false,
+   "es": {
+    "title": "Imprime las piezas",
+    "lines": [
+     "Las 27 piezas están en la carpeta CUTY_V17_Fijo/STL_imprimir, ya acomodadas para la impresora.",
+     "Ábrelas en Bambu Studio con PLA, capa de 0.2 mm, 3 perímetros y 15 % de relleno giroide.",
+     "Empieza por K4 (cubo del cuello) y pruébalo en un servo: el eje debe entrar firme."
+    ],
+    "note": "La tabla de piezas de la guía de la carcasa dice el color y cómo acomodar cada pieza. El pedestal B1 va boca abajo.",
+    "need": [
+     "Impresora 3D con cama de 18 cm",
+     "≈0.7 kg de PLA"
+    ],
+    "more": [
+     "Antes de imprimir el pedestal y el cajón, mide la batería: debe caber en 109 × 35 × 25 mm. Si es más grande, avisa al equipo para ajustar el modelo.",
+     "Si una pieza dice «soportes», actívalos en Bambu Studio solo donde dice la tabla."
+    ]
+   },
+   "en": {
+    "title": "Print the parts",
+    "lines": [
+     "The 27 parts are in CUTY_V17_Fijo/STL_imprimir, already oriented for the printer.",
+     "Open them in Bambu Studio with PLA, 0.2 mm layers, 3 walls and 15 % gyroid infill.",
+     "Start with K4 (the neck hub) and test it on a servo: the shaft should go in firmly."
+    ],
+    "note": "The parts table in the enclosure guide gives each part's color and orientation. Pedestal B1 prints upside down.",
+    "need": [
+     "3D printer with an 18 cm bed",
+     "≈0.7 kg of PLA"
+    ],
+    "more": [
+     "Before printing the pedestal and the drawer, measure the battery: it must fit in 109 × 35 × 25 mm. If it's bigger, tell the team so the model can be adjusted.",
+     "If a part says “supports”, enable them in Bambu Studio only where the table says."
+    ]
+   }
+  },
+  {
+   "id": "llega",
+   "chapter": "placa",
+   "noteKind": "ok",
+   "detailImage": false,
+   "es": {
+    "title": "Revisa la placa",
+    "lines": [
+     "La placa llega casi completa: JLCPCB ya soldó casi todas sus piezas.",
+     "Faltan 3 cosas que pones tú: los portafusibles F1 y F2 y el jumper de JP1. Los zócalos negros de abajo (U1) se quedan vacíos por ahora.",
+     "Revisa que nada esté chueco, flojo o quemado."
+    ],
+    "note": "Si algo se ve mal, tómale fotos y avisa al equipo antes de seguir.",
+    "check": "Ninguna pieza está rota, chueca o suelta."
+   },
+   "en": {
+    "title": "Check the board",
+    "lines": [
+     "The board arrives almost complete: JLCPCB already soldered nearly all its parts.",
+     "Three things are yours to fit: fuse holders F1 and F2 and the JP1 jumper. The black sockets at the bottom (U1) stay empty for now.",
+     "Check that nothing is crooked, loose or burnt."
+    ],
+    "note": "If something looks wrong, take photos and tell the team before going on.",
+    "check": "No part is broken, crooked or loose."
+   }
+  },
+  {
+   "id": "polaridad",
+   "chapter": "placa",
+   "noteKind": "ok",
+   "detailImage": true,
+   "es": {
+    "title": "Piezas que tienen lado",
+    "lines": [
+     "Algunas piezas tienen un lado + y uno −. JLCPCB ya las soldó: solo compara con la imagen.",
+     "Capacitores grandes: la franja clara a la derecha. Luces (LEDs): el lado plano en el cuadrito.",
+     "Conectores negros grandes (J12 y J13): la muesca hacia arriba.",
+     "Conector amarillo de la batería (XT60): + arriba y − abajo."
+    ],
+    "note": "Si todo coincide, sigue. Si algo está al revés, avisa al equipo."
+   },
+   "en": {
+    "title": "Parts that have a side",
+    "lines": [
+     "Some parts have a + side and a − side. JLCPCB already soldered them: just compare with the picture.",
+     "Large capacitors: the light stripe on the right. Lights (LEDs): the flat side on the square pad.",
+     "Large black connectors (J12 and J13): notch facing up.",
+     "Yellow battery connector (XT60): + on top and − at the bottom."
+    ],
+    "note": "If everything matches, carry on. If something is reversed, tell the team."
+   }
+  },
+  {
+   "id": "soldar",
+   "chapter": "placa",
+   "noteKind": "warn",
+   "detailImage": false,
+   "es": {
+    "title": "Suelda los portafusibles",
+    "lines": [
+     "Los portafusibles negros van en F1 y F2. Cada uno tiene 4 patas y solo entra en un sentido.",
+     "Mételo hasta el fondo, voltea la placa y suelda las 4 patas por abajo, con bastante soldadura: por aquí pasa mucha corriente.",
+     "Pon el jumper (el puentecito negro) en las 2 patitas de JP1, junto a la pieza negra D1."
+    ],
+    "note": "Revisa con lupa que la soldadura no una dos patas vecinas.",
+    "need": [
+     "2 portafusibles Keystone 3568",
+     "Jumper",
+     "Cautín y soldadura"
+    ],
+    "check": "8 puntos brillantes, ninguno unido con otro, y los portafusibles no se mueven."
+   },
+   "en": {
+    "title": "Solder the fuse holders",
+    "lines": [
+     "The black fuse holders go in F1 and F2. Each has 4 pins and only fits one way.",
+     "Push it all the way in, flip the board and solder the 4 pins underneath, with plenty of solder: a lot of current flows here.",
+     "Put the jumper (the small black bridge) on the 2 pins of JP1, next to the black part D1."
+    ],
+    "note": "Check with a magnifier that no solder bridges two neighbouring pins.",
+    "need": [
+     "2 Keystone 3568 fuse holders",
+     "Jumper",
+     "Soldering iron and solder"
+    ],
+    "check": "8 shiny joints, none touching another, and the fuse holders don't move."
+   }
+  },
+  {
+   "id": "bppines",
+   "chapter": "placa",
+   "noteKind": "tip",
+   "detailImage": false,
+   "es": {
+    "title": "Pines de la Black Pill",
+    "lines": [
+     "La Black Pill (la tarjeta negra con USB) trae dos tiras de 20 pines sueltas.",
+     "Mete las tiras en los zócalos negros U1, con la parte larga hacia abajo. Pon la Black Pill encima: chips arriba y USB hacia la orilla derecha.",
+     "Suelda los 40 pines por arriba de la Black Pill. Los zócalos los mantienen derechos."
+    ],
+    "note": "Al terminar sácala jalando parejo: se vuelve a poner más adelante.",
+    "need": [
+     "Black Pill con sus 2 tiras de pines",
+     "Cautín y soldadura"
+    ],
+    "check": "40 puntos brillantes, sin bolas ni puentes, y la Black Pill entra y sale de los zócalos."
+   },
+   "en": {
+    "title": "Black Pill pins",
+    "lines": [
+     "The Black Pill (the black board with USB) comes with two loose 20-pin strips.",
+     "Push the strips into the black U1 sockets, long side down. Place the Black Pill on top: chips up and USB toward the right edge.",
+     "Solder the 40 pins on top of the Black Pill. The sockets keep them straight."
+    ],
+    "note": "When you finish, pull it out evenly: it goes back in later.",
+    "need": [
+     "Black Pill with its 2 pin strips",
+     "Soldering iron and solder"
+    ],
+    "check": "40 shiny joints, no blobs or bridges, and the Black Pill goes in and out of the sockets."
+   }
+  },
+  {
+   "id": "fusibles",
+   "chapter": "placa",
+   "detailImage": false,
+   "es": {
+    "title": "Pon los fusibles",
+    "lines": [
+     "F1: el fusible rojo de 10 A, que protege a los servos.",
+     "F2: el fusible café claro de 5 A, que protege a la Raspberry Pi.",
+     "Entran a presión. Guarda los otros dos de repuesto."
+    ],
+    "need": [
+     "Fusible mini de 10 A (rojo)",
+     "Fusible mini de 5 A (café claro)"
+    ]
+   },
+   "en": {
+    "title": "Fit the fuses",
+    "lines": [
+     "F1: the red 10 A fuse, which protects the servos.",
+     "F2: the light-brown 5 A fuse, which protects the Raspberry Pi.",
+     "They press in. Keep the other two as spares."
+    ],
+    "need": [
+     "10 A mini fuse (red)",
+     "5 A mini fuse (light brown)"
+    ]
+   }
+  },
+  {
+   "id": "cont",
+   "chapter": "revisar",
+   "noteKind": "ok",
+   "detailImage": true,
+   "es": {
+    "title": "Prueba de cortos",
+    "lines": [
+     "Antes de conectar nada, pon el multímetro en el símbolo del sonido •))).",
+     "Por abajo de la placa, toca las dos patas del conector amarillo J1. Luego los dos tornillos de J6 y luego los dos de J5. No debe pitar.",
+     "Si pita, hay un corto: busca soldadura que una dos patas en F1, F2 o la Black Pill y quítala antes de seguir."
+    ],
+    "note": "OL en la pantalla = no hay corto. En J5 un pitido cortito al principio es normal (se cargan los capacitores); un pitido que no para es un corto.",
+    "need": [
+     "Multímetro"
+    ],
+    "check": "Las tres pruebas marcan OL y no pita.",
+    "buildNote": "J1 no tiene tornillos: mete las puntas en sus 2 agujeros dorados. Si al medir J6 se prende débil la luz roja BAT, es normal y confirma que no hay corto. En J5 los números suben mientras se cargan los capacitores: deja las puntas 15 segundos."
+   },
+   "en": {
+    "title": "Short test",
+    "lines": [
+     "Before connecting anything, set the multimeter to the sound symbol •))).",
+     "Under the board, touch the two pins of the yellow connector J1. Then the two screws of J6, then the two of J5. It must not beep.",
+     "If it beeps, there is a short: look for solder bridging two pins on F1, F2 or the Black Pill and remove it before going on."
+    ],
+    "note": "OL on the screen = no short. On J5 a short beep at first is normal (the capacitors charge); a beep that doesn't stop is a short.",
+    "need": [
+     "Multimeter"
+    ],
+    "check": "All three tests read OL and nothing beeps.",
+    "buildNote": "J1 has no screws: push the probes into its 2 gold holes. If the red BAT light glows faintly while testing J6, that's normal and confirms there's no short. On J5 the numbers climb while the capacitors charge: hold the probes for 15 seconds."
+   }
+  },
+  {
+   "id": "cargar",
+   "chapter": "energia",
+   "noteKind": "warn",
+   "detailImage": false,
+   "es": {
+    "title": "Revisa y carga la batería",
+    "lines": [
+     "La batería tiene dos conectores: el amarillo grande (XT60) da la energía y el blanco chico es el de balanceo.",
+     "Prueba que el amarillo de la batería entre en la extensión XT60. Si no entra, se necesita otra extensión.",
+     "Cárgala con su cargador, siguiendo su instructivo: el conector blanco siempre va conectado al cargador."
+    ],
+    "note": "Cárgala sobre algo que no se queme y sin dejarla sola. Cuando el cargador diga que terminó, desconéctala.",
+    "need": [
+     "Batería LiPo 3S 2200 mAh",
+     "Su cargador",
+     "Extensión XT60"
+    ],
+    "check": "La batería entra en la extensión y el cargador marca carga completa."
+   },
+   "en": {
+    "title": "Check and charge the battery",
+    "lines": [
+     "The battery has two connectors: the big yellow one (XT60) carries the power and the small white one is for balancing.",
+     "Check that the battery's yellow plug fits the XT60 extension. If it doesn't, you need a different extension.",
+     "Charge it with its charger, following its manual: the white connector always goes to the charger."
+    ],
+    "note": "Charge it on something that won't burn and don't leave it alone. When the charger says it's done, disconnect it.",
+    "need": [
+     "3S 2200 mAh LiPo battery",
+     "Its charger",
+     "XT60 extension"
+    ],
+    "check": "The battery fits the extension and the charger shows a full charge."
+   }
+  },
+  {
+   "id": "interr",
+   "chapter": "energia",
+   "noteKind": "tip",
+   "detailImage": false,
+   "es": {
+    "title": "Cables de los interruptores",
+    "lines": [
+     "Corta 4 cables de 35 cm: 2 para cada interruptor.",
+     "Atrás de cada interruptor hay 3 patas. Suelda un cable a la marcada + y otro a la marcada ACC. La tercera (la de la luz) queda libre.",
+     "Atornilla los 2 cables del interruptor principal en J2 y los 2 del de servos en J3. Aquí no importa el orden. Déjalos apagados (O)."
+    ],
+    "note": "Cubre las patas soldadas con cinta de aislar. Sin la tercera pata la luz del interruptor no prende: es normal.",
+    "need": [
+     "2 interruptores redondos",
+     "Cable de silicón 16 AWG",
+     "Cautín, cinta de aislar, desarmador plano"
+    ],
+    "check": "Cada interruptor tiene 2 cables firmes y bien atornillados en J2 y J3.",
+    "buildNote": "Los interruptores se montan en el pedestal (paso 32): el principal a la izquierda viendo la cara de Cuty y el de servos a la derecha."
+   },
+   "en": {
+    "title": "Switch wires",
+    "lines": [
+     "Cut 4 wires of 35 cm: 2 for each switch.",
+     "Each switch has 3 pins on the back. Solder one wire to the pin marked + and another to the one marked ACC. The third (the light) stays free.",
+     "Screw the 2 wires of the main switch into J2 and the 2 of the servo switch into J3. Order doesn't matter here. Leave them off (O)."
+    ],
+    "note": "Cover the soldered pins with electrical tape. Without the third pin the switch light doesn't turn on: that's normal.",
+    "need": [
+     "2 round switches",
+     "16 AWG silicone wire",
+     "Soldering iron, electrical tape, flat screwdriver"
+    ],
+    "check": "Each switch has 2 firm wires screwed tight into J2 and J3.",
+    "buildNote": "The switches mount in the pedestal (step 32): main on the left as you face Cuty, servos on the right."
+   }
+  },
+  {
+   "id": "buckreg",
+   "chapter": "energia",
+   "noteKind": "tip",
+   "detailImage": false,
+   "es": {
+    "title": "Los dos reguladores",
+    "lines": [
+     "El buck es la placa azul que baja el voltaje para los servos. Con 2 cables de 15 cm une J4 con su entrada: rojo del + de J4 al IN+ y negro del − al IN−.",
+     "El convertidor de 5 V (cajita negra con cable USB‑C) trae un cable rojo y uno negro: rojo al + de J6 y negro al −.",
+     "Todavía no conectes la salida del buck (OUT) ni el USB‑C a la Pi."
+    ],
+    "note": "En el buck los cables se sueldan en los agujeros marcados IN+ e IN− (o se atornillan si tu buck trae bornes).",
+    "need": [
+     "Buck XL4015 (placa azul)",
+     "Convertidor de 5 V con USB‑C",
+     "Cable rojo y negro"
+    ],
+    "check": "Rojo siempre con + y negro siempre con −, en J4 y en J6.",
+    "buildNote": "J6 no es una entrada de 5 V: de ahí sale la batería (11 a 12.6 V) hacia la entrada del convertidor. El convertidor tiene que ser de 5 V y 5 A con USB‑C."
+   },
+   "en": {
+    "title": "The two regulators",
+    "lines": [
+     "The buck is the blue board that lowers the voltage for the servos. With 2 wires of 15 cm, connect J4 to its input: red from J4 + to IN+ and black from − to IN−.",
+     "The 5 V converter (small black box with a USB-C cable) has a red and a black wire: red to J6 + and black to −.",
+     "Don't connect the buck output (OUT) or the USB-C to the Pi yet."
+    ],
+    "note": "On the buck, the wires are soldered into the holes marked IN+ and IN− (or screwed in if your buck has terminals).",
+    "need": [
+     "XL4015 buck (blue board)",
+     "5 V converter with USB-C",
+     "Red and black wire"
+    ],
+    "check": "Red always on + and black always on −, at J4 and at J6.",
+    "buildNote": "J6 is not a 5 V input: it outputs battery voltage (11–12.6 V) to the converter's input. The converter must be 5 V, 5 A with USB-C."
+   }
+  },
+  {
+   "id": "prueba",
+   "chapter": "energia",
+   "noteKind": "warn",
+   "detailImage": false,
+   "es": {
+    "title": "Primera prueba y ajuste a 6 V",
+    "lines": [
+     "Conecta la batería a J1 con la extensión XT60. Los dos interruptores apagados.",
+     "Prende el interruptor principal: se enciende la luz roja BAT.",
+     "Prende el de servos. Pon el multímetro en V⎓ 20, punta roja en OUT+ y negra en OUT− del buck, y gira el tornillito dorado del buck hasta que marque 6.0.",
+     "Apaga los dos interruptores."
+    ],
+    "note": "El buck viene de fábrica con cualquier voltaje. Si te saltas este ajuste puedes quemar los servos.",
+    "need": [
+     "Batería cargada",
+     "Extensión XT60",
+     "Multímetro",
+     "Desarmador plano chico"
+    ],
+    "check": "El multímetro marca entre 5.9 y 6.1.",
+    "more": [
+     "Si el número sube cuando giras, gira para el otro lado. Son muchas vueltas: es normal."
+    ],
+    "buildNote": "¿Marca 0.00? Casi siempre es que J2 y J3 están vacíos o apagados. Revisa también que el switch ON/OFF del buck esté en ON y gira el potenciómetro CV, no el CC."
+   },
+   "en": {
+    "title": "First test and 6 V adjustment",
+    "lines": [
+     "Connect the battery to J1 with the XT60 extension. Both switches off.",
+     "Turn on the main switch: the red BAT light comes on.",
+     "Turn on the servo switch. Set the multimeter to V⎓ 20, red probe on the buck's OUT+ and black on OUT−, and turn the buck's small gold screw until it reads 6.0.",
+     "Turn both switches off."
+    ],
+    "note": "The buck leaves the factory set to any voltage. If you skip this adjustment you can burn the servos.",
+    "need": [
+     "Charged battery",
+     "XT60 extension",
+     "Multimeter",
+     "Small flat screwdriver"
+    ],
+    "check": "The multimeter reads between 5.9 and 6.1.",
+    "more": [
+     "If the number goes up as you turn, turn the other way. It takes many turns: that's normal."
+    ],
+    "buildNote": "Reads 0.00? Almost always J2 and J3 are empty or off. Also check the buck's ON/OFF switch is on, and turn the CV potentiometer, not CC."
+   }
+  },
+  {
+   "id": "buckout",
+   "chapter": "energia",
+   "detailImage": false,
+   "es": {
+    "title": "Salida del buck a J5",
+    "lines": [
+     "Desconecta la batería.",
+     "Con 2 cables de 15 cm une la salida del buck con J5: OUT+ con el +6V de J5 (abajo) y OUT− con el − de J5 (arriba).",
+     "Ojo: J5 está al revés que J6. Revisa dos veces las marcas + y − de la placa.",
+     "Conecta la batería y prende los dos interruptores: se enciende la luz azul 6V.",
+     "Apaga los dos interruptores y desconecta la batería."
+    ],
+    "need": [
+     "Cable rojo y negro de 15 cm"
+    ],
+    "check": "La luz azul 6V prende con los dos interruptores.",
+    "buildNote": "No uses cables Dupont aquí ni en J4: con los 3 servos se calientan y los servos tiemblan o se reinician. Usa cable rojo y negro de 16 AWG."
+   },
+   "en": {
+    "title": "Buck output to J5",
+    "lines": [
+     "Disconnect the battery.",
+     "With 2 wires of 15 cm, connect the buck output to J5: OUT+ to J5's +6V (bottom) and OUT− to J5's − (top).",
+     "Careful: J5 is the other way round from J6. Check the board's + and − marks twice.",
+     "Connect the battery and turn on both switches: the blue 6V light comes on.",
+     "Turn both switches off and disconnect the battery."
+    ],
+    "need": [
+     "15 cm red and black wire"
+    ],
+    "check": "The blue 6V light comes on with both switches.",
+    "buildNote": "Don't use Dupont wires here or on J4: with 3 servos they heat up and the servos jitter or reset. Use 16 AWG red and black wire."
+   }
+  },
+  {
+   "id": "servos",
+   "chapter": "modulos",
+   "noteKind": "tip",
+   "detailImage": true,
+   "es": {
+    "title": "Conecta los servos",
+    "lines": [
+     "Cada servo tiene un cable de 3 colores: el café (−) va hacia la orilla de la placa, el rojo (+) en medio y el naranja (señal) hacia adentro.",
+     "J7: servo de la cabeza · J8: brazo izquierdo · J9: brazo derecho. J10 y J11 se quedan vacíos."
+    ],
+    "note": "Izquierdo y derecho se ven con el robot de frente a ti. Marca cada servo con cinta: cabeza, izquierdo y derecho.",
+    "need": [
+     "3 servos MG996R",
+     "Cinta para marcarlos"
+    ],
+    "check": "El cable café de los 3 servos queda del lado de la orilla."
+   },
+   "en": {
+    "title": "Connect the servos",
+    "lines": [
+     "Each servo has a 3-color cable: brown (−) toward the edge of the board, red (+) in the middle and orange (signal) toward the inside.",
+     "J7: head servo · J8: left arm · J9: right arm. J10 and J11 stay empty."
+    ],
+    "note": "Left and right are as seen with the robot facing you. Label each servo with tape: head, left and right.",
+    "need": [
+     "3 MG996R servos",
+     "Tape to label them"
+    ],
+    "check": "The brown wire of all 3 servos is on the edge side."
+   }
+  },
+  {
+   "id": "bp",
+   "chapter": "modulos",
+   "detailImage": false,
+   "es": {
+    "title": "Pon la Black Pill",
+    "lines": [
+     "Mete la Black Pill, ya con sus pines, en los zócalos U1: chips arriba y USB hacia la orilla derecha.",
+     "Antes de empujar, compara con las letras impresas en la placa: PB12 y 5V quedan junto al USB.",
+     "El jumper de JP1 que pusiste le da energía."
+    ],
+    "check": "Entró completa, sin pines doblados ni sobrantes."
+   },
+   "en": {
+    "title": "Fit the Black Pill",
+    "lines": [
+     "Push the Black Pill, with its pins, into the U1 sockets: chips up and USB toward the right edge.",
+     "Before pushing, compare with the letters printed on the board: PB12 and 5V sit next to the USB.",
+     "The JP1 jumper you fitted gives it power."
+    ],
+    "check": "It went all the way in, with no bent or spare pins."
+   }
+  },
+  {
+   "id": "resp",
+   "chapter": "modulos",
+   "detailImage": false,
+   "es": {
+    "title": "Micrófonos y bocina",
+    "lines": [
+     "El ReSpeaker (la tarjeta con 2 micrófonos) entra directo en las 40 patitas de J14, acostado sobre la placa y con su pin 1 (el cuadrito) a la derecha, como en la imagen.",
+     "Queda encima de unas resistencias: es normal y no las toca.",
+     "Conecta la bocina en el conector SPK del ReSpeaker."
+    ],
+    "need": [
+     "ReSpeaker 2-Mics",
+     "Bocina"
+    ],
+    "check": "Las 40 patitas entraron parejas en el ReSpeaker."
+   },
+   "en": {
+    "title": "Microphones and speaker",
+    "lines": [
+     "The ReSpeaker (the board with 2 microphones) plugs straight into the 40 pins of J14, lying flat on the board with its pin 1 (the square) on the right, as in the picture.",
+     "It sits over some resistors: that's normal and it doesn't touch them.",
+     "Plug the speaker into the ReSpeaker's SPK connector."
+    ],
+    "need": [
+     "ReSpeaker 2-Mics",
+     "Speaker"
+    ],
+    "check": "All 40 pins went evenly into the ReSpeaker."
+   }
+  },
+  {
+   "id": "pant",
+   "chapter": "modulos",
+   "noteKind": "tip",
+   "detailImage": true,
+   "es": {
+    "title": "Pantalla con cables Dupont",
+    "lines": [
+     "La pantalla se conecta a J13 con cables Dupont (los de puntas negras). El ▽ de J13 marca el pin 1.",
+     "Cada número de J13 va al mismo número de la pantalla. Solo hacen falta 11 cables: pines 1, 4, 6, 11, 18, 19, 21, 22, 23, 24 y 26.",
+     "Para que alcancen hasta la cabeza, alarga cada hilo: un Dupont macho‑hembra unido a uno hembra‑hembra. Deja una vuelta de sobra, porque la cabeza gira."
+    ],
+    "note": "Si la pantalla ya funcionaba en la Pi con Dupont, solo pasa cada cable del pin de la Pi al mismo número de J13.",
+    "need": [
+     "Pantalla 3.5″",
+     "11 Dupont hembra‑hembra",
+     "11 Dupont macho‑hembra"
+    ],
+    "check": "11 cables, cada uno del mismo número en J13 y en la pantalla."
+   },
+   "en": {
+    "title": "Display with Dupont wires",
+    "lines": [
+     "The display connects to J13 with Dupont wires (the ones with black ends). The ▽ on J13 marks pin 1.",
+     "Each number on J13 goes to the same number on the display. Only 11 wires are needed: pins 1, 4, 6, 11, 18, 19, 21, 22, 23, 24 and 26.",
+     "So they reach the head, extend each wire: a male-female Dupont joined to a female-female one. Leave a spare loop, because the head turns."
+    ],
+    "note": "If the display already worked on the Pi with Dupont wires, just move each wire from the Pi pin to the same number on J13.",
+    "need": [
+     "3.5″ display",
+     "11 female-female Dupont wires",
+     "11 male-female Dupont wires"
+    ],
+    "check": "11 wires, each from the same number on J13 and on the display."
+   }
+  },
+  {
+   "id": "pi",
+   "chapter": "modulos",
+   "detailImage": false,
+   "es": {
+    "title": "Raspberry Pi 5 y cámara",
+    "lines": [
+     "Une J12 con la Raspberry Pi con el cable plano gris: el hilo rojo va del lado del ▽ de J12 y, en la Pi, del lado lejos de los USB (pin 1).",
+     "Conecta el cable USB‑C del convertidor de 5 V a la entrada de energía de la Pi.",
+     "Cámara: el cable de 50 cm tiene un lado angosto y uno ancho. Levanta la pestaña de CAM0, mete el angosto con sus contactos dorados mirando al conector de red (Ethernet) y baja la pestaña. El ancho va igual en la cámara."
+    ],
+    "need": [
+     "Raspberry Pi 5",
+     "Cable plano de 40 hilos",
+     "Cable de cámara de 50 cm",
+     "Cámara"
+    ],
+    "check": "El hilo rojo del cable plano está en el pin 1 de los dos lados y el cable de la cámara entró derecho, con las pestañas cerradas.",
+    "more": [
+     "En la cámara, mira dentro de la ranura del conector: sus patitas doradas están arriba o abajo. Mete el cable con sus contactos dorados hacia ese mismo lado.",
+     "Conecta y desconecta la cámara siempre con todo apagado. Un cable al revés puede dañarla."
+    ]
+   },
+   "en": {
+    "title": "Raspberry Pi 5 and camera",
+    "lines": [
+     "Connect J12 to the Raspberry Pi with the grey ribbon cable: the red strand goes on the ▽ side of J12 and, on the Pi, on the side away from the USB ports (pin 1).",
+     "Plug the 5 V converter's USB-C cable into the Pi's power input.",
+     "Camera: the 50 cm cable has a narrow end and a wide end. Lift the CAM0 latch, insert the narrow end with its gold contacts facing the network (Ethernet) port, and close the latch. The wide end goes into the camera the same way."
+    ],
+    "need": [
+     "Raspberry Pi 5",
+     "40-wire ribbon cable",
+     "50 cm camera cable",
+     "Camera"
+    ],
+    "check": "The ribbon's red strand is on pin 1 at both ends and the camera cable went in straight, with the latches closed.",
+    "more": [
+     "On the camera, look into the connector slot: its gold pins are on the top or the bottom. Insert the cable with its gold contacts toward that same side.",
+     "Always plug and unplug the camera with everything off. A reversed cable can damage it."
+    ]
+   }
+  },
+  {
+   "id": "encender",
+   "chapter": "encender",
+   "detailImage": true,
+   "es": {
+    "title": "Primer encendido en la mesa",
+    "lines": [
+     "Con todo conectado y los interruptores apagados, conecta la batería.",
+     "Prende el principal: luz roja BAT. La Raspberry arranca, se prende la luz verde 5V y se ilumina la pantalla.",
+     "Prende el de servos: luz azul 6V.",
+     "Para apagar: primero el de servos. Luego aprieta el botoncito de la Raspberry (junto a su USB‑C; si sale un menú en la pantalla, elige apagar), espera a que su lucecita se ponga roja y al final apaga el principal."
+    ],
+    "check": "Rojo, verde y azul prendidos, y la pantalla muestra la cara o el menú."
+   },
+   "en": {
+    "title": "First power-up on the table",
+    "lines": [
+     "With everything connected and the switches off, connect the battery.",
+     "Turn on the main switch: red BAT light. The Raspberry boots, the green 5V light comes on and the display lights up.",
+     "Turn on the servo switch: blue 6V light.",
+     "To power down: servo switch first. Then press the Raspberry's small button (next to its USB-C; if a menu appears on screen, choose shut down), wait for its light to turn red, and finally turn off the main switch."
+    ],
+    "check": "Red, green and blue lights on, and the display shows the face or the menu."
+   }
+  },
+  {
+   "id": "config",
+   "chapter": "encender",
+   "noteKind": "tip",
+   "detailImage": false,
+   "code": {
+    "lang": "ini",
+    "file": "config.txt",
+    "text": "dtparam=uart0=on\nusb_max_current_enable=1"
+   },
+   "es": {
+    "title": "Ajuste de la Raspberry (una vez)",
+    "lines": [
+     "Apaga todo, saca la tarjeta micro‑SD de la Raspberry y ponla en una computadora.",
+     "Abre la unidad llamada bootfs y abre el archivo config.txt con el Bloc de notas (o TextEdit en Mac).",
+     "Al final agrega estas dos líneas, guarda, expulsa la tarjeta y regrésala a la Raspberry."
+    ],
+    "note": "La primera línea deja que la Raspberry hable con la Black Pill; la segunda les da toda la corriente a sus USB. Si alguien del equipo ya lo hizo, sáltate este paso.",
+    "need": [
+     "Computadora con lector de micro‑SD"
+    ],
+    "check": "config.txt termina con las dos líneas."
+   },
+   "en": {
+    "title": "Raspberry setup (once)",
+    "lines": [
+     "Turn everything off, take the micro-SD card out of the Raspberry and put it in a computer.",
+     "Open the drive called bootfs and open config.txt with Notepad (or TextEdit on a Mac).",
+     "Add these two lines at the end, save, eject the card and put it back in the Raspberry."
+    ],
+    "note": "The first line lets the Raspberry talk to the Black Pill; the second gives its USB ports full current. If someone on the team already did it, skip this step.",
+    "need": [
+     "Computer with a micro-SD reader"
+    ],
+    "check": "config.txt ends with the two lines."
+   }
+  },
+  {
+   "id": "centrar",
+   "chapter": "encender",
+   "noteKind": "ok",
+   "detailImage": false,
+   "code": {
+    "lang": "cpp",
+    "file": "centrar_servos.ino",
+    "text": "// C.U.T.Y Fijo · los 3 servos a 90°\n#include <Servo.h>\n// J7 cabeza = PB6, J8 brazo izq = PB7, J9 brazo der = PB8\nconst uint32_t P[] = {PB6,PB7,PB8};\nServo s[3];\nvoid setup() {\n  for (int i = 0; i < 3; i++) {\n    s[i].attach(P[i], 500, 2500);\n    s[i].write(90);\n  }\n}\nvoid loop() {}"
+   },
+   "es": {
+    "title": "Centra los 3 servos (una vez)",
+    "lines": [
+     "Este paso pone los servos en su punto medio antes de montar brazos y cabeza. Necesitas una computadora con Arduino IDE.",
+     "Conecta la Black Pill a la computadora por USB‑C y carga este programa. Los clics exactos están en «Más detalles».",
+     "Conecta la batería y prende los dos interruptores: los 3 servos giran a su centro y se quedan quietos. No les gires el eje con la mano."
+    ],
+    "note": "La electrónica ya funciona. Apaga todo y desconecta la batería.",
+    "need": [
+     "Computadora",
+     "Cable USB‑C de datos"
+    ],
+    "check": "Los 3 servos se quedaron quietos en su centro.",
+    "more": [
+     "Instala Arduino IDE 2 (arduino.cc) y STM32CubeProgrammer (st.com; es gratis, pide registro).",
+     "En Arduino: Archivo › Preferencias › URLs adicionales del gestor de placas, pega https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json",
+     "Herramientas › Placa › Gestor de placas: busca STM32 e instala «STM32 MCU based boards».",
+     "En Herramientas elige Placa: Generic STM32F4 series · Board part number: BlackPill F401CC · Upload method: STM32CubeProgrammer (DFU).",
+     "Pega el programa. Pon la Black Pill en modo carga: deja apretado el botón BOOT0, aprieta y suelta NRST, y suelta BOOT0.",
+     "Presiona Subir (la flecha →). Cuando diga que terminó, aprieta NRST una vez."
+    ]
+   },
+   "en": {
+    "title": "Center the 3 servos (once)",
+    "lines": [
+     "This step puts the servos at their midpoint before mounting the arms and head. You need a computer with Arduino IDE.",
+     "Connect the Black Pill to the computer over USB-C and upload this program. The exact clicks are under “More details”.",
+     "Connect the battery and turn on both switches: the 3 servos turn to center and stay still. Don't turn their shafts by hand."
+    ],
+    "note": "The electronics work. Turn everything off and disconnect the battery.",
+    "need": [
+     "Computer",
+     "USB-C data cable"
+    ],
+    "check": "The 3 servos stayed still at center.",
+    "more": [
+     "Install Arduino IDE 2 (arduino.cc) and STM32CubeProgrammer (st.com; free, needs an account).",
+     "In Arduino: File › Preferences › Additional boards manager URLs, paste https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json",
+     "Tools › Board › Boards Manager: search for STM32 and install “STM32 MCU based boards”.",
+     "Under Tools choose Board: Generic STM32F4 series · Board part number: BlackPill F401CC · Upload method: STM32CubeProgrammer (DFU).",
+     "Paste the program. Put the Black Pill in upload mode: hold BOOT0, press and release NRST, then release BOOT0.",
+     "Press Upload (the → arrow). When it says it's done, press NRST once."
+    ]
+   }
+  },
+  {
+   "id": "desarma",
+   "chapter": "encender",
+   "noteKind": "tip",
+   "detailImage": false,
+   "es": {
+    "title": "Prepara para el cuerpo",
+    "lines": [
+     "Apaga todo y desconecta la batería.",
+     "Quita la Raspberry con sus cables (el plano, el USB‑C y el de la cámara), la pantalla con sus Dupont, los 3 servos y la bocina.",
+     "Desatornilla de J2 y J3 los cables de los interruptores: van a pasar por el pedestal.",
+     "La Black Pill, el ReSpeaker y los cables del buck y del convertidor se quedan en la placa."
+    ],
+    "note": "Todo se vuelve a conectar igual dentro del robot. Toma una foto antes de desconectar.",
+    "check": "En la placa solo quedan la Black Pill, el ReSpeaker, el buck y el convertidor."
+   },
+   "en": {
+    "title": "Get ready for the body",
+    "lines": [
+     "Turn everything off and disconnect the battery.",
+     "Remove the Raspberry with its cables (ribbon, USB-C and camera), the display with its Dupont wires, the 3 servos and the speaker.",
+     "Unscrew the switch wires from J2 and J3: they will go through the pedestal.",
+     "The Black Pill, the ReSpeaker and the buck and converter wires stay on the board."
+    ],
+    "note": "Everything is reconnected the same way inside the robot. Take a photo before disconnecting.",
+    "check": "Only the Black Pill, the ReSpeaker, the buck and the converter remain on the board."
+   }
+  },
+  {
+   "id": "c_intro",
+   "chapter": "carcasa",
+   "noteKind": "tip",
+   "detailImage": false,
+   "es": {
+    "title": "El cuerpo del robot",
+    "lines": [
+     "El cuerpo son 27 piezas impresas que encajan como bloques, sin pegamento.",
+     "Se arma de abajo hacia arriba: pedestal, esqueleto con la electrónica, cabeza y al final la carcasa y los brazos.",
+     "Solo se mueven la cabeza y los brazos; la base se queda fija."
+    ],
+    "note": "Cada paso dice qué tornillos usar. Si un tornillo entra muy duro, no lo fuerces: revisa que sea el del paso."
+   },
+   "en": {
+    "title": "The robot's body",
+    "lines": [
+     "The body is 27 printed parts that fit together like blocks, with no glue.",
+     "It goes together from the bottom up: pedestal, skeleton with the electronics, head, and finally the shell and the arms.",
+     "Only the head and arms move; the base stays fixed."
+    ],
+    "note": "Each step says which screws to use. If a screw goes in very hard, don't force it: check it's the one for that step."
+   }
+  },
+  {
+   "id": "c_piso",
+   "chapter": "carcasa",
+   "noteKind": "hw",
+   "detailImage": false,
+   "es": {
+    "title": "El piso",
+    "lines": [
+     "Pega los 4 topes de silicón en los huecos redondos de abajo del piso (B2).",
+     "Déjalo en la mesa con los dos rieles hacia arriba."
+    ],
+    "note": "4 topes de silicón",
+    "need": [
+     "B2 · piso",
+     "4 topes de silicón"
+    ]
+   },
+   "en": {
+    "title": "The floor",
+    "lines": [
+     "Stick the 4 silicone feet in the round recesses under the floor (B2).",
+     "Leave it on the table with the two rails facing up."
+    ],
+    "note": "4 silicone feet",
+    "need": [
+     "B2 · floor",
+     "4 silicone feet"
+    ]
+   }
+  },
+  {
+   "id": "c_pedestal",
+   "chapter": "carcasa",
+   "noteKind": "tip",
+   "detailImage": false,
+   "es": {
+    "title": "Pedestal e interruptores",
+    "lines": [
+     "Mete los interruptores a presión en los agujeros de los lados del pedestal (B1): el principal a la izquierda y el de servos a la derecha.",
+     "Pasa sus cables y la extensión XT60 hacia arriba por los dos huecos de la tapa; la extensión, por el izquierdo.",
+     "Baja el pedestal sobre el piso un poco girado a la izquierda hasta que entren las 4 pestañas, y gíralo a la derecha hasta que la abertura de atrás quede sobre los rieles."
+    ],
+    "note": "Así queda trabado. Cuando el cajón esté puesto ya no puede girar y no se abre solo.",
+    "need": [
+     "B1 · pedestal",
+     "2 interruptores con sus cables",
+     "Extensión XT60"
+    ],
+    "check": "El pedestal no se separa del piso y la abertura de atrás está sobre los rieles."
+   },
+   "en": {
+    "title": "Pedestal and switches",
+    "lines": [
+     "Press the switches into the holes on the sides of the pedestal (B1): main on the left and servos on the right.",
+     "Pass their wires and the XT60 extension up through the two holes in the top; the extension through the left one.",
+     "Lower the pedestal onto the floor turned slightly to the left until the 4 tabs drop in, then turn it right until the rear opening sits over the rails."
+    ],
+    "note": "That locks it. Once the drawer is in, it can't turn and won't open by itself.",
+    "need": [
+     "B1 · pedestal",
+     "2 switches with their wires",
+     "XT60 extension"
+    ],
+    "check": "The pedestal doesn't come off the floor and the rear opening sits over the rails."
+   }
+  },
+  {
+   "id": "c_soporte",
+   "chapter": "carcasa",
+   "noteKind": "hw",
+   "detailImage": false,
+   "es": {
+    "title": "Soporte de la plataforma",
+    "lines": [
+     "Pon el soporte gris (B4) en el centro de la tapa, con sus 4 agujeros hondos encima de los 4 de la tapa.",
+     "Atorníllalo desde arriba. Las cabezas quedan escondidas dentro del soporte."
+    ],
+    "note": "4 × M3×12 (Taiss)",
+    "need": [
+     "B4 · soporte",
+     "4 tornillos M3×12"
+    ],
+    "check": "El soporte no se mueve."
+   },
+   "en": {
+    "title": "Platform support",
+    "lines": [
+     "Place the grey support (B4) in the center of the top, with its 4 deep holes over the 4 holes in the top.",
+     "Screw it down from above. The heads stay hidden inside the support."
+    ],
+    "note": "4 × M3×12 (Taiss)",
+    "need": [
+     "B4 · support",
+     "4 M3×12 screws"
+    ],
+    "check": "The support doesn't move."
+   }
+  },
+  {
+   "id": "c_plataforma",
+   "chapter": "carcasa",
+   "noteKind": "hw",
+   "detailImage": false,
+   "es": {
+    "title": "Plataforma y columna",
+    "lines": [
+     "En la mesa, mete la columna (K2) en la ranura de la plataforma (K1) y atorníllala por abajo con 2 tornillos.",
+     "Pon la plataforma sobre el soporte, pasando los cables por los huecos de sus lados, y atorníllala desde arriba con 4 tornillos.",
+     "Los dos tornillos de atrás quedan debajo de la Raspberry: ponlos antes de montarla."
+    ],
+    "note": "2 × M3×12 (columna) · 4 × M3×10 (plataforma), Taiss",
+    "need": [
+     "K1 · plataforma",
+     "K2 · columna",
+     "2 × M3×12",
+     "4 × M3×10"
+    ],
+    "check": "La columna queda derecha y la plataforma firme sobre el soporte."
+   },
+   "en": {
+    "title": "Platform and column",
+    "lines": [
+     "On the table, slide the column (K2) into the platform's slot (K1) and screw it from below with 2 screws.",
+     "Put the platform on the support, passing the wires through the holes on its sides, and screw it from above with 4 screws.",
+     "The two rear screws end up under the Raspberry: fit them before mounting it."
+    ],
+    "note": "2 × M3×12 (column) · 4 × M3×10 (platform), Taiss",
+    "need": [
+     "K1 · platform",
+     "K2 · column",
+     "2 × M3×12",
+     "4 × M3×10"
+    ],
+    "check": "The column stands straight and the platform sits firmly on the support."
+   }
+  },
+  {
+   "id": "c_placa",
+   "chapter": "carcasa",
+   "noteKind": "hw",
+   "detailImage": false,
+   "es": {
+    "title": "Placa electrónica",
+    "lines": [
+     "Atornilla la placa en los 4 postes del frente de la columna, con la Black Pill y el ReSpeaker puestos.",
+     "Atornilla otra vez los cables de los interruptores en J2 (principal) y J3 (servos), y conecta la extensión XT60 en J1."
+    ],
+    "note": "4 × M3×8 (Taiss)",
+    "need": [
+     "La placa",
+     "4 × M3×8"
+    ],
+    "check": "Los cables de los interruptores están firmes y la extensión XT60 está conectada en J1."
+   },
+   "en": {
+    "title": "Electronics board",
+    "lines": [
+     "Screw the board onto the 4 posts on the front of the column, with the Black Pill and ReSpeaker fitted.",
+     "Screw the switch wires back into J2 (main) and J3 (servos), and plug the XT60 extension into J1."
+    ],
+    "note": "4 × M3×8 (Taiss)",
+    "need": [
+     "The board",
+     "4 × M3×8"
+    ],
+    "check": "The switch wires are firm and the XT60 extension is plugged into J1."
+   }
+  },
+  {
+   "id": "c_pi",
+   "chapter": "carcasa",
+   "noteKind": "hw",
+   "detailImage": false,
+   "es": {
+    "title": "Raspberry Pi 5",
+    "lines": [
+     "La Raspberry va acostada sobre la plataforma, detrás de la columna.",
+     "Atorníllala en sus 4 postes y conecta el cable plano de J12, que pasa por el lado derecho de la columna.",
+     "Conecta el cable de la cámara en CAM0 igual que en la mesa (contactos hacia el conector de red) y súbelo por la espalda."
+    ],
+    "note": "4 × M2×8 (Taiss)",
+    "need": [
+     "Raspberry Pi 5",
+     "4 × M2×8"
+    ]
+   },
+   "en": {
+    "title": "Raspberry Pi 5",
+    "lines": [
+     "The Raspberry lies flat on the platform, behind the column.",
+     "Screw it onto its 4 posts and plug in the ribbon cable from J12, which runs along the right side of the column.",
+     "Plug the camera cable into CAM0 as on the table (contacts toward the network port) and route it up the back."
+    ],
+    "note": "4 × M2×8 (Taiss)",
+    "need": [
+     "Raspberry Pi 5",
+     "4 × M2×8"
+    ]
+   }
+  },
+  {
+   "id": "c_rack",
+   "chapter": "carcasa",
+   "noteKind": "hw",
+   "detailImage": false,
+   "es": {
+    "title": "Soporte de los reguladores",
+    "lines": [
+     "El buck (placa azul) va contra la columna con sus conexiones arriba; el convertidor de 5 V va de pie en su repisa.",
+     "Atornilla el soporte (K5) a la columna con sus 4 orejas.",
+     "Sus cables salen por la ranura de abajo: el rojo y el negro siguen en J6 y el USB‑C va a la Raspberry."
+    ],
+    "note": "4 × M3×10 (Taiss), desde el frente de la columna",
+    "need": [
+     "K5 · soporte",
+     "4 × M3×10"
+    ]
+   },
+   "en": {
+    "title": "Regulator rack",
+    "lines": [
+     "The buck (blue board) sits against the column with its connections on top; the 5 V converter stands on its shelf.",
+     "Screw the rack (K5) to the column with its 4 tabs.",
+     "Their wires come out through the bottom slot: red and black stay in J6 and the USB-C goes to the Raspberry."
+    ],
+    "note": "4 × M3×10 (Taiss), from the front of the column",
+    "need": [
+     "K5 · rack",
+     "4 × M3×10"
+    ]
+   }
+  },
+  {
+   "id": "c_hombros",
+   "chapter": "carcasa",
+   "noteKind": "hw",
+   "detailImage": false,
+   "es": {
+    "title": "Hombros y cuello",
+    "lines": [
+     "Mete los 2 servos de los brazos (ya centrados) desde adentro de los hombros (K3), con el eje hacia afuera, y atorníllalos.",
+     "Atornilla los hombros arriba de la columna y conecta los servos: el izquierdo en J8 y el derecho en J9, con el cable café hacia la orilla.",
+     "Al final, el cubo del cuello (K4) sobre la viga de los hombros."
+    ],
+    "note": "8 × M3×10 · 2 × M3×12 · 3 × M3×8 (Taiss)",
+    "need": [
+     "K3 · hombros",
+     "K4 · cuello",
+     "Servos de los brazos"
+    ],
+    "check": "Los dos ejes de los servos salen hacia los lados."
+   },
+   "en": {
+    "title": "Shoulders and neck",
+    "lines": [
+     "Insert the 2 arm servos (already centered) from inside the shoulders (K3), shaft facing out, and screw them in.",
+     "Screw the shoulders onto the top of the column and connect the servos: left in J8 and right in J9, brown wire toward the edge.",
+     "Finally, the neck hub (K4) on the shoulder beam."
+    ],
+    "note": "8 × M3×10 · 2 × M3×12 · 3 × M3×8 (Taiss)",
+    "need": [
+     "K3 · shoulders",
+     "K4 · neck",
+     "Arm servos"
+    ],
+    "check": "Both servo shafts point out to the sides."
+   }
+  },
+  {
+   "id": "c_visor",
+   "chapter": "carcasa",
+   "noteKind": "hw",
+   "detailImage": false,
+   "es": {
+    "title": "Pantalla y cámara en el visor",
+    "lines": [
+     "La pantalla va de cara contra el visor negro (H3), dentro de sus costillas, y dos barras la sujetan por detrás.",
+     "La cámara entra desde arriba entre sus dos guías, con el lente en la ventana redonda; una barrita la aprieta por detrás.",
+     "Conecta los 11 Dupont de J13 a la pantalla y el cable a la cámara antes de cerrar la cabeza."
+    ],
+    "note": "6 × M2×10 (Taiss): 4 en las barras de la pantalla y 2 en la de la cámara",
+    "need": [
+     "H3 · visor",
+     "H4 · barras",
+     "Pantalla y cámara"
+    ],
+    "check": "La pantalla se ve centrada por el frente y el lente asoma por la ventana."
+   },
+   "en": {
+    "title": "Display and camera in the visor",
+    "lines": [
+     "The display goes face-first against the black visor (H3), inside its ribs, and two bars hold it from behind.",
+     "The camera slides in from the top between its two guides, lens in the round window; a small bar presses it from behind.",
+     "Connect the 11 Dupont wires from J13 to the display and the cable to the camera before closing the head."
+    ],
+    "note": "6 × M2×10 (Taiss): 4 in the display bars and 2 in the camera bar",
+    "need": [
+     "H3 · visor",
+     "H4 · bars",
+     "Display and camera"
+    ],
+    "check": "The display looks centered from the front and the lens shows through the window."
+   }
+  },
+  {
+   "id": "c_cabeza",
+   "chapter": "carcasa",
+   "noteKind": "hw",
+   "detailImage": false,
+   "es": {
+    "title": "La cabeza",
+    "lines": [
+     "Atornilla el servo de la cabeza (ya centrado) a su base (H5) con 4 tornillos y conecta su cable en J7.",
+     "Mete el visor en el casco del frente (H1) y cierra con el de atrás (H2). Presiona las orejas y la antena: mantienen todo unido.",
+     "Atornilla la base a los cascos desde abajo con otros 4 tornillos.",
+     "Monta la cabeza en el cubo mirando al frente y fíjala con el allen largo (M3×20) desde abajo. Deja una vuelta de cable para que pueda girar."
+    ],
+    "note": "8 × M3×10 (Taiss) · 1 × M3×20 allen",
+    "need": [
+     "H1, H2, H5, H6, H7, H8",
+     "Servo de la cabeza"
+    ],
+    "check": "La cabeza mira al frente y los cables tienen una vuelta de sobra."
+   },
+   "en": {
+    "title": "The head",
+    "lines": [
+     "Screw the head servo (already centered) to its base (H5) with 4 screws and plug its cable into J7.",
+     "Put the visor into the front shell (H1) and close it with the back shell (H2). Press in the ears and antenna: they hold everything together.",
+     "Screw the base to the shells from below with another 4 screws.",
+     "Mount the head on the hub facing forward and fix it with the long hex screw (M3×20) from below. Leave a loop of cable so it can turn."
+    ],
+    "note": "8 × M3×10 (Taiss) · 1 × M3×20 hex",
+    "need": [
+     "H1, H2, H5, H6, H7, H8",
+     "Head servo"
+    ],
+    "check": "The head faces forward and the wires have a spare loop."
+   }
+  },
+  {
+   "id": "c_carcasa",
+   "chapter": "carcasa",
+   "noteKind": "tip",
+   "detailImage": false,
+   "es": {
+    "title": "Panza y espalda",
+    "lines": [
+     "Acuesta la bocina en el hueco de la rejilla naranja (S3), con la cara hacia afuera, y pégala con 2 puntos de silicón. Conecta su cable en SPK del ReSpeaker y encaja la rejilla en la panza (S1).",
+     "Desliza la panza por el frente y la espalda (S2) por atrás, sobre el pedestal, hasta que se enganchen en la plataforma.",
+     "Pon el tapón naranja (S4) en el agujero del costado."
+    ],
+    "note": "Todavía pueden salirse: los brazos las cierran en el siguiente paso.",
+    "need": [
+     "S1, S2, S3, S4",
+     "Bocina",
+     "Pistola de silicón"
+    ]
+   },
+   "en": {
+    "title": "Belly and back",
+    "lines": [
+     "Lay the speaker in the orange grille's recess (S3), face out, and fix it with 2 dots of hot glue. Plug its cable into the ReSpeaker's SPK and snap the grille into the belly (S1).",
+     "Slide the belly on from the front and the back (S2) from behind, over the pedestal, until they hook onto the platform.",
+     "Put the orange plug (S4) in the side hole."
+    ],
+    "note": "They can still come off: the arms lock them in the next step.",
+    "need": [
+     "S1, S2, S3, S4",
+     "Speaker",
+     "Hot-glue gun"
+    ]
+   }
+  },
+  {
+   "id": "c_brazos",
+   "chapter": "carcasa",
+   "noteKind": "hw",
+   "detailImage": false,
+   "es": {
+    "title": "Brazos, manos y tapas",
+    "lines": [
+     "Pasa cada brazo (A1, A2) por su agujero hasta el eje del servo, apuntando hacia abajo, y atorníllalo con un allen.",
+     "Presiona las tapas naranjas (A5, A6) sobre el tornillo.",
+     "Las manos (A3, A4) entran a presión en la punta de cada brazo."
+    ],
+    "note": "2 × M3×12 allen",
+    "need": [
+     "A1 a A6",
+     "2 × M3×12 allen"
+    ],
+    "check": "Los dos brazos cuelgan derechos hacia abajo."
+   },
+   "en": {
+    "title": "Arms, hands and caps",
+    "lines": [
+     "Pass each arm (A1, A2) through its hole onto the servo shaft, pointing down, and screw it with a hex screw.",
+     "Press the orange caps (A5, A6) over the screw.",
+     "The hands (A3, A4) press onto the end of each arm."
+    ],
+    "note": "2 × M3×12 hex",
+    "need": [
+     "A1 to A6",
+     "2 × M3×12 hex"
+    ],
+    "check": "Both arms hang straight down."
+   }
+  },
+  {
+   "id": "c_bateria",
+   "chapter": "carcasa",
+   "noteKind": "tip",
+   "detailImage": false,
+   "es": {
+    "title": "Batería",
+    "lines": [
+     "Pon la batería acostada a lo largo en el cajón (B3), con los cables hacia el frente.",
+     "Conéctala a la extensión XT60 y acomoda el conector en el espacio de la izquierda dentro del pedestal.",
+     "Mete el cajón por la abertura de atrás, sobre los rieles, hasta que caiga en su tope."
+    ],
+    "note": "Para cargarla, saca el cajón por atrás, desconecta el XT60 afuera del robot y cárgala como en el paso «Revisa y carga la batería».",
+    "need": [
+     "B3 · cajón",
+     "Batería cargada"
+    ],
+    "check": "El cajón queda al ras del pedestal."
+   },
+   "en": {
+    "title": "Battery",
+    "lines": [
+     "Lay the battery lengthwise in the drawer (B3), wires toward the front.",
+     "Connect it to the XT60 extension and tuck the connector into the space on the left inside the pedestal.",
+     "Slide the drawer in through the rear opening, over the rails, until it drops onto its stop."
+    ],
+    "note": "To charge it, slide the drawer out the back, unplug the XT60 outside the robot and charge it as in “Check and charge the battery”.",
+    "need": [
+     "B3 · drawer",
+     "Charged battery"
+    ],
+    "check": "The drawer sits flush with the pedestal."
+   }
+  },
+  {
+   "id": "c_listo",
+   "chapter": "carcasa",
+   "noteKind": "ok",
+   "detailImage": false,
+   "es": {
+    "title": "¡Listo!",
+    "lines": [
+     "Prende el interruptor principal y después el de servos.",
+     "Para apagar: primero el de servos y después el principal.",
+     "C.U.T.Y ya puede verte, escucharte y saludarte."
+    ],
+    "note": "Si algo no prende, revisa la guía de puesta en marcha eléctrica y la sección «Si algo no funciona» de la guía interactiva."
+   },
+   "en": {
+    "title": "Done!",
+    "lines": [
+     "Turn on the main switch, then the servo switch.",
+     "To turn off: servo switch first, then the main one.",
+     "C.U.T.Y can now see you, hear you and wave at you."
+    ],
+    "note": "If something doesn't power up, check the electrical bring-up guide and the troubleshooting section of the interactive guide."
+   }
+  }
+ ]
+}

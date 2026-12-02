@@ -41,6 +41,7 @@ import PcbDesign from "./components/PcbDesign";
 import WiringConnections from "./components/WiringConnections";
 import MotionControl from "./components/MotionControl";
 import DigitalSignalProcessing from "./components/DigitalSignalProcessing";
+import BuildGuide from "./components/BuildGuide";
 const RobotViewer = lazy(() => import("./viewer/RobotViewer"));
 
 function Heading({ first, second }: { first: Copy; second?: Copy }) {
@@ -98,6 +99,7 @@ function Header({ motion }: { motion: StoryMotion }) {
     { id: "wiring", label: bi("Wiring & Connections", "Conexiones") },
     { id: "motion-control", label: bi("FreeRTOS", "FreeRTOS") },
     { id: "dsp-filters", label: bi("DSP / FIR", "DSP / FIR") },
+    { id: "build-guide", label: bi("Build guide", "Guía de armado") },
     { id: "development", label: bi("Development", "Desarrollo") },
     { id: "live", label: bi("C.U.T.Y. Live", "C.U.T.Y. Live") },
   ];
@@ -105,23 +107,31 @@ function Header({ motion }: { motion: StoryMotion }) {
     () =>
       motion.subscribe(() => {
         const chapter = Math.round(motion.progress);
-        const bounds = document
-          .getElementById("motion-control")
-          ?.getBoundingClientRect();
-        const inMotion =
-          !!bounds &&
-          bounds.top <= window.innerHeight * 0.5 &&
-          bounds.bottom > window.innerHeight * 0.5;
+        const atMiddle = (id: string) => {
+          const bounds = document.getElementById(id)?.getBoundingClientRect();
+          return (
+            !!bounds &&
+            bounds.top <= window.innerHeight * 0.5 &&
+            bounds.bottom > window.innerHeight * 0.5
+          );
+        };
+        const inMotion = atMiddle("motion-control");
+        // La guía de armado no es un capítulo de la cámara: se marca aparte.
+        const inGuide = atMiddle("build-guide");
         if (header.current) {
           header.current.dataset.tone =
-            inMotion || [1, 3, 5, 7].includes(chapter) ? "ink" : "paper";
+            !inGuide && (inMotion || [1, 3, 5, 7].includes(chapter))
+              ? "ink"
+              : "paper";
+          const current = inGuide
+            ? "build-guide"
+            : inMotion
+              ? "motion-control"
+              : chapterIds[chapter];
           header.current
             .querySelectorAll<HTMLAnchorElement>("nav a")
             .forEach((link) => {
-              if (
-                link.hash ===
-                `#${inMotion ? "motion-control" : chapterIds[chapter]}`
-              )
+              if (link.hash === `#${current}`)
                 link.setAttribute("aria-current", "location");
               else link.removeAttribute("aria-current");
             });
@@ -270,12 +280,14 @@ function Portfolio() {
               )}
             </a>
             <span>
-              {t(
-                bi(
-                  "REAL V17 ASSEMBLY / IN DEVELOPMENT",
-                  "ENSAMBLAJE V17 REAL / EN DESARROLLO",
-                ),
-              )}
+              <a href="#build-guide">
+                {t(
+                  bi(
+                    "FIXED V17 / BUILT · BUILD YOUR OWN →",
+                    "V17 FIJA / CONSTRUIDA · ARMA LA TUYA →",
+                  ),
+                )}
+              </a>
             </span>
           </div>
         </section>
@@ -318,8 +330,8 @@ function Portfolio() {
             <span>
               {t(
                 bi(
-                  "Physical servo motion remains planned",
-                  "Movimiento físico de servos aún planeado",
+                  "Head and arm servos driven by the STM32",
+                  "Cabeza y brazos movidos por servos con STM32",
                 ),
               )}
             </span>
@@ -616,6 +628,7 @@ function Portfolio() {
 
         <MotionControl />
         <DigitalSignalProcessing />
+        <BuildGuide />
         <section className="project-outro paper" id="about">
           <p className="eyebrow">
             {t(bi("BUILT OUT OF CURIOSITY", "CREADO POR CURIOSIDAD"))}
@@ -663,6 +676,10 @@ function Portfolio() {
               "Ingeniería independiente. Abierto por diseño.",
             ),
           )}
+          <span className="footer-team">
+            Santiago Benavent · Joshua Menchaca · Andre Pinto · Tec de Monterrey
+            GDL
+          </span>
         </p>
         <a href="#home">{t(bi("Back to top ↑", "Volver arriba ↑"))}</a>
         <button

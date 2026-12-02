@@ -1,0 +1,474 @@
+{
+  "intro": {
+    "title": "Assembly guide",
+    "lines": [
+      "You are going to build C.U.T.Y, a desk robot, from 3D-printed parts and an electronics board.",
+      "First you prepare and test the electronics on the table. Then you put them inside the robot's body.",
+      "Follow the steps in order: each one says what you need and how to know it came out right."
+    ],
+    "note": "You don't need to know electronics: you will solder a few joints, drive some screws and plug things in. The interactive guide has a checklist to tick off as you go."
+  },
+  "kit": {
+    "title": "What arrives in the 3 boxes",
+    "lines": [
+      "JLCPCB: the green board, with almost all of its parts already soldered.",
+      "Mouser: 2 black fuse holders, 4 colored fuses and 1 jumper (a small black plastic bridge).",
+      "Amazon: the Black Pill (small black board with USB), 2 regulators, 2 switches, wire, screws and silicone feet."
+    ],
+    "note": "You also use things the team already has: a Raspberry Pi 5 with its micro-SD card ready, the display, the ReSpeaker (microphones), camera, speaker, 3 MG996R servos, the battery with its charger, and Dupont wires."
+  },
+  "herr": {
+    "title": "Tools",
+    "lines": [
+      "A 30–60 W soldering iron with its stand, thin solder (0.8 mm) and a damp sponge to clean the tip.",
+      "Multimeter, small Phillips screwdriver, small flat screwdriver, 2.5 mm hex key and wire strippers.",
+      "Hot-glue gun, electrical tape and a ruler."
+    ],
+    "note": "Work on a clear, well-lit table, on top of something that won't be damaged if solder drips.",
+    "need": ["Everything in the picture"],
+    "check": "You have everything at hand before you start."
+  },
+  "seguro": {
+    "title": "Safety first",
+    "lines": [
+      "The soldering iron reaches about 350 °C: hold it only by the handle and always put it back in its stand.",
+      "The battery stores a lot of energy: never touch its two wires together, and never pierce, bend or crush it.",
+      "Connect the battery only when a step asks for it, with both switches off."
+    ],
+    "note": "If the battery swells, gets very hot or smells odd, disconnect it and don't use it again."
+  },
+  "aprende": {
+    "title": "How to solder a joint",
+    "lines": [
+      "Heat the iron to about 350 °C and wipe the tip on the sponge.",
+      "Touch the pin and the board's metal ring at the same time for 2 seconds.",
+      "Feed solder from the other side until it melts and covers the ring. Remove the solder first, then the iron."
+    ],
+    "note": "A good joint is shiny and shaped like a little volcano. If it turned into a ball or bridges two pins, heat it again.",
+    "more": [
+      "If you have never soldered, practice first on a piece of wire.",
+      "Don't move the part until the joint cools, a few seconds."
+    ]
+  },
+  "multi": {
+    "title": "The multimeter",
+    "lines": [
+      "Black probe in the COM socket and red probe in the one marked V Ω.",
+      "To look for shorts, turn the dial to the sound symbol •))): if the probes touch, it beeps.",
+      "To measure voltage, turn it to the V with a straight line (⎓), on the 20 range."
+    ],
+    "note": "OL on the screen means there is no connection. When measuring voltage, the number is the volts."
+  },
+  "cablea": {
+    "title": "Wires and green terminals",
+    "lines": [
+      "Cut the wire to the length the step asks for and strip 7 mm from each end.",
+      "Twist the strands and coat them with a little solder so they don't fray.",
+      "In the green terminals: loosen the screw, push the end all the way in, tighten, and tug gently to check it holds."
+    ],
+    "note": "Red is always + and black is −. The board marks + and − next to every terminal."
+  },
+  "tornillos": {
+    "title": "How to recognize the screws",
+    "lines": [
+      "The name gives thickness × length in millimetres: an M3×10 is 3 mm thick and 10 mm long, not counting the head.",
+      "The Phillips round-head ones (Taiss kit) go into the plastic: they cut their own thread.",
+      "The black hex ones (M3 kit) go into the servo shafts and are tightened with the 2.5 mm key."
+    ],
+    "note": "Before each step, put its screws in a small cup. Don't overtighten: the plastic strips."
+  },
+  "imprime": {
+    "title": "Print the parts",
+    "lines": [
+      "The 27 parts are in CUTY_V17_Fijo/STL_imprimir, already oriented for the printer.",
+      "Open them in Bambu Studio with PLA, 0.2 mm layers, 3 walls and 15 % gyroid infill.",
+      "Start with K4 (the neck hub) and test it on a servo: the shaft should go in firmly."
+    ],
+    "note": "The parts table in the enclosure guide gives each part's color and orientation. Pedestal B1 prints upside down.",
+    "need": ["3D printer with an 18 cm bed", "≈0.7 kg of PLA"],
+    "more": [
+      "Before printing the pedestal and the drawer, measure the battery: it must fit in 109 × 35 × 25 mm. If it's bigger, tell the team so the model can be adjusted.",
+      "If a part says “supports”, enable them in Bambu Studio only where the table says."
+    ]
+  },
+  "llega": {
+    "title": "Check the board",
+    "lines": [
+      "The board arrives almost complete: JLCPCB already soldered nearly all its parts.",
+      "Three things are yours to fit: fuse holders F1 and F2 and the JP1 jumper. The black sockets at the bottom (U1) stay empty for now.",
+      "Check that nothing is crooked, loose or burnt."
+    ],
+    "note": "If something looks wrong, take photos and tell the team before going on.",
+    "check": "No part is broken, crooked or loose."
+  },
+  "polaridad": {
+    "title": "Parts that have a side",
+    "lines": [
+      "Some parts have a + side and a − side. JLCPCB already soldered them: just compare with the picture.",
+      "Large capacitors: the light stripe on the right. Lights (LEDs): the flat side on the square pad.",
+      "Large black connectors (J12 and J13): notch facing up.",
+      "Yellow battery connector (XT60): + on top and − at the bottom."
+    ],
+    "note": "If everything matches, carry on. If something is reversed, tell the team."
+  },
+  "soldar": {
+    "title": "Solder the fuse holders",
+    "lines": [
+      "The black fuse holders go in F1 and F2. Each has 4 pins and only fits one way.",
+      "Push it all the way in, flip the board and solder the 4 pins underneath, with plenty of solder: a lot of current flows here.",
+      "Put the jumper (the small black bridge) on the 2 pins of JP1, next to the black part D1."
+    ],
+    "note": "Check with a magnifier that no solder bridges two neighbouring pins.",
+    "need": ["2 Keystone 3568 fuse holders", "Jumper", "Soldering iron and solder"],
+    "check": "8 shiny joints, none touching another, and the fuse holders don't move."
+  },
+  "bppines": {
+    "title": "Black Pill pins",
+    "lines": [
+      "The Black Pill (the black board with USB) comes with two loose 20-pin strips.",
+      "Push the strips into the black U1 sockets, long side down. Place the Black Pill on top: chips up and USB toward the right edge.",
+      "Solder the 40 pins on top of the Black Pill. The sockets keep them straight."
+    ],
+    "note": "When you finish, pull it out evenly: it goes back in later.",
+    "need": ["Black Pill with its 2 pin strips", "Soldering iron and solder"],
+    "check": "40 shiny joints, no blobs or bridges, and the Black Pill goes in and out of the sockets."
+  },
+  "fusibles": {
+    "title": "Fit the fuses",
+    "lines": [
+      "F1: the red 10 A fuse, which protects the servos.",
+      "F2: the light-brown 5 A fuse, which protects the Raspberry Pi.",
+      "They press in. Keep the other two as spares."
+    ],
+    "need": ["10 A mini fuse (red)", "5 A mini fuse (light brown)"]
+  },
+  "cont": {
+    "title": "Short test",
+    "lines": [
+      "Before connecting anything, set the multimeter to the sound symbol •))).",
+      "Under the board, touch the two pins of the yellow connector J1. Then the two screws of J6, then the two of J5. It must not beep.",
+      "If it beeps, there is a short: look for solder bridging two pins on F1, F2 or the Black Pill and remove it before going on."
+    ],
+    "note": "OL on the screen = no short. On J5 a short beep at first is normal (the capacitors charge); a beep that doesn't stop is a short.",
+    "need": ["Multimeter"],
+    "check": "All three tests read OL and nothing beeps."
+  },
+  "cargar": {
+    "title": "Check and charge the battery",
+    "lines": [
+      "The battery has two connectors: the big yellow one (XT60) carries the power and the small white one is for balancing.",
+      "Check that the battery's yellow plug fits the XT60 extension. If it doesn't, you need a different extension.",
+      "Charge it with its charger, following its manual: the white connector always goes to the charger."
+    ],
+    "note": "Charge it on something that won't burn and don't leave it alone. When the charger says it's done, disconnect it.",
+    "need": ["3S 2200 mAh LiPo battery", "Its charger", "XT60 extension"],
+    "check": "The battery fits the extension and the charger shows a full charge."
+  },
+  "interr": {
+    "title": "Switch wires",
+    "lines": [
+      "Cut 4 wires of 35 cm: 2 for each switch.",
+      "Each switch has 3 pins on the back. Solder one wire to the pin marked + and another to the one marked ACC. The third (the light) stays free.",
+      "Screw the 2 wires of the main switch into J2 and the 2 of the servo switch into J3. Order doesn't matter here. Leave them off (O)."
+    ],
+    "note": "Cover the soldered pins with electrical tape. Without the third pin the switch light doesn't turn on: that's normal.",
+    "need": ["2 round switches", "16 AWG silicone wire", "Soldering iron, electrical tape, flat screwdriver"],
+    "check": "Each switch has 2 firm wires screwed tight into J2 and J3."
+  },
+  "buckreg": {
+    "title": "The two regulators",
+    "lines": [
+      "The buck is the blue board that lowers the voltage for the servos. With 2 wires of 15 cm, connect J4 to its input: red from J4 + to IN+ and black from − to IN−.",
+      "The 5 V converter (small black box with a USB-C cable) has a red and a black wire: red to J6 + and black to −.",
+      "Don't connect the buck output (OUT) or the USB-C to the Pi yet."
+    ],
+    "note": "On the buck, the wires are soldered into the holes marked IN+ and IN− (or screwed in if your buck has terminals).",
+    "need": ["XL4015 buck (blue board)", "5 V converter with USB-C", "Red and black wire"],
+    "check": "Red always on + and black always on −, at J4 and at J6."
+  },
+  "prueba": {
+    "title": "First test and 6 V adjustment",
+    "lines": [
+      "Connect the battery to J1 with the XT60 extension. Both switches off.",
+      "Turn on the main switch: the red BAT light comes on.",
+      "Turn on the servo switch. Set the multimeter to V⎓ 20, red probe on the buck's OUT+ and black on OUT−, and turn the buck's small gold screw until it reads 6.0.",
+      "Turn both switches off."
+    ],
+    "note": "The buck leaves the factory set to any voltage. If you skip this adjustment you can burn the servos.",
+    "need": ["Charged battery", "XT60 extension", "Multimeter", "Small flat screwdriver"],
+    "check": "The multimeter reads between 5.9 and 6.1.",
+    "more": ["If the number goes up as you turn, turn the other way. It takes many turns: that's normal."]
+  },
+  "buckout": {
+    "title": "Buck output to J5",
+    "lines": [
+      "Disconnect the battery.",
+      "With 2 wires of 15 cm, connect the buck output to J5: OUT+ to J5's +6V (bottom) and OUT− to J5's − (top).",
+      "Careful: J5 is the other way round from J6. Check the board's + and − marks twice.",
+      "Connect the battery and turn on both switches: the blue 6V light comes on.",
+      "Turn both switches off and disconnect the battery."
+    ],
+    "need": ["15 cm red and black wire"],
+    "check": "The blue 6V light comes on with both switches."
+  },
+  "servos": {
+    "title": "Connect the servos",
+    "lines": [
+      "Each servo has a 3-color cable: brown (−) toward the edge of the board, red (+) in the middle and orange (signal) toward the inside.",
+      "J7: head servo · J8: left arm · J9: right arm. J10 and J11 stay empty."
+    ],
+    "note": "Left and right are as seen with the robot facing you. Label each servo with tape: head, left and right.",
+    "need": ["3 MG996R servos", "Tape to label them"],
+    "check": "The brown wire of all 3 servos is on the edge side."
+  },
+  "bp": {
+    "title": "Fit the Black Pill",
+    "lines": [
+      "Push the Black Pill, with its pins, into the U1 sockets: chips up and USB toward the right edge.",
+      "Before pushing, compare with the letters printed on the board: PB12 and 5V sit next to the USB.",
+      "The JP1 jumper you fitted gives it power."
+    ],
+    "check": "It went all the way in, with no bent or spare pins."
+  },
+  "resp": {
+    "title": "Microphones and speaker",
+    "lines": [
+      "The ReSpeaker (the board with 2 microphones) plugs straight into the 40 pins of J14, lying flat on the board with its pin 1 (the square) on the right, as in the picture.",
+      "It sits over some resistors: that's normal and it doesn't touch them.",
+      "Plug the speaker into the ReSpeaker's SPK connector."
+    ],
+    "need": ["ReSpeaker 2-Mics", "Speaker"],
+    "check": "All 40 pins went evenly into the ReSpeaker."
+  },
+  "pant": {
+    "title": "Display with Dupont wires",
+    "lines": [
+      "The display connects to J13 with Dupont wires (the ones with black ends). The ▽ on J13 marks pin 1.",
+      "Each number on J13 goes to the same number on the display. Only 11 wires are needed: pins 1, 4, 6, 11, 18, 19, 21, 22, 23, 24 and 26.",
+      "So they reach the head, extend each wire: a male-female Dupont joined to a female-female one. Leave a spare loop, because the head turns."
+    ],
+    "note": "If the display already worked on the Pi with Dupont wires, just move each wire from the Pi pin to the same number on J13.",
+    "need": ["3.5″ display", "11 female-female Dupont wires", "11 male-female Dupont wires"],
+    "check": "11 wires, each from the same number on J13 and on the display."
+  },
+  "pi": {
+    "title": "Raspberry Pi 5 and camera",
+    "lines": [
+      "Connect J12 to the Raspberry Pi with the grey ribbon cable: the red strand goes on the ▽ side of J12 and, on the Pi, on the side away from the USB ports (pin 1).",
+      "Plug the 5 V converter's USB-C cable into the Pi's power input.",
+      "Camera: the 50 cm cable has a narrow end and a wide end. Lift the CAM0 latch, insert the narrow end with its gold contacts facing the network (Ethernet) port, and close the latch. The wide end goes into the camera the same way."
+    ],
+    "need": ["Raspberry Pi 5", "40-wire ribbon cable", "50 cm camera cable", "Camera"],
+    "check": "The ribbon's red strand is on pin 1 at both ends and the camera cable went in straight, with the latches closed.",
+    "more": [
+      "On the camera, look into the connector slot: its gold pins are on the top or the bottom. Insert the cable with its gold contacts toward that same side.",
+      "Always plug and unplug the camera with everything off. A reversed cable can damage it."
+    ]
+  },
+  "encender": {
+    "title": "First power-up on the table",
+    "lines": [
+      "With everything connected and the switches off, connect the battery.",
+      "Turn on the main switch: red BAT light. The Raspberry boots, the green 5V light comes on and the display lights up.",
+      "Turn on the servo switch: blue 6V light.",
+      "To power down: servo switch first. Then press the Raspberry's small button (next to its USB-C; if a menu appears on screen, choose shut down), wait for its light to turn red, and finally turn off the main switch."
+    ],
+    "check": "Red, green and blue lights on, and the display shows the face or the menu."
+  },
+  "config": {
+    "title": "Raspberry setup (once)",
+    "lines": [
+      "Turn everything off, take the micro-SD card out of the Raspberry and put it in a computer.",
+      "Open the drive called bootfs and open config.txt with Notepad (or TextEdit on a Mac).",
+      "Add these two lines at the end, save, eject the card and put it back in the Raspberry."
+    ],
+    "note": "The first line lets the Raspberry talk to the Black Pill; the second gives its USB ports full current. If someone on the team already did it, skip this step.",
+    "need": ["Computer with a micro-SD reader"],
+    "check": "config.txt ends with the two lines."
+  },
+  "centrar": {
+    "title": "Center the 3 servos (once)",
+    "lines": [
+      "This step puts the servos at their midpoint before mounting the arms and head. You need a computer with Arduino IDE.",
+      "Connect the Black Pill to the computer over USB-C and upload this program. The exact clicks are under “More details”.",
+      "Connect the battery and turn on both switches: the 3 servos turn to center and stay still. Don't turn their shafts by hand."
+    ],
+    "note": "The electronics work. Turn everything off and disconnect the battery.",
+    "need": ["Computer", "USB-C data cable"],
+    "check": "The 3 servos stayed still at center.",
+    "more": [
+      "Install Arduino IDE 2 (arduino.cc) and STM32CubeProgrammer (st.com; free, needs an account).",
+      "In Arduino: File › Preferences › Additional boards manager URLs, paste https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json",
+      "Tools › Board › Boards Manager: search for STM32 and install “STM32 MCU based boards”.",
+      "Under Tools choose Board: Generic STM32F4 series · Board part number: BlackPill F401CC · Upload method: STM32CubeProgrammer (DFU).",
+      "Paste the program. Put the Black Pill in upload mode: hold BOOT0, press and release NRST, then release BOOT0.",
+      "Press Upload (the → arrow). When it says it's done, press NRST once."
+    ]
+  },
+  "desarma": {
+    "title": "Get ready for the body",
+    "lines": [
+      "Turn everything off and disconnect the battery.",
+      "Remove the Raspberry with its cables (ribbon, USB-C and camera), the display with its Dupont wires, the 3 servos and the speaker.",
+      "Unscrew the switch wires from J2 and J3: they will go through the pedestal.",
+      "The Black Pill, the ReSpeaker and the buck and converter wires stay on the board."
+    ],
+    "note": "Everything is reconnected the same way inside the robot. Take a photo before disconnecting.",
+    "check": "Only the Black Pill, the ReSpeaker, the buck and the converter remain on the board."
+  },
+  "c_intro": {
+    "title": "The robot's body",
+    "lines": [
+      "The body is 27 printed parts that fit together like blocks, with no glue.",
+      "It goes together from the bottom up: pedestal, skeleton with the electronics, head, and finally the shell and the arms.",
+      "Only the head and arms move; the base stays fixed."
+    ],
+    "note": "Each step says which screws to use. If a screw goes in very hard, don't force it: check it's the one for that step."
+  },
+  "c_piso": {
+    "title": "The floor",
+    "lines": [
+      "Stick the 4 silicone feet in the round recesses under the floor (B2).",
+      "Leave it on the table with the two rails facing up."
+    ],
+    "note": "4 silicone feet",
+    "need": ["B2 · floor", "4 silicone feet"]
+  },
+  "c_pedestal": {
+    "title": "Pedestal and switches",
+    "lines": [
+      "Press the switches into the holes on the sides of the pedestal (B1): main on the left and servos on the right.",
+      "Pass their wires and the XT60 extension up through the two holes in the top; the extension through the left one.",
+      "Lower the pedestal onto the floor turned slightly to the left until the 4 tabs drop in, then turn it right until the rear opening sits over the rails."
+    ],
+    "note": "That locks it. Once the drawer is in, it can't turn and won't open by itself.",
+    "need": ["B1 · pedestal", "2 switches with their wires", "XT60 extension"],
+    "check": "The pedestal doesn't come off the floor and the rear opening sits over the rails."
+  },
+  "c_soporte": {
+    "title": "Platform support",
+    "lines": [
+      "Place the grey support (B4) in the center of the top, with its 4 deep holes over the 4 holes in the top.",
+      "Screw it down from above. The heads stay hidden inside the support."
+    ],
+    "note": "4 × M3×12 (Taiss)",
+    "need": ["B4 · support", "4 M3×12 screws"],
+    "check": "The support doesn't move."
+  },
+  "c_plataforma": {
+    "title": "Platform and column",
+    "lines": [
+      "On the table, slide the column (K2) into the platform's slot (K1) and screw it from below with 2 screws.",
+      "Put the platform on the support, passing the wires through the holes on its sides, and screw it from above with 4 screws.",
+      "The two rear screws end up under the Raspberry: fit them before mounting it."
+    ],
+    "note": "2 × M3×12 (column) · 4 × M3×10 (platform), Taiss",
+    "need": ["K1 · platform", "K2 · column", "2 × M3×12", "4 × M3×10"],
+    "check": "The column stands straight and the platform sits firmly on the support."
+  },
+  "c_placa": {
+    "title": "Electronics board",
+    "lines": [
+      "Screw the board onto the 4 posts on the front of the column, with the Black Pill and ReSpeaker fitted.",
+      "Screw the switch wires back into J2 (main) and J3 (servos), and plug the XT60 extension into J1."
+    ],
+    "note": "4 × M3×8 (Taiss)",
+    "need": ["The board", "4 × M3×8"],
+    "check": "The switch wires are firm and the XT60 extension is plugged into J1."
+  },
+  "c_pi": {
+    "title": "Raspberry Pi 5",
+    "lines": [
+      "The Raspberry lies flat on the platform, behind the column.",
+      "Screw it onto its 4 posts and plug in the ribbon cable from J12, which runs along the right side of the column.",
+      "Plug the camera cable into CAM0 as on the table (contacts toward the network port) and route it up the back."
+    ],
+    "note": "4 × M2×8 (Taiss)",
+    "need": ["Raspberry Pi 5", "4 × M2×8"]
+  },
+  "c_rack": {
+    "title": "Regulator rack",
+    "lines": [
+      "The buck (blue board) sits against the column with its connections on top; the 5 V converter stands on its shelf.",
+      "Screw the rack (K5) to the column with its 4 tabs.",
+      "Their wires come out through the bottom slot: red and black stay in J6 and the USB-C goes to the Raspberry."
+    ],
+    "note": "4 × M3×10 (Taiss), from the front of the column",
+    "need": ["K5 · rack", "4 × M3×10"]
+  },
+  "c_hombros": {
+    "title": "Shoulders and neck",
+    "lines": [
+      "Insert the 2 arm servos (already centered) from inside the shoulders (K3), shaft facing out, and screw them in.",
+      "Screw the shoulders onto the top of the column and connect the servos: left in J8 and right in J9, brown wire toward the edge.",
+      "Finally, the neck hub (K4) on the shoulder beam."
+    ],
+    "note": "8 × M3×10 · 2 × M3×12 · 3 × M3×8 (Taiss)",
+    "need": ["K3 · shoulders", "K4 · neck", "Arm servos"],
+    "check": "Both servo shafts point out to the sides."
+  },
+  "c_visor": {
+    "title": "Display and camera in the visor",
+    "lines": [
+      "The display goes face-first against the black visor (H3), inside its ribs, and two bars hold it from behind.",
+      "The camera slides in from the top between its two guides, lens in the round window; a small bar presses it from behind.",
+      "Connect the 11 Dupont wires from J13 to the display and the cable to the camera before closing the head."
+    ],
+    "note": "6 × M2×10 (Taiss): 4 in the display bars and 2 in the camera bar",
+    "need": ["H3 · visor", "H4 · bars", "Display and camera"],
+    "check": "The display looks centered from the front and the lens shows through the window."
+  },
+  "c_cabeza": {
+    "title": "The head",
+    "lines": [
+      "Screw the head servo (already centered) to its base (H5) with 4 screws and plug its cable into J7.",
+      "Put the visor into the front shell (H1) and close it with the back shell (H2). Press in the ears and antenna: they hold everything together.",
+      "Screw the base to the shells from below with another 4 screws.",
+      "Mount the head on the hub facing forward and fix it with the long hex screw (M3×20) from below. Leave a loop of cable so it can turn."
+    ],
+    "note": "8 × M3×10 (Taiss) · 1 × M3×20 hex",
+    "need": ["H1, H2, H5, H6, H7, H8", "Head servo"],
+    "check": "The head faces forward and the wires have a spare loop."
+  },
+  "c_carcasa": {
+    "title": "Belly and back",
+    "lines": [
+      "Lay the speaker in the orange grille's recess (S3), face out, and fix it with 2 dots of hot glue. Plug its cable into the ReSpeaker's SPK and snap the grille into the belly (S1).",
+      "Slide the belly on from the front and the back (S2) from behind, over the pedestal, until they hook onto the platform.",
+      "Put the orange plug (S4) in the side hole."
+    ],
+    "note": "They can still come off: the arms lock them in the next step.",
+    "need": ["S1, S2, S3, S4", "Speaker", "Hot-glue gun"]
+  },
+  "c_brazos": {
+    "title": "Arms, hands and caps",
+    "lines": [
+      "Pass each arm (A1, A2) through its hole onto the servo shaft, pointing down, and screw it with a hex screw.",
+      "Press the orange caps (A5, A6) over the screw.",
+      "The hands (A3, A4) press onto the end of each arm."
+    ],
+    "note": "2 × M3×12 hex",
+    "need": ["A1 to A6", "2 × M3×12 hex"],
+    "check": "Both arms hang straight down."
+  },
+  "c_bateria": {
+    "title": "Battery",
+    "lines": [
+      "Lay the battery lengthwise in the drawer (B3), wires toward the front.",
+      "Connect it to the XT60 extension and tuck the connector into the space on the left inside the pedestal.",
+      "Slide the drawer in through the rear opening, over the rails, until it drops onto its stop."
+    ],
+    "note": "To charge it, slide the drawer out the back, unplug the XT60 outside the robot and charge it as in “Check and charge the battery”.",
+    "need": ["B3 · drawer", "Charged battery"],
+    "check": "The drawer sits flush with the pedestal."
+  },
+  "c_listo": {
+    "title": "Done!",
+    "lines": [
+      "Turn on the main switch, then the servo switch.",
+      "To turn off: servo switch first, then the main one.",
+      "C.U.T.Y can now see you, hear you and wave at you."
+    ],
+    "note": "If something doesn't power up, check the electrical bring-up guide and the troubleshooting section of the interactive guide."
+  }
+}

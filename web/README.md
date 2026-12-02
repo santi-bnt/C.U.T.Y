@@ -38,6 +38,8 @@ The interactive robot GLB now shares the November 6 enclosure geometry. The 18-s
 
 PCB inspection retains native KiCad front/back pad selection, zoom/pan and electrical details. Its additional 3D mode uses **45 actual solids extracted from revised Nido CAD**. Purchased electronics are simplified mechanical envelopes, not a validated KiCad 3D component library. Orbit, front/back/isometric views, camera focus, hover and selection work. Holes/NT1 have no separately selectable solid, and four F1/F2 pad coordinates differ between the artifact and current KiCad by 3.4 mm in Y. Native electrical data is not replaced by this model.
 
+The **build guide** section, after DSP, shows the 44-step assembly guide of the fixed version with its original illustrations: stage tabs, a step viewer with previous/next buttons and arrow keys, notes from the real build, code to copy and the electrical bring-up checks. Step text is bilingual; the illustrations keep their Spanish labels. It links to the offline interactive guide copied into `public/guides/armado/` and to the Markdown guides in `docs/guides/`.
+
 Wiring defaults to an interactive 3D interior with selected components and colored functional curves; a 2D overview and searchable tables remain available. Curve endpoints derive from named CAD bounds and represent relationships, not physical harness routes or contact coordinates. Ground topology stays in the table because NT1 has no CAD solid. Technical viewers load near the viewport and pause while hidden; the dormant homepage canvas is retained.
 
 ## Which connections are confirmed
@@ -76,6 +78,8 @@ node scripts/export-current-nido-model.mjs
 The build helper works on a temporary copy under `node_modules/.cache`, adds the checked-in `scripts/data/cadquery/parts.json` input, and forces a fresh CAD rebuild. Windows uses Arial for engraved lettering when the source's Linux Inter fonts are unavailable; this does not change mechanical dimensions. The model exporter validates H3, H4 and LCD mesh presence before replacing the public GLBs and metadata.
 
 `import-nido.py --prepare` only extracts the source-package GLB and historical reference assets; it cannot replace the current website GLB. Do not use the legacy `export-nido.mjs` for current assets. Rebuild the site model only with the current CadQuery build and validated exporter above. The source CAD generation/check scripts are not automatically executed.
+
+Build guide export: from `web/`, `node scripts/export-build-guide.mjs`. It reads the steps from `docs/guides/armado-cuty-fijo/index.html`, merges the English text and real-build notes in `scripts/data/build-guide/`, checks that both languages have the same lines, writes `src/data/buildGuide.generated.json` and copies the interactive guide to `public/guides/armado/`.
 
 Native KiCad export: from repository root, `raspberry/.venv/Scripts/python.exe web/scripts/export-engineering.py`. This compares native pad nets to `scripts/netlist.py` before generating source downloads and includes the current JLCPCB order files and PCBWay alternative; it does not define the confirmed operational wiring. Current printable Nido export: `raspberry/.venv/Scripts/python.exe web/scripts/export-current-nido.py`. Original face export: `raspberry/.venv/Scripts/python.exe web/scripts/export-face.py`.
 
