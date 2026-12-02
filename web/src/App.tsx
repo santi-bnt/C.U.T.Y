@@ -42,6 +42,7 @@ import WiringConnections from "./components/WiringConnections";
 import MotionControl from "./components/MotionControl";
 import DigitalSignalProcessing from "./components/DigitalSignalProcessing";
 import BuildGuide from "./components/BuildGuide";
+import DigitalTwin from "./components/DigitalTwin";
 const RobotViewer = lazy(() => import("./viewer/RobotViewer"));
 
 function Heading({ first, second }: { first: Copy; second?: Copy }) {
@@ -102,6 +103,7 @@ function Header({ motion }: { motion: StoryMotion }) {
     { id: "build-guide", label: bi("Build guide", "Guía de armado") },
     { id: "development", label: bi("Development", "Desarrollo") },
     { id: "live", label: bi("C.U.T.Y. Live", "C.U.T.Y. Live") },
+    { id: "digital-twin", label: bi("Digital twin", "Gemelo digital") },
   ];
   useEffect(
     () =>
@@ -118,16 +120,20 @@ function Header({ motion }: { motion: StoryMotion }) {
         const inMotion = atMiddle("motion-control");
         // La guía de armado no es un capítulo de la cámara: se marca aparte.
         const inGuide = atMiddle("build-guide");
+        // El gemelo digital tampoco es un capítulo de la cámara.
+        const inTwin = atMiddle("digital-twin");
         if (header.current) {
           header.current.dataset.tone =
-            !inGuide && (inMotion || [1, 3, 5, 7].includes(chapter))
+            !inGuide && !inTwin && (inMotion || [1, 3, 5, 7].includes(chapter))
               ? "ink"
               : "paper";
           const current = inGuide
             ? "build-guide"
-            : inMotion
-              ? "motion-control"
-              : chapterIds[chapter];
+            : inTwin
+              ? "digital-twin"
+              : inMotion
+                ? "motion-control"
+                : chapterIds[chapter];
           header.current
             .querySelectorAll<HTMLAnchorElement>("nav a")
             .forEach((link) => {
@@ -599,8 +605,8 @@ function Portfolio() {
             <p>
               {t(
                 bi(
-                  "This release makes no camera, microphone or hardware requests. No authenticated dashboard is implemented in this repository.",
-                  "Esta versión no accede a cámara, micrófono ni hardware. El repositorio aún no implementa un dashboard autenticado.",
+                  "The site never touches the robot's hardware. The digital twin below only uses your microphone if you press its mic button. No authenticated dashboard is implemented in this repository.",
+                  "El sitio no toca el hardware del robot. El gemelo digital de abajo solo usa tu micrófono si pulsas su botón. El repositorio aún no implementa un dashboard autenticado.",
                 ),
               )}
             </p>
@@ -619,6 +625,10 @@ function Portfolio() {
                 {t(bi("Dashboard not configured", "Dashboard sin configurar"))}
               </button>
             )}
+            <a className="text-link" href="#digital-twin">
+              {t(bi("Talk to the digital twin", "Habla con el gemelo digital"))}
+              <ArrowUpRight size={15} />
+            </a>
             <a className="text-link" href="#intelligence">
               {t(bi("Try the face demo", "Prueba la cara"))}
               <ArrowUpRight size={15} />
@@ -626,6 +636,7 @@ function Portfolio() {
           </div>
         </Chapter>
 
+        <DigitalTwin />
         <MotionControl />
         <DigitalSignalProcessing />
         <BuildGuide />
