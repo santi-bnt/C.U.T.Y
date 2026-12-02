@@ -84,7 +84,7 @@ flowchart LR
 | **Raspberry Pi software** · [`raspberry/`](raspberry/README.md) | Python 3.11+. Voice and conversation (`brain/`, `llm/`, `audio/`), face rendering (`face/`), vision (`vision/`), UART bridge, motion gate and calibration (`hardware/`), read-only telemetry (`telemetry/`), touchscreen menu and Wi-Fi panel (`touchscreen/`). |
 | **Firmware** · [`stm32/`](stm32/README.md) | STM32F401CCU6 Black Pill, STM32CubeIDE project with HAL, CMSIS-RTOS2 and FreeRTOS. Interrupt-driven USART2, V2 protocol, trajectory control with rate limits, TIM4 PWM on PB6/PB7/PB8. Separate builds for normal, manual calibration, single-servo bench and calibrated-profile operation. |
 | **Protocol** · [`docs/protocol/`](docs/protocol/protocol.md) | Text records `V2,HB` / `ARM` / `START` / `DISARM` / `RESET` / joint targets; replies `V2,ACK`, `NACK`, `STATE`, `TELEM`. A 500 ms heartbeat timeout removes PWM if the link drops. |
-| **Website** · [`web/`](web/README.md) | React 19, TypeScript, Vite, React Three Fiber and GSAP: interactive 3D robot, PCB explorer with the real KiCad netlist, FreeRTOS and DSP explainers. |
+| **Website** · [`web/`](web/README.md) | React 19, TypeScript, Vite, React Three Fiber and GSAP: interactive 3D robot, PCB explorer with the real KiCad netlist, FreeRTOS and DSP explainers |
 
 More detail in [architecture](docs/architecture.md) and the [FreeRTOS motion control](docs/firmware/freertos-motion-control.md) write-up.
 
