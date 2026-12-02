@@ -255,9 +255,18 @@ class FaceTracker:
         if self._vision_server is not None:
             self._vision_server.stop()
             self._vision_server = None
-        if self._thread is not None:
-            self._thread.join(timeout)
-            self._thread = None
+        worker = self._thread
+        if worker is not None:
+            worker.join(timeout)
+            if worker.is_alive():
+                # capture_array() puede tardar más que el timeout. Conservar
+                # la referencia impide que start() lance otro lector sobre la
+                # misma cámara mientras el hilo anterior aún la posee.
+                self._log.warning(
+                    "El hilo de cámara sigue cerrándose; no se iniciará otro hasta que termine"
+                )
+            else:
+                self._thread = None
         with self._lock:
             self._target = None
         with self._frame_condition:
@@ -266,7 +275,7 @@ class FaceTracker:
             self._frame_condition.notify_all()
         if self.follow is not None:
             self.follow.set_enabled(False)
-        self.status = "detenido"
+        self.status = "deteniendo" if worker is not None and worker.is_alive() else "detenido"
 
     def _run(self) -> None:
         try:

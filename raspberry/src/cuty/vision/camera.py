@@ -61,6 +61,7 @@ class PiCamera:
             if high_res_snapshot is None else high_res_snapshot
         )
         self._main_size = FRAME_SIZE
+        self._cam = None
         try:
             self._cam = Picamera2()
             # Default stays identical. The opt-in configuration keeps a QVGA
@@ -82,6 +83,21 @@ class PiCamera:
                 )
             self._cam.start()
         except Exception as exc:  # libcamera raises many types
+            # Picamera2 can allocate the camera before configure/start fails.
+            # Release that partial instance so a later retry can acquire it.
+            camera = self._cam
+            self._cam = None
+            if camera is not None:
+                try:
+                    camera.stop()
+                except Exception:
+                    pass
+                try:
+                    camera.close()
+                except Exception:
+                    logging.getLogger("VISION").exception(
+                        "No se pudo liberar una cámara tras fallar su inicialización"
+                    )
             raise CameraError(f"No se pudo abrir la cámara de la Raspberry: {exc}") from exc
 
     def read_gray(self) -> np.ndarray:
@@ -110,10 +126,13 @@ class PiCamera:
         return CameraFrame(gray=gray, color_bgr=color, captured_at=time.monotonic())
 
     def close(self) -> None:
+        camera, self._cam = self._cam, None
+        if camera is None:
+            return
         try:
-            self._cam.stop()
+            camera.stop()
         finally:
-            self._cam.close()
+            camera.close()
 
 
 class UsbCamera:
