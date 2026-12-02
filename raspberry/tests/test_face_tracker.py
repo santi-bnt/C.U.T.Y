@@ -182,6 +182,50 @@ def test_requested_color_snapshot_reuses_the_single_tracker_camera():
         tr.stop()
 
 
+def test_stop_does_not_forget_worker_still_blocked_in_camera_capture():
+    capture_started = threading.Event()
+    release_capture = threading.Event()
+    opened = []
+
+    class BlockingCamera:
+        def __init__(self):
+            opened.append(self)
+
+        def read_gray(self):
+            capture_started.set()
+            release_capture.wait(2)
+            return np.zeros((240, 320), dtype=np.uint8)
+
+        def close(self):
+            pass
+
+    class EmptyDetector:
+        def detect(self, _gray):
+            return []
+
+    tracker = FaceTracker(BlockingCamera, EmptyDetector, fps=50)
+    tracker.start()
+    assert capture_started.wait(1)
+
+    tracker.stop(timeout=0.01)
+    tracker.start()
+
+    # The first worker still owns the camera, so start() must not create a
+    # second camera instance while capture is blocked.
+    assert len(opened) == 1
+    assert tracker.status == "deteniendo"
+
+    release_capture.set()
+    deadline = time.monotonic() + 1
+    while tracker._thread is not None and tracker._thread.is_alive() and time.monotonic() < deadline:
+        time.sleep(0.01)
+    assert tracker._thread is not None and not tracker._thread.is_alive()
+
+    tracker.start()
+    assert len(opened) == 2
+    tracker.stop()
+
+
 def test_missing_camera_or_detector_is_not_fatal():
     def no_camera():
         raise CameraError("sin cámara")
