@@ -338,3 +338,23 @@
     animation: none;
   }
 }
+.twin-key {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px 14px;
+  font-size: 12px;
+  color: #6b6a66;
+}
+.twin-key span {
+  white-space: nowrap;
+  font-weight: 600;
+}
+.twin-key input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #e2e0da;
+  border-radius: 10px;
+  padding: 7px 10px;
+  font: inherit;
+}

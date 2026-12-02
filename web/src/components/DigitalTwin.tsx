@@ -13,7 +13,8 @@ import {
 import { Bot, Mic, Send, Volume2, VolumeX } from "lucide-react";
 import { bi } from "../data/project";
 import { useLocale } from "../state/Locale";
-import { reply, type Lang } from "../twin/brain";
+import { reply, type Lang, type Reply } from "../twin/brain";
+import { askGemini, type Turn } from "../twin/gemini";
 import {
   TwinController,
   type LogLine,
@@ -144,6 +145,16 @@ export default function DigitalTwin() {
   const queue = useRef<string[]>([]);
   const userName = useRef("");
   const replyLang = useRef<Lang>(locale);
+  // Clave de Gemini escrita por la persona: vive solo en este navegador.
+  const [geminiKey, setGeminiKey] = useState(() => {
+    try {
+      return sessionStorage.getItem("cuty-gemini-key") ?? "";
+    } catch {
+      return "";
+    }
+  });
+  const geminiRef = useRef(geminiKey);
+  const history = useRef<Turn[]>([]);
   const sleeping = useRef(false);
   const voiceRef = useRef(voiceOn);
   const recognition = useRef<RecognitionLike | null>(null);
@@ -276,31 +287,47 @@ export default function DigitalTwin() {
         now: new Date(),
         pick,
       });
-      window.setTimeout(
-        () => {
-          if (answer.userName) userName.current = answer.userName;
-          if (answer.switchLang) replyLang.current = answer.switchLang;
-          sleeping.current = answer.id === "sleep";
-          controller.setMood(answer.mood);
-          controller.play(answer.gesture, performance.now());
-          add({
-            who: "bot",
-            text: answer.text,
-            meta: `${answer.gesture} · ${answer.mood}`,
-          });
-          speak(answer.text, answer.lang, () => {
-            controller.setState(sleeping.current ? "SLEEPING" : "IDLE");
-            if (!sleeping.current)
-              window.setTimeout(() => {
-                if (controller.state === "IDLE") controller.setMood("idle");
-              }, 1800);
-            busy.current = false;
-            const next = queue.current.shift();
-            if (next) handleRef.current(next);
-          });
-        },
-        450 + Math.random() * 300,
-      );
+      const respond = (answer: Reply) => {
+        if (answer.userName) userName.current = answer.userName;
+        if (answer.switchLang) replyLang.current = answer.switchLang;
+        sleeping.current = answer.id === "sleep";
+        controller.setMood(answer.mood);
+        controller.play(answer.gesture, performance.now());
+        add({
+          who: "bot",
+          text: answer.text,
+          meta: `${answer.gesture} · ${answer.mood}`,
+        });
+        speak(answer.text, answer.lang, () => {
+          controller.setState(sleeping.current ? "SLEEPING" : "IDLE");
+          if (!sleeping.current)
+            window.setTimeout(() => {
+              if (controller.state === "IDLE") controller.setMood("idle");
+            }, 1800);
+          busy.current = false;
+          const next = queue.current.shift();
+          if (next) handleRef.current(next);
+        });
+      };
+      const key = geminiRef.current.trim();
+      if (!key) {
+        window.setTimeout(() => respond(answer), 450 + Math.random() * 300);
+        return;
+      }
+      askGemini(key, history.current, text, replyLang.current)
+        .then((fromGemini) => {
+          history.current = [
+            ...history.current,
+            { role: "user" as const, text },
+            { role: "model" as const, text: fromGemini.text },
+          ].slice(-12);
+          controller.info("[GEMINI] reply received");
+          respond(fromGemini);
+        })
+        .catch((error: Error) => {
+          controller.info(`[GEMINI] ${error.message} · local reply`);
+          respond(answer);
+        });
     },
     [add, controller, speak],
   );
@@ -308,6 +335,15 @@ export default function DigitalTwin() {
   useEffect(() => {
     handleRef.current = handle;
   }, [handle]);
+  useEffect(() => {
+    geminiRef.current = geminiKey;
+    try {
+      if (geminiKey) sessionStorage.setItem("cuty-gemini-key", geminiKey);
+      else sessionStorage.removeItem("cuty-gemini-key");
+    } catch {
+      /* almacenamiento no disponible: la clave queda solo en memoria */
+    }
+  }, [geminiKey]);
 
   // Saludo inicial cuando el modelo ya cargó (sin voz: el navegador exige un clic antes).
   useEffect(() => {
@@ -575,6 +611,26 @@ export default function DigitalTwin() {
                 <Send size={17} />
               </button>
             </form>
+            <label className="twin-key">
+              <span>
+                {geminiKey
+                  ? t(bi("Gemini on", "Gemini activo"))
+                  : t(
+                      bi(
+                        "Gemini API key (optional)",
+                        "Clave de Gemini (opcional)",
+                      ),
+                    )}
+              </span>
+              <input
+                type="password"
+                value={geminiKey}
+                onChange={(event) => setGeminiKey(event.target.value)}
+                placeholder="AIza…"
+                autoComplete="off"
+                spellCheck={false}
+              />
+            </label>
           </div>
           <div className="twin-log" ref={logBox} aria-label="Log">
             {log.map((line) => (
