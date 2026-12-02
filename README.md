@@ -55,7 +55,7 @@ C.U.T.Y (*Companion Unit That Yaps*) is a 31.6 cm desk robot built as a Robotics
   <br><sub>First tests on the Raspberry Pi: touchscreen menu and animated face. More in <a href="media/README.md">media/</a>.</sub>
 </p>
 
-## How it works
+## How it works.
 
 The Raspberry Pi is the brain: voice, vision, the face and behaviour. The STM32 owns everything physical: it receives named joint goals over UART, plans the trajectories in FreeRTOS tasks and drives the servos. Vision and the face never generate PWM directly.
 
