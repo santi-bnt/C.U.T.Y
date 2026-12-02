@@ -2,8 +2,9 @@ import sys
 import types
 
 import numpy as np
+import pytest
 
-from cuty.vision.camera import FRAME_SIZE, PiCamera
+from cuty.vision.camera import CameraError, FRAME_SIZE, PiCamera
 
 
 class FakePicamera2:
@@ -12,6 +13,7 @@ class FakePicamera2:
     def __init__(self):
         self.config = None
         self.calls = []
+        self.closed = False
         FakePicamera2.instance = self
 
     def create_video_configuration(self, **kwargs):
@@ -26,7 +28,7 @@ class FakePicamera2:
 
     def start(self): pass
     def stop(self): pass
-    def close(self): pass
+    def close(self): self.closed = True
 
     def capture_array(self, stream):
         self.calls.append(("single", stream))
@@ -77,3 +79,16 @@ def test_opt_in_high_resolution_uses_one_camera_and_captures_both_streams_on_req
     assert requested_frame.color_bgr.shape == (972, 1296, 3)
     assert ("multiple", ("main", "lores")) in instance.calls
     camera.close()
+
+
+def test_failed_camera_start_releases_partial_picamera_instance(monkeypatch):
+    install_fake_camera(monkeypatch)
+
+    def fail_start(_self):
+        raise RuntimeError("camera already acquired")
+
+    monkeypatch.setattr(FakePicamera2, "start", fail_start)
+    with pytest.raises(CameraError, match="No se pudo abrir la cámara"):
+        PiCamera(high_res_snapshot=False)
+
+    assert FakePicamera2.instance.closed
