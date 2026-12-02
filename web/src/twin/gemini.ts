@@ -12,7 +12,7 @@ export const GEMINI_MODELS = [
   "gemini-3.6-flash",
   "gemini-3.5-flash-lite",
 ];
-const MOODS: readonly Mood[] = [
+export const MOODS: readonly Mood[] = [
   "idle",
   "happy",
   "surprised",
@@ -21,14 +21,14 @@ const MOODS: readonly Mood[] = [
   "sad",
   "sleepy",
 ];
-const GESTURE_NAMES = Object.keys(GESTURES) as GestureName[];
+export const GESTURE_NAMES = Object.keys(GESTURES) as GestureName[];
 
 export interface Turn {
   role: "user" | "model";
   text: string;
 }
 
-const instructions = (lang: Lang) =>
+export const instructions = (lang: Lang) =>
   [
     "Eres C.U.T.Y (Companion Unit That Yaps), una robot compañera tierna creada por Santiago Benavent, Joshua Menchaca y Andre Pinto, estudiantes de Robótica del Tec de Monterrey.",
     'Hardware: Raspberry Pi 5 (voz con Gemini Live, cara en pantalla de 3.5", cámara, ReSpeaker), STM32 Black Pill con FreeRTOS que mueve 3 servos MG996R (HEAD_PAN, LEFT_ARM, RIGHT_ARM) por UART, PCB propia y batería LiPo 3S.',

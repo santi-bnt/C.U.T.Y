@@ -15,6 +15,7 @@ import { bi } from "../data/project";
 import { useLocale } from "../state/Locale";
 import { reply, type Lang, type Reply } from "../twin/brain";
 import { askGemini, type Turn } from "../twin/gemini";
+import { askOllama } from "../twin/ollama";
 import {
   TwinController,
   type LogLine,
@@ -314,18 +315,22 @@ export default function DigitalTwin() {
         window.setTimeout(() => respond(answer), 450 + Math.random() * 300);
         return;
       }
-      askGemini(key, history.current, text, replyLang.current)
+      const note = (message: string) => controller.info(`[AI] ${message}`);
+      const ask = /^ollama/i.test(key)
+        ? askOllama(key, history.current, text, replyLang.current, note)
+        : askGemini(key, history.current, text, replyLang.current);
+      ask
         .then((fromGemini) => {
           history.current = [
             ...history.current,
             { role: "user" as const, text },
             { role: "model" as const, text: fromGemini.text },
           ].slice(-12);
-          controller.info("[GEMINI] reply received");
+          controller.info(`[AI] ${fromGemini.id} reply received`);
           respond(fromGemini);
         })
         .catch((error: Error) => {
-          controller.info(`[GEMINI] ${error.message} · local reply`);
+          controller.info(`[AI] ${error.message} · local reply`);
           respond(answer);
         });
     },
@@ -614,19 +619,21 @@ export default function DigitalTwin() {
             <label className="twin-key">
               <span>
                 {geminiKey
-                  ? t(bi("Gemini on", "Gemini activo"))
+                  ? /^ollama/i.test(geminiKey)
+                    ? t(bi("Ollama on", "Ollama activo"))
+                    : t(bi("Gemini on", "Gemini activo"))
                   : t(
                       bi(
-                        "Gemini API key (optional)",
-                        "Clave de Gemini (opcional)",
+                        "Gemini key or “ollama”",
+                        "Clave de Gemini u «ollama»",
                       ),
                     )}
               </span>
               <input
-                type="password"
+                type={/^ollama/i.test(geminiKey) ? "text" : "password"}
                 value={geminiKey}
                 onChange={(event) => setGeminiKey(event.target.value)}
-                placeholder="AIza…"
+                placeholder="AIza… / ollama:llama3.2"
                 autoComplete="off"
                 spellCheck={false}
               />
