@@ -224,7 +224,7 @@ Robotics Engineering, Tecnológico de Monterrey, Campus Guadalajara, 2026. Contr
 
 ## AI disclosure
 
-The project website in `web/` (layout, copy, the build-guide section, the diagrams and the 3D digital twin) was written with substantial help from an AI coding assistant (Claude, by Anthropic). The team directed the work, reviewed every change, ran the lint, unit and browser tests, and applied and published each update. The robot's hardware, firmware and Raspberry Pi software are the team's own work; AI was used there only for occasional review and documentation help. The digital twin on the site can also answer with Gemini or a local Ollama model, but only when a visitor enters their own key or runs Ollama on their own computer.
+The project website ( Cuty.mx ) in `web/` (layout, copy, the build-guide section, the diagrams and the 3D digital twin) was written with substantial help from an AI coding assistant (Claude, by Anthropic). The team directed the work, reviewed every change, ran the lint, unit and browser tests, and applied and published each update. The robot's hardware, firmware and Raspberry Pi software are the team's own work; AI was used there only for occasional review and documentation help. The digital twin on the site can also answer with Gemini or a local Ollama model, but only when a visitor enters their own key or runs Ollama on their own computer.
 
 ## Acknowledgements
 
