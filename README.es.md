@@ -222,6 +222,10 @@ La versión fija está construida: cuerpo impreso, placa base ensamblada, softwa
 
 Ingeniería en Robótica, Tecnológico de Monterrey, Campus Guadalajara, 2026. Las contribuciones son bienvenidas; ver [CONTRIBUTING](CONTRIBUTING.md).
 
+## Uso de IA
+
+La página web del proyecto en `web/` (diseño, textos, la sección de la guía de armado, los diagramas y el gemelo digital 3D) se escribió con ayuda sustancial de un asistente de programación con IA (Claude, de Anthropic). El equipo dirigió el trabajo, revisó cada cambio, corrió las pruebas de lint, unitarias y de navegador, y aplicó y publicó cada actualización. El hardware, el firmware y el software de la Raspberry Pi del robot son trabajo propio del equipo; ahí la IA solo se usó para revisiones puntuales y apoyo con la documentación. El gemelo digital del sitio también puede responder con Gemini o con un modelo local de Ollama, pero solo si quien lo visita escribe su propia clave o tiene Ollama en su computadora.
+
 ## Agradecimientos
 
 Hecho con [FreeRTOS](https://www.freertos.org/), STM32Cube HAL, [KiCad](https://www.kicad.org/), [CadQuery](https://cadquery.readthedocs.io/), [OpenCV](https://opencv.org/) (YuNet), la [API de Gemini](https://ai.google.dev/), [React Three Fiber](https://r3f.docs.pmnd.rs/) y [Three.js](https://threejs.org/).
