@@ -29,5 +29,7 @@ test("digital twin answers and drives the simulated robot state", async ({
     "[CUTY] STATE -> SPEAKING",
   );
   const nav = page.getByRole("navigation", { name: "Main navigation" });
+  const menuToggle = page.getByRole("button", { name: "Toggle navigation" });
+  if (await menuToggle.isVisible()) await menuToggle.click();
   await expect(nav.locator('a[href="#digital-twin"]')).toHaveCount(1);
 });

@@ -203,7 +203,9 @@ test("motion section explains architecture, tasks and safe local simulation", as
   );
 
   await section.locator(".mc-future summary").click();
-  await expect(section.locator(".mc-future-content")).toContainText("IMUTask");
+  await expect(section.locator(".mc-future-content")).toContainText(
+    "IMU diagnostics",
+  );
   await expect(section.locator(".mc-future-content")).toContainText(
     "not implemented",
   );

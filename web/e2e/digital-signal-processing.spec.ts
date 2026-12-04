@@ -85,19 +85,24 @@ test("DSP controls update the selected FIR and real plotted data", async ({ page
   expect(keyboardFiltered).not.toBe(initialFiltered);
   expect(keyboardSpectrum).not.toBe(initialSpectrum);
 
-  const sliderBox = await slider.boundingBox();
-  expect(sliderBox).not.toBeNull();
-  if (sliderBox) {
-    const currentValue = Number(await slider.inputValue());
-    const min = Number(await slider.getAttribute("min"));
-    const max = Number(await slider.getAttribute("max"));
-    const thumbInset = 8;
-    const thumbTravel = sliderBox.width - thumbInset * 2;
-    const currentThumbX = sliderBox.x + thumbInset + ((currentValue - min) / (max - min)) * thumbTravel;
-    await page.mouse.move(currentThumbX, sliderBox.y + sliderBox.height / 2);
-    await page.mouse.down();
-    await page.mouse.move(sliderBox.x + thumbInset + thumbTravel * 0.82, sliderBox.y + sliderBox.height / 2, { steps: 8 });
-    await page.mouse.up();
+  if (info.project.name === "mobile") {
+    // Playwright's emulated iPhone range input does not receive mouse drag events.
+    await slider.press("ArrowRight");
+  } else {
+    const sliderBox = await slider.boundingBox();
+    expect(sliderBox).not.toBeNull();
+    if (sliderBox) {
+      const currentValue = Number(await slider.inputValue());
+      const min = Number(await slider.getAttribute("min"));
+      const max = Number(await slider.getAttribute("max"));
+      const thumbInset = 8;
+      const thumbTravel = sliderBox.width - thumbInset * 2;
+      const currentThumbX = sliderBox.x + thumbInset + ((currentValue - min) / (max - min)) * thumbTravel;
+      await page.mouse.move(currentThumbX, sliderBox.y + sliderBox.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(sliderBox.x + thumbInset + thumbTravel * 0.82, sliderBox.y + sliderBox.height / 2, { steps: 8 });
+      await page.mouse.up();
+    }
   }
   await expect.poll(() => slider.getAttribute("aria-valuetext")).not.toBe("1050 Hz");
   const mouseInput = await timePlot.locator("path.dsp-original").getAttribute("d");
