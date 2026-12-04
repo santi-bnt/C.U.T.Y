@@ -83,7 +83,7 @@ void cuty_control_tick(CutyController *c, uint32_t now, float dt) {
             a->filtered_target = bounded(filtered, l.minimum, l.maximum);
         }
         float goal = (i == CUTY_HEAD_PAN && c->head_pan_fir_enabled) ? a->filtered_target : a->target;
-        /* Filtro amortiguado en unidades normalizadas; dt está en segundos y no hay realimentación ni PID de IMU. */
+        /* La referencia filtrada se sigue en unidades normalizadas; dt está en segundos. */
         float acc=bounded(4*(goal-a->commanded)-4*a->velocity,-l.max_acceleration,l.max_acceleration);
         float v=bounded(a->velocity+acc*dt,-l.max_velocity,l.max_velocity);
         float p=a->commanded+v*dt;

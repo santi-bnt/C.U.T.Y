@@ -498,7 +498,7 @@ export default function MotionControl() {
           </summary>
           <div className="mc-future-content">
             <strong>
-              IMUTask · {t(bi("not implemented", "no implementada"))}
+              {t(bi("IMU diagnostics · not implemented", "Diagnóstico IMU · no implementado"))}
             </strong>
             <p>
               {t(motionTasks.find((item) => item.id === "imu")!.responsibility)}

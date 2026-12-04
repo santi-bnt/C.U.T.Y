@@ -238,8 +238,8 @@ export const milestones: { stage: Stage; title: Copy; items: Copy[] }[] = [
     title: bi("The next frontier.", "Lo que sigue."),
     items: [
       bi(
-        "IMU and body control in a future mechanical revision",
-        "IMU y control del cuerpo en una revisión mecánica futura",
+        "Optional IMU diagnostics for future telemetry; body control is outside the fixed-base design",
+        "Diagnóstico IMU opcional para telemetría futura; el control del cuerpo queda fuera del diseño de base fija",
       ),
       bi(
         "Live telemetry and connected dashboard",

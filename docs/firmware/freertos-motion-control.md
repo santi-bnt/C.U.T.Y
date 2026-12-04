@@ -147,7 +147,7 @@ is used; it assumes polling within the 32-bit millisecond wrap interval.
 
 The initial filter applies a damped acceleration command in normalized units, clamps
 acceleration and velocity and checks each predicted position against configured bounds.
-It is not a calibrated robot trajectory planner, jerk-limited trajectory or IMU PID.
+It is not a calibrated robot trajectory planner or a jerk-limited trajectory.
 If bounds cannot be maintained the core faults rather than sending an out-of-range
 position. Fault/disarm freeze the command immediately; normal trajectory acceleration
 limits do not apply to that logical emergency stop. A physical servo may still move

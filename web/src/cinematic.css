@@ -612,6 +612,29 @@ p {
   color: var(--orange-on-dark);
   margin-right: 12px;
 }
+.real-robot-photo {
+  position: absolute;
+  z-index: 2;
+  right: var(--gutter);
+  top: 50%;
+  width: min(34vw, 470px);
+  margin: 0;
+  transform: translateY(-50%);
+}
+.real-robot-photo img {
+  display: block;
+  width: 100%;
+  max-height: 72svh;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.real-robot-photo figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font: 10px "Courier New", monospace;
+  letter-spacing: 0.1em;
+}
 .offline-label {
   display: flex;
   align-items: center;
@@ -1689,6 +1712,18 @@ summary::-webkit-details-marker {
     width: 100%;
     max-width: 610px;
     margin-inline: 0 !important;
+  }
+  .real-robot-photo {
+    top: 9svh;
+    right: var(--gutter);
+    width: min(42vw, 260px);
+    transform: none;
+  }
+  .real-robot-photo img {
+    max-height: 48svh;
+  }
+  .real-robot-photo figcaption {
+    font-size: 8px;
   }
   .chapter-index {
     top: 30px;

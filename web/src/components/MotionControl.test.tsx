@@ -53,7 +53,7 @@ describe("FreeRTOS motion section", () => {
     expect(taskCards.getByRole("button", { name: /UartTxTask/ })).toBeTruthy();
 
     fireEvent.click(screen.getByText("Future extensions"));
-    expect(screen.getByText(/IMUTask · not implemented/)).toBeTruthy();
+    expect(screen.getByText(/IMU diagnostics · not implemented/)).toBeTruthy();
   });
 
   it("steps through the eight-stage flow and latches the illustrative heartbeat fault", () => {

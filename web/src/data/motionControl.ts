@@ -207,22 +207,22 @@ export const motionTasks: MotionTask[] = [
   },
   {
     id: "imu",
-    name: "IMUTask",
+    name: "IMU diagnostics",
     priority: "TBD",
     condition: bi("Future · sensor-dependent", "Futura · depende del sensor"),
     summary: bi(
-      "A calibrated sensor interface reserved for a future extension.",
-      "Interfaz para sensor calibrado reservada para una extensión futura.",
+      "An optional sensor diagnostics interface, kept outside motion control.",
+      "Interfaz opcional para diagnóstico de sensores, separada del control de movimiento.",
     ),
     implementation: bi("Not implemented", "No implementada"),
     activation: bi("Future; sensor-dependent", "Futura; depende del sensor"),
     responsibility: bi(
-      "Reserve a timestamped, calibrated sensor interface. No IMU PID until sensor, axes and mechanics are defined.",
-      "Reservar una interfaz de sensor con timestamp y calibración. Sin PID IMU hasta definir sensor, ejes y mecánica.",
+      "Reserve timestamped sensor measurements for future telemetry; do not feed actuator targets or motion feedback.",
+      "Reservar mediciones de sensores con timestamp para telemetría futura; no alimentar objetivos ni realimentación de actuadores.",
     ),
     io: bi(
-      "Future sensor → calibrated sample",
-      "Sensor futuro → muestra calibrada",
+      "Future sensor → diagnostic telemetry",
+      "Sensor futuro → telemetría de diagnóstico",
     ),
     resources: bi(
       "Planned only; no task allocated",

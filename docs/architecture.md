@@ -10,7 +10,7 @@ The [Black Pill firmware](../stm32/blackpill_uart/README.md), Raspberry UART own
 | High-level behavior | Raspberry Pi 5 | allowlisted behavior requests named-joint goals through the motion gate |
 | UART bridge and telemetry server | Raspberry Pi 5 | sole UART owner, V2 commands/ACKs, reconnect without rearming, optional read-only local status API |
 | PWM, servos, physical movement | STM32F401 Black Pill | FreeRTOS trajectories and three calibrated PWM channels in profile builds |
-| IMU, body PID | STM32F401 Black Pill | not active; fixed-base robot has no configured IMU loop |
+| Optional sensor diagnostics | STM32F401 Black Pill | future timestamped telemetry only; no IMU feedback or body control in the fixed-base design |
 | Dashboard and digital twin | Web | local visualization; status API is not connected by default |
 | Mechanical sources | CAD | native SolidWorks files |
 | PCB sources | Electronics | native KiCad files |
@@ -22,7 +22,7 @@ Camera → detector → tracker → normalized X/Y target.
 - Face consumes it for pupil rendering.
 - Optional head following consumes the same target through a bounded PID → local Unix socket → sole UART owner → V2 → STM32. Physical following requires explicit opt-in, a confirmed profile, a live DISARMED link and a manual touchscreen action to arm.
 - Voice/behavior requests pass through an explicit action allowlist and the shared motion gate/executor → UART → STM32. Simulation is the default and does not open UART.
-- Future IMU data may feed diagnostics after sensor selection and calibration. Body PID is outside the current fixed-base three-joint configuration.
+- Future IMU data may feed diagnostics after sensor selection and calibration; it does not feed the three-joint actuator control path.
 - Raspberry audio and LLM → expression + lip-sync level over local UDP → face.
 - Raspberry can aggregate subsystem and STM32 status for read-only web observation.
 
@@ -36,7 +36,7 @@ Hardware observations: ReSpeaker capture/playback and Gemini replies were tested
 
 PCB design: [carrier v1.1](../hardware/electronics/kicad/cuty_carrier/README.md) includes native KiCad sources, Gerbers, BOM and schematic exports for Pi 5, STM32F401 Black Pill, Display-G, ReSpeaker and five servo connectors. Fabrication, assembly and electrical validation of the carrier remain pending.
 
-Implemented in software: consent-based local face templates and unknown-safe matching, plus on-demand still-image description through the existing Gemini key/session voice path. SFace model installation, threshold calibration, dashboard connection to live telemetry and physical integration tests remain pending; see [vision privacy/setup](raspberry/face-vision.md). Planned: local LLM fallback, standalone STT/TTS, persistent memory/behavior and IMU/body control.
+Implemented in software: consent-based local face templates and unknown-safe matching, plus on-demand still-image description through the existing Gemini key/session voice path. SFace model installation, threshold calibration, dashboard connection to live telemetry and physical integration tests remain pending; see [vision privacy/setup](raspberry/face-vision.md). Planned: local LLM fallback, standalone STT/TTS, persistent memory/behavior and optional IMU diagnostics after sensor selection.
 
 Python TODO modules and C/H comment templates define locations only; they are not functional interfaces. Existing dependencies and provider selection are preserved. The [migration inventory](history/reorganization.md) explains compatibility and untouched local files.
 

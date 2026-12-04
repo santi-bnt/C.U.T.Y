@@ -342,6 +342,22 @@ function Portfolio() {
               )}
             </span>
           </div>
+          <figure className="real-robot-photo">
+            <img
+              src="/assembly/cuty-real.png"
+              alt={t(
+                bi(
+                  "The real C.U.T.Y. robot assembled on a desk",
+                  "C.U.T.Y. real ensamblado sobre un escritorio",
+                ),
+              )}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              {t(bi("THE REAL C.U.T.Y. / ASSEMBLED", "C.U.T.Y. REAL / ENSAMBLADO"))}
+            </figcaption>
+          </figure>
           <a className="text-link" href="#intelligence">
             {t(bi("Meet its expressions", "Conoce sus expresiones"))}
             <ArrowUpRight size={16} />

@@ -4,6 +4,17 @@ from unittest.mock import Mock, patch
 from cuty.hardware import servo_bench
 
 
+class FakeClock:
+    def __init__(self):
+        self.now = 0.0
+
+    def monotonic(self):
+        return self.now
+
+    def sleep(self, duration):
+        self.now += duration
+
+
 class ServoBenchTests(unittest.TestCase):
     def test_heartbeat_ack_in_fault_stops_test(self):
         bridge = Mock()
@@ -13,9 +24,11 @@ class ServoBenchTests(unittest.TestCase):
             "V2,ACK,5,OK,ACTIVE", "V2,ACK,6,OK,ACTIVE",
             "V2,ACK,7,OK,FAULT",
         ]
-        with patch.object(servo_bench.time, "monotonic", return_value=0):
+        clock = FakeClock()
+        with patch.object(servo_bench.time, "monotonic", side_effect=clock.monotonic), \
+                patch.object(servo_bench.time, "sleep", side_effect=clock.sleep):
             with self.assertRaisesRegex(RuntimeError, "ACTIVE"):
-                servo_bench.run_test(bridge, 1, 1000, 3)
+                servo_bench.run_test(bridge, 1, 1000, 3, center_seconds=0.2)
 
     def test_fault_recovery_and_single_session_with_heartbeat(self):
         bridge = Mock()
@@ -24,13 +37,17 @@ class ServoBenchTests(unittest.TestCase):
             "V2,ACK,3,OK,DISARMED", "V2,ACK,4,OK,DISARMED",
             "V2,ACK,5,OK,READY", "V2,ACK,6,OK,ACTIVE",
             "V2,ACK,7,OK,ACTIVE", "V2,ACK,8,OK,ACTIVE",
+            "V2,ACK,9,OK,ACTIVE", "V2,ACK,10,OK,ACTIVE",
+            "V2,ACK,11,OK,ACTIVE",
         ]
-        with patch.object(servo_bench.time, "monotonic", side_effect=[0, 0, 4]), \
-                patch.object(servo_bench.time, "sleep"):
-            servo_bench.run_test(bridge, 2, -1000, 3)
+        clock = FakeClock()
+        with patch.object(servo_bench.time, "monotonic", side_effect=clock.monotonic), \
+                patch.object(servo_bench.time, "sleep", side_effect=clock.sleep):
+            servo_bench.run_test(bridge, 2, -1000, 0.2, center_seconds=0.2)
         self.assertEqual([call.args[0] for call in bridge.exchange.call_args_list], [
             b"V2,HB\n", b"V2,RESET\n", b"V2,DISARM\n", b"V2,HB\n",
-            b"V2,ARM\n", b"V2,START\n", b"V2,TARGET,LEFT_ARM,-1000\n", b"V2,HB\n",
+            b"V2,ARM\n", b"V2,START\n", b"V2,HB\n", b"V2,HB\n",
+            b"V2,TARGET,LEFT_ARM,-1000\n", b"V2,HB\n", b"V2,HB\n",
         ])
 
     def test_nack_stops_before_start_and_main_closes_bridge(self):

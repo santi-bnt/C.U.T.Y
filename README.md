@@ -35,6 +35,10 @@
   <img src="hardware/cad/carcasa_v17_fija/renders/espalda_34.png" width="32%" alt="C.U.T.Y, back three-quarter view">
 </p>
 
+<p align="center">
+  <img src="web/public/assembly/cuty-real.png" width="44%" alt="The real C.U.T.Y robot assembled on a desk">
+</p>
+
 ## Overview
 
 C.U.T.Y (*Companion Unit That Yaps*) is a 31.6 cm desk robot built as a Robotics Engineering project at Tecnológico de Monterrey, Campus Guadalajara. You talk to it and it answers out loud, its animated eyes follow you through a camera, and it turns its head and waves its arms. Everything is in this repository: the Python software for the Raspberry Pi, the FreeRTOS firmware for the STM32, the carrier PCB, the 3D-printable enclosure, an interactive website and step-by-step guides to build it.
