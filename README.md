@@ -209,7 +209,7 @@ C.U.T.Y/
 
 | Suite | Command | Checks |
 | --- | --- | --- |
-| Raspberry Pi software | `cd raspberry && python -m pytest -q` | 327 tests: conversation, face, vision, motion gate, UART bridge, calibration, music |
+| Raspberry Pi software | `cd raspberry && python -m pytest -q` | 328 passing tests (2 skipped on this host): conversation, face, vision, motion gate, UART bridge, calibration, music |
 | Firmware on the host | `python stm32/tests/run_host_tests.py` | Parser, trajectories, safety, calibration and the RTOS adapter |
 | Firmware for the MCU | `python stm32/blackpill_uart/build.py` | Full ARM build of the Black Pill image |
 | Website | `cd web && npm run lint && npm test && npm run build` | Lint, unit tests (including PCB data integrity) and production build |
@@ -228,7 +228,7 @@ Robotics Engineering, Tecnológico de Monterrey, Campus Guadalajara, 2026. Contr
 
 ## AI disclosure
 
-The project website ( Cuty.mx ) in `web/` (layout, copy, the build-guide section, the diagrams and the 3D digital twin) was written with substantial help from an AI coding assistant (Claude, by Anthropic). The team directed the work, reviewed every change, ran the lint, unit and browser tests, and applied and published each update. The robot's hardware, firmware and Raspberry Pi software are the team's own work; AI was used there only for occasional review and documentation help. The digital twin on the site can also answer with Gemini or a local Ollama model, but only when a visitor enters their own key or runs Ollama on their own computer.
+The project website in `web/` was developed with substantial help from Claude (Anthropic); the team directed and reviewed the work. The robot's hardware, firmware and Raspberry Pi software are the team's work, with AI used there only for occasional review and documentation help.
 
 ## Acknowledgements
 

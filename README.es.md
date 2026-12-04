@@ -209,7 +209,7 @@ C.U.T.Y/
 
 | Conjunto | Comando | Qué revisa |
 | --- | --- | --- |
-| Software de la Raspberry | `cd raspberry && python -m pytest -q` | 327 pruebas: conversación, cara, visión, compuerta de movimiento, puente UART, calibración, música |
+| Software de la Raspberry | `cd raspberry && python -m pytest -q` | 328 pruebas aprobadas (2 omitidas en este equipo): conversación, cara, visión, compuerta de movimiento, puente UART, calibración, música |
 | Firmware en la computadora | `python stm32/tests/run_host_tests.py` | Parser, trayectorias, seguridad, calibración y el adaptador del RTOS |
 | Firmware para el MCU | `python stm32/blackpill_uart/build.py` | Build ARM completo de la imagen de la Black Pill |
 | Web | `cd web && npm run lint && npm test && npm run build` | Lint, pruebas unitarias (incluida la integridad de los datos de la placa) y build de producción |
@@ -228,7 +228,7 @@ Ingeniería en Robótica, Tecnológico de Monterrey, Campus Guadalajara, 2026. L
 
 ## Uso de IA
 
-La página web del proyecto en `web/` (diseño, textos, la sección de la guía de armado, los diagramas y el gemelo digital 3D) se escribió con ayuda sustancial de un asistente de programación con IA (Claude, de Anthropic). El equipo dirigió el trabajo, revisó cada cambio, corrió las pruebas de lint, unitarias y de navegador, y aplicó y publicó cada actualización. El hardware, el firmware y el software de la Raspberry Pi del robot son trabajo propio del equipo; ahí la IA solo se usó para revisiones puntuales y apoyo con la documentación. El gemelo digital del sitio también puede responder con Gemini o con un modelo local de Ollama, pero solo si quien lo visita escribe su propia clave o tiene Ollama en su computadora.
+La página web del proyecto en `web/` se desarrolló con ayuda sustancial de Claude (Anthropic); el equipo dirigió y revisó el trabajo. El hardware, el firmware y el software de la Raspberry Pi son trabajo del equipo; allí la IA solo se usó para revisiones puntuales y apoyo con la documentación.
 
 ## Agradecimientos
 

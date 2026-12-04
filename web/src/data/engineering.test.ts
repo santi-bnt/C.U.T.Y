@@ -6,10 +6,17 @@ import { carrier, connectionRows, matchesFilter, netKind } from "./engineering";
 describe("engineering source integrity", () => {
   it("matches the native PCB/netlist and unmodified downloadable project files", () => {
     const root = "../hardware/electronics/kicad/cuty_carrier/";
-    const hash = (path: string) =>
-      createHash("sha256").update(readFileSync(path)).digest("hex");
-    expect(hash(`${root}cuty_carrier.kicad_pcb`)).toBe(carrier.pcbSha256);
-    expect(hash(`${root}scripts/netlist.py`)).toBe(carrier.netlistSha256);
+    const hash = (path: string, normalizeText = false) => {
+      const content = readFileSync(path);
+      const stableContent = normalizeText
+        ? Buffer.from(content.toString("utf8").replace(/\r\n/g, "\n"))
+        : content;
+      return createHash("sha256").update(stableContent).digest("hex");
+    };
+    // KiCad/Python sources are text; normalize checkout line endings so the
+    // integrity check matches the committed bytes on Windows and Linux.
+    expect(hash(`${root}cuty_carrier.kicad_pcb`, true)).toBe(carrier.pcbSha256);
+    expect(hash(`${root}scripts/netlist.py`, true)).toBe(carrier.netlistSha256);
     for (const [source, target] of [
       ["cuty_carrier.kicad_pcb", "carrier.kicad_pcb"],
       ["cuty_carrier.kicad_sch", "carrier.kicad_sch"],

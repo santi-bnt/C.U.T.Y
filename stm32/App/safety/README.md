@@ -1,7 +1,15 @@
 # STM32 Safety
 
-Future real-time enforcement of calibrated position/speed limits, command timeout policy, invalid input handling, startup neutral behavior, and sensor/actuator fault behavior.
+The portable control path enforces DISARMED/READY/ACTIVE/FAULT transitions, heartbeat
+expiry and latched fault recovery. The command/controller layers reject invalid or
+out-of-range goals; the trajectory controller bounds position, velocity and
+acceleration. The default firmware build leaves PWM callbacks disabled, and physical
+output requires the separate profile build plus explicit ARM/START.
 
-All physical movement must pass STM32 safety checks. Sleep/wake or connection loss must not bypass limits. Actual safe states, thresholds, power interlocks, and recovery rules are TBD and require hardware review.
+All physical movement must pass STM32 safety checks. Sleep/wake or connection loss
+must not bypass limits. The board-level electrical interlock and power-cut behavior
+are not implemented here and require hardware review.
 
-Portable DISARMED/READY/ACTIVE/FAULT, heartbeat and fault-policy logic now exist. They are not validated physical safety: interlocks, task-liveness watchdog and mechanical fault policy remain pending. See [states, risks and testing](../../../docs/firmware/freertos-motion-control.md).
+These software checks do not establish physical safety. Interlocks, task-liveness
+watchdog validation and mechanical fault policy remain pending. See
+[states, risks and testing](../../../docs/firmware/freertos-motion-control.md).
