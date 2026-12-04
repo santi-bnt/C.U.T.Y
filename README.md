@@ -53,9 +53,9 @@ C.U.T.Y (*Companion Unit That Yaps*) is a 31.6 cm desk robot built as a Robotics
 | **Stays safe** | Motion is opt-in and gated: heartbeat timeout, explicit ARM/START, per-axis limits from a calibration profile, and two physical switches. |
 
 <p align="center">
-  <a href="media/initial-tests/initial_test1.mp4"><img src="media/initial-tests/thumb-menu.jpg" width="180" alt="Video: touchscreen menu"></a>
+  <a href="https://drive.google.com/file/d/18wS_ljNYKt5sPT36ad47nEqohMF8MrIP/view?usp=sharing"><img src="media/initial-tests/thumb-menu.jpg" width="180" alt="Video: touchscreen menu"></a>
   &nbsp;
-  <a href="media/initial-tests/initial_test2.mp4"><img src="media/initial-tests/thumb-face.jpg" width="180" alt="Video: animated face"></a>
+  <a href="https://drive.google.com/file/d/18gS6-x06Or9xOns-f3th8akWCQ4lYdX0/view?usp=sharing"><img src="media/initial-tests/thumb-face.jpg" width="180" alt="Video: animated face"></a>
   <br><sub>First tests on the Raspberry Pi: touchscreen menu and animated face. More in <a href="media/README.md">media/</a>.</sub>
 </p>
 
