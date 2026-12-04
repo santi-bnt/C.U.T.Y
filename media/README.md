@@ -1,5 +1,10 @@
 # Media
 
+## Project Demos
+
+- [Watch Demo 1 — Google Drive](https://drive.google.com/file/d/18gS6-x06Or9xOns-f3th8akWCQ4lYdX0/view?usp=sharing)
+- [Watch Demo 2 — Google Drive](https://drive.google.com/file/d/18wS_ljNYKt5sPT36ad47nEqohMF8MrIP/view?usp=sharing)
+
 ## First tests on the Raspberry Pi (November 2026)
 
 | | Video | What it shows |
