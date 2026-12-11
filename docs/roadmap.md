@@ -1,71 +1,38 @@
-# Roadmap
+# Roadmap and project status
 
-Status reviewed on 2026-11-24. Checked implementation items mean code or design files exist; they do not certify hardware reliability or electrical safety. Physical checks are listed separately. Current targets are Raspberry Pi 5 and STM32F401 Black Pill.
+Status reviewed on 2026-12-11. **Completed — Integrated hardware demonstrated.** The team confirms the physical integrated demonstration described below. This is owner-provided confirmation and is not a repository test log. Repository-backed implementation and automated checks are listed separately. Optional characterization and future enhancements are not completion blockers.
 
-## Phase 1 — Brain
+## Completed implementation
 
-- [x] Voice conversation (desktop push-to-talk)
-- [x] Online LLM (Gemini default; OpenAI optional)
-- [x] Gemini hands-free conversation launched from the touchscreen menu
-- [x] Spoken return to the menu, web lookup, session context and expression tools
-- [x] Basic ReSpeaker capture/playback and Gemini replies tested on Raspberry Pi
-- [ ] Sustained Pi runtime validation: listening sensitivity, screen stability, restart/network diagnosis and audio levels
-- [ ] Wake-name interruption while C.U.T.Y is speaking
-- [ ] Local LLM fallback
+- Raspberry Pi 5 Python application for Gemini Live conversation, audio, touchscreen expressions, camera capture, OpenCV YuNet face detection with Haar fallback, target tracking, smoothing and lost-target handling.
+- STM32F401 Black Pill firmware using FreeRTOS/CMSIS-RTOS2, interrupt-driven UART V2, named-axis goals, trajectory limits, heartbeat/fault handling, and profile-gated PWM for HEAD_PAN, LEFT_ARM and RIGHT_ARM.
+- Raspberry-to-STM32 UART bridge, high-level motion gate and optional face-follow adapter. Raspberry vision does not generate PWM.
+- Five-tap FIR filter on the STM32 HEAD_PAN command path. A separate 511-tap microphone band-pass exists on Raspberry Pi and is disabled by default; no speech-recognition improvement is claimed.
+- KiCad carrier-board design package, mechanical CAD/print files, assembly/electrical guides, and the React/Three.js website and digital-twin visualization.
 
-## Phase 2 — Face
+## Team-confirmed physical integration
 
-- [x] Eyes and pupil rendering (`face/eyes.py`, `face/renderer.py`)
-- [x] Blink and idle animation (`face/animations.py`)
-- [x] Mouth rendering (`face/mouth.py`)
-- [x] Expressions integrated with the screen and conversation state
-- [x] Speaking animation / lip sync (`audio/lipsync.py`, `face/link.py`)
-- [ ] Sustained physical display validation and lip-sync latency tuning
+The project team reports that these components were physically tested working together on the assembled robot:
 
-## Phase 3 — Vision
+- Raspberry Pi 5 and STM32F401, communicating over UART.
+- Head, left-arm and right-arm servos.
+- Camera-based face detection/tracking.
+- Gemini Live conversation.
+- Integrated operation of those subsystems.
 
-- [x] Raspberry Pi / USB camera capture adapters (`vision/camera.py`)
-- [x] Face detection with YuNet and Haar fallback (`vision/face_detector.py`)
-- [x] Target selection, smoothing and lost-target handling (`vision/face_tracker.py`)
-- [x] Visual eye tracking connected to the animated face
-- [x] Local consent-based face enrollment/matching and request-only Gemini image descriptions (software; SFace model and Pi validation pending)
-- [ ] End-to-end physical camera/detector/gaze validation (camera startup has been observed)
-- [x] Optional face-follow path through a local socket, the sole UART owner and STM32 goals (software; physical validation pending)
+The repository does not contain a dated, stage-by-stage record for this confirmation. It does not establish a specific runtime duration, current or temperature measurements, electrical-safety certification, or completion of every item in the [19-stage validation procedure](guides/robot-validation.md).
 
-## Phase 4 — STM32F401 Firmware
+## Repository evidence
 
-- [x] Board-specific startup, clock configuration and HAL/CMSIS project for the Black Pill
-- [x] UART V2 protocol, ACK/NACK and Raspberry link implementation (user reports physical link; supervised recheck pending)
-- [x] Three-servo control integration: HEAD_PAN, LEFT_ARM, RIGHT_ARM (profile-gated; per-axis calibration pending)
-- [x] HEAD_PAN low-pass FIR integration into the board FreeRTOS task
-- [ ] Per-axis calibration, profile review and supervised UART/timer/PWM hardware validation
+- Automated checks cover Raspberry Pi software, portable STM32 logic, firmware builds and website checks. Their results validate software/build artifacts, not the physical assembly.
+- The repository contains the implementation and design artifacts linked from [architecture](architecture.md), [firmware motion control](firmware/freertos-motion-control.md), and [hardware](hardware/README.md).
+- Historical test videos show early Raspberry Pi menu and animated-face tests; they are not evidence of the later integrated demonstration.
 
-Portable parsing, trajectory control, safety logic, the CMSIS-RTOS2 adapter and HAL UART/PWM callbacks exist under `stm32/App/`, `stm32/Board/` and `stm32/blackpill_uart/`. Separate normal, manual-calibration, bench and profile-gated physical builds are available. See [implementation boundary and tests](firmware/freertos-motion-control.md). The [19-stage validation guide](guides/robot-validation.md) tracks the remaining physical profile and system checks.
+## Optional follow-up work
 
-## Phase 5 — Electronics and Mechanical Design
+- Record repeatable per-axis neutral/direction/limit calibration and supervised fault-response results if those measurements are needed for a future safety or reliability claim.
+- Add dated duration, current, temperature and restart observations before making endurance claims.
+- Reproduce saved KiCad DRC/ERC checks and record fabrication/electrical measurements if a formal board-validation report is needed.
+- Optional software extensions: compatible local SFace model and consented threshold evaluation, local LLM fallback, standalone STT/TTS, live dashboard telemetry, and IMU diagnostics after sensor selection.
 
-- [x] Carrier PCB v1.1 for Pi 5, STM32F401 Black Pill, Display-G, ReSpeaker and five servo connectors
-- [x] Native KiCad sources, schematic/BOM exports and Gerbers in `hardware/electronics/kicad/cuty_carrier/`
-- [ ] Review the saved DRC report's silkscreen warnings and reproduce checks with KiCad
-- [ ] Fabrication, assembly, power validation and electrical integration
-
-- [x] Fixed pedestal/base and fixed torso CAD variant (`carcasa_v17_fija`, 27 STL)
-- [x] Head PAN and two arm joints represented in the fixed CAD; fit/motion not physically validated
-- [ ] Internal assembly and physical fit validation
-
-## Phase 6 — Dashboard
-
-- [x] Optional read-only Raspberry status API for connection, safety state and commanded targets
-- [ ] Three-axis telemetry
-- [ ] Digital twin
-
-The website contains the fixed CAD reference, FreeRTOS motion explanation and local FIR demonstrations. The static dashboard is not connected to the Raspberry telemetry API or actuators; remote control remains disabled.
-
-## Phase 7 — Recognition validation
-
-- [x] Consent-gated local enrollment flow, embedding-only storage and unknown-safe matching (software)
-- [ ] Install compatible OpenCV-contrib/SFace model on the Pi
-- [ ] Calibrate match threshold/margin with consented samples and non-matches
-- [ ] Validate local voice/camera/display/audio operation and resource use on the robot
-
-Face matching identifies only a voluntarily registered local profile; it does not perform general identity recognition. The current matcher fails closed until YuNet landmarks and a compatible local SFace model are available. Hardware-specific design, protocol review and safety acceptance must precede motion tests.
+These are optional characterization or extensions; they do not change the completed project status or the team's confirmed integrated demonstration.
