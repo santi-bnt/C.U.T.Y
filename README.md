@@ -30,32 +30,32 @@
 </p>
 
 <p align="center">
+  <img src="web/public/assembly/cuty-real.png" width="44%" alt="The real C.U.T.Y robot assembled on a desk">
   <img src="hardware/cad/carcasa_v17_fija/renders/frente_34.png" width="32%" alt="C.U.T.Y, front three-quarter view">
   <img src="hardware/cad/carcasa_v17_fija/renders/rayos_x.png" width="32%" alt="C.U.T.Y, X-ray view showing the electronics">
   <img src="hardware/cad/carcasa_v17_fija/renders/espalda_34.png" width="32%" alt="C.U.T.Y, back three-quarter view">
 </p>
 
 <p align="center">
-  <img src="web/public/assembly/cuty-real.png" width="44%" alt="The real C.U.T.Y robot assembled on a desk">
 </p>
 
 ## Overview
 
-C.U.T.Y (*Companion Unit That Yaps*) is a 31.6 cm desk robot built as a Robotics Engineering project at Tecnológico de Monterrey, Campus Guadalajara. You talk to it and it answers out loud, its animated eyes follow you through a camera, and it turns its head and waves its arms. Everything is in this repository: the Python software for the Raspberry Pi, the FreeRTOS firmware for the STM32, the carrier PCB, the 3D-printable enclosure, an interactive website and step-by-step guides to build it.
+C.U.T.Y — **Companion Unit That Yaps** — is a completed team project from the Robotics Engineering program at Tecnológico de Monterrey, Campus Guadalajara. The team reports a physical integrated demonstration of Raspberry Pi 5 and STM32F401 over UART, all three servos, camera-based face tracking, and Gemini Live conversation working together. This owner-provided confirmation is separate from the repository's automated and written test evidence; the 19-stage guide is a test procedure, not a claim that every stage was recorded as passed.
 
 | Capability | What it does |
 | --- | --- |
-| **Talks** | Hands-free conversation with Gemini Live (OpenAI optional), web lookup, session memory and replies in the language you use. |
+| **Talks** | Hands-free conversation with Gemini Live, web lookup, session context and multilingual replies. An OpenAI Realtime adapter is optional and is not part of the team-confirmed physical demonstration. |
 | **Sees** | Camera face detection (YuNet with Haar fallback), target tracking, and on-request scene descriptions. Optional local face recognition is consent-based. |
 | **Expresses** | Animated eyes, blinking, expressions driven by the conversation, and a mouth that moves with the voice. |
 | **Moves** | Head pan (±90°) and both arms (±120°) on three MG996R servos, with smooth trajectories, gestures and optional head-follow. |
 | **Plays music** | Local music mode controlled by voice. |
-| **Stays safe** | Motion is opt-in and gated: heartbeat timeout, explicit ARM/START, per-axis limits from a calibration profile, and two physical switches. |
+| **Constrains motion** | The firmware implements heartbeat timeout, explicit ARM/START, profile-based limits, fault handling and PWM output gating. These controls are not a claim of certified electrical safety. |
 
 <p align="center">
-  <a href="https://drive.google.com/file/d/18wS_ljNYKt5sPT36ad47nEqohMF8MrIP/view?usp=sharing"><img src="media/initial-tests/thumb-menu.jpg" width="180" alt="Video: touchscreen menu"></a>
+  <a href="https://drive.google.com/file/d/18gS6-x06Or9xOns-f3th8akWCQ4lYdX0/view?usp=sharing"><img src="media/initial-tests/thumb-menu.jpg" width="180" alt="Video: touchscreen menu"></a>
   &nbsp;
-  <a href="https://drive.google.com/file/d/18gS6-x06Or9xOns-f3th8akWCQ4lYdX0/view?usp=sharing"><img src="media/initial-tests/thumb-face.jpg" width="180" alt="Video: animated face"></a>
+  <a href="https://drive.google.com/file/d/18wS_ljNYKt5sPT36ad47nEqohMF8MrIP/view?usp=sharing"><img src="media/initial-tests/thumb-face.jpg" width="180" alt="Video: animated face"></a>
   <br><sub>First tests on the Raspberry Pi: touchscreen menu and animated face. More in <a href="media/README.md">media/</a>.</sub>
 </p>
 
@@ -209,7 +209,7 @@ C.U.T.Y/
 
 | Suite | Command | Checks |
 | --- | --- | --- |
-| Raspberry Pi software | `cd raspberry && python -m pytest -q` | 328 passing tests (2 skipped on this host): conversation, face, vision, motion gate, UART bridge, calibration, music |
+| Raspberry Pi software | `cd raspberry && python -m pytest -q` | Automated tests for conversation, face, vision, motion gate, UART bridge, calibration and music |
 | Firmware on the host | `python stm32/tests/run_host_tests.py` | Parser, trajectories, safety, calibration and the RTOS adapter |
 | Firmware for the MCU | `python stm32/blackpill_uart/build.py` | Full ARM build of the Black Pill image |
 | Website | `cd web && npm run lint && npm test && npm run build` | Lint, unit tests (including PCB data integrity) and production build |
@@ -218,7 +218,7 @@ All four run in [CI](.github/workflows/ci.yml) on every push and pull request. P
 
 ## Project status
 
-The fixed version is built: printed body, assembled carrier board, Raspberry Pi software and STM32 firmware. Item-by-item status, including what was observed on hardware and what remains to validate, is in the [roadmap](docs/roadmap.md).
+**Completed — Integrated hardware demonstrated.** The project team confirms that the Raspberry Pi 5, STM32F401, UART link, three servos, camera face tracking and Gemini Live conversation were demonstrated together on the physical robot. Repository CI and documented checks are listed separately in the [roadmap](docs/roadmap.md). This confirmation does not mark all 19 stages as passed or assert runtime duration, electrical safety measurements, or other unrecorded results. Optional further characterization does not change the project’s completed status.
 
 ## Team
 
@@ -228,7 +228,7 @@ Robotics Engineering, Tecnológico de Monterrey, Campus Guadalajara, 2026. Contr
 
 ## AI disclosure
 
-The project website in `web/` was developed with substantial help from Claude (Anthropic); the team directed and reviewed the work. The robot's hardware, firmware and Raspberry Pi software are the team's work, with AI used there only for occasional review and documentation help.
+The project website received help from AI tools; the team directed and reviewed the work.
 
 ## Acknowledgements
 

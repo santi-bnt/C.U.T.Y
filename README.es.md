@@ -30,18 +30,18 @@
 </p>
 
 <p align="center">
+  <img src="web/public/assembly/cuty-real.png" width="44%" alt="C.U.T.Y real ensamblado sobre un escritorio">
   <img src="hardware/cad/carcasa_v17_fija/renders/frente_34.png" width="32%" alt="C.U.T.Y visto de frente">
   <img src="hardware/cad/carcasa_v17_fija/renders/rayos_x.png" width="32%" alt="C.U.T.Y en rayos X con la electrónica por dentro">
   <img src="hardware/cad/carcasa_v17_fija/renders/espalda_34.png" width="32%" alt="C.U.T.Y visto de atrás">
 </p>
 
 <p align="center">
-  <img src="web/public/assembly/cuty-real.png" width="44%" alt="C.U.T.Y real ensamblado sobre un escritorio">
 </p>
 
 ## Qué es
 
-C.U.T.Y (*Companion Unit That Yaps*) es un robot de escritorio de 31.6 cm, hecho como proyecto de Ingeniería en Robótica en el Tecnológico de Monterrey, Campus Guadalajara. Le hablas y te contesta en voz alta, sus ojos animados te siguen con una cámara, y gira la cabeza y mueve los brazos. Todo está en este repositorio: el software en Python de la Raspberry Pi, el firmware FreeRTOS de la STM32, la placa base, la carcasa imprimible, una página web interactiva y las guías para armarlo paso a paso.
+C.U.T.Y — **Companion Unit That Yaps** — es un proyecto de equipo terminado de Ingeniería en Robótica del Tecnológico de Monterrey, Campus Guadalajara. El equipo confirma una demostración física integrada de Raspberry Pi 5 y STM32F401 por UART, los tres servos, seguimiento facial con cámara y conversación con Gemini Live funcionando juntos. Esta confirmación del propietario se distingue de las pruebas automatizadas y la evidencia escrita del repositorio; la guía de 19 etapas es un procedimiento, no una afirmación de que cada etapa tenga un resultado aprobado registrado.
 
 | Capacidad | Qué hace |
 | --- | --- |
@@ -50,12 +50,12 @@ C.U.T.Y (*Companion Unit That Yaps*) es un robot de escritorio de 31.6 cm, hecho
 | **Expresa** | Ojos animados que parpadean, expresiones que siguen la conversación y una boca que se mueve con la voz. |
 | **Se mueve** | Cabeza (±90°) y los dos brazos (±120°) con tres servos MG996R: trayectorias suaves, gestos y seguimiento de cabeza opcional. |
 | **Pone música** | Modo música local controlado con la voz. |
-| **Es seguro** | El movimiento se habilita a propósito: heartbeat con tiempo límite, ARM/START explícitos, límites por articulación desde un perfil de calibración y dos interruptores físicos. |
+| **Limita el movimiento** | El firmware implementa timeout de heartbeat, ARM/START explícitos, límites por perfil, manejo de fallas y compuerta de salida PWM. Esto no equivale a una certificación de seguridad eléctrica. |
 
 <p align="center">
-  <a href="media/initial-tests/initial_test1.mp4"><img src="media/initial-tests/thumb-menu.jpg" width="180" alt="Video: menú táctil"></a>
+  <a href="https://drive.google.com/file/d/18gS6-x06Or9xOns-f3th8akWCQ4lYdX0/view?usp=sharing"><img src="media/initial-tests/thumb-menu.jpg" width="180" alt="Video: menú táctil"></a>
   &nbsp;
-  <a href="media/initial-tests/initial_test2.mp4"><img src="media/initial-tests/thumb-face.jpg" width="180" alt="Video: cara animada"></a>
+  <a href="https://drive.google.com/file/d/18wS_ljNYKt5sPT36ad47nEqohMF8MrIP/view?usp=sharing"><img src="media/initial-tests/thumb-face.jpg" width="180" alt="Video: cara animada"></a>
   <br><sub>Primeras pruebas en la Raspberry Pi: menú táctil y cara animada. Más en <a href="media/README.md">media/</a>.</sub>
 </p>
 
@@ -209,7 +209,7 @@ C.U.T.Y/
 
 | Conjunto | Comando | Qué revisa |
 | --- | --- | --- |
-| Software de la Raspberry | `cd raspberry && python -m pytest -q` | 328 pruebas aprobadas (2 omitidas en este equipo): conversación, cara, visión, compuerta de movimiento, puente UART, calibración, música |
+| Software de la Raspberry | `cd raspberry && python -m pytest -q` | Pruebas automatizadas de conversación, cara, visión, compuerta de movimiento, puente UART, calibración y música |
 | Firmware en la computadora | `python stm32/tests/run_host_tests.py` | Parser, trayectorias, seguridad, calibración y el adaptador del RTOS |
 | Firmware para el MCU | `python stm32/blackpill_uart/build.py` | Build ARM completo de la imagen de la Black Pill |
 | Web | `cd web && npm run lint && npm test && npm run build` | Lint, pruebas unitarias (incluida la integridad de los datos de la placa) y build de producción |
@@ -218,7 +218,7 @@ Las cuatro corren en [CI](.github/workflows/ci.yml) en cada push y pull request.
 
 ## Estado
 
-La versión fija está construida: cuerpo impreso, placa base ensamblada, software de la Raspberry Pi y firmware de la STM32. El estado punto por punto, con lo observado en el hardware y lo que falta validar, está en el [roadmap](docs/roadmap.md).
+**Completado — Integración física demostrada.** El equipo confirma que Raspberry Pi 5, STM32F401, UART, los tres servos, seguimiento facial con cámara y conversación Gemini Live se demostraron juntos en el robot físico. El CI y las verificaciones documentadas se listan por separado en el [roadmap](docs/roadmap.md). Esta confirmación no marca como aprobadas las 19 etapas ni afirma duración de funcionamiento, mediciones de seguridad eléctrica u otros resultados no registrados. La caracterización adicional es opcional y no cambia el estado terminado.
 
 ## Equipo
 
@@ -228,7 +228,7 @@ Ingeniería en Robótica, Tecnológico de Monterrey, Campus Guadalajara, 2026. L
 
 ## Uso de IA
 
-La página web del proyecto en `web/` se desarrolló con ayuda sustancial de Claude (Anthropic); el equipo dirigió y revisó el trabajo. El hardware, el firmware y el software de la Raspberry Pi son trabajo del equipo; allí la IA solo se usó para revisiones puntuales y apoyo con la documentación.
+La página web del proyecto recibió ayuda de herramientas de inteligencia artificial; el equipo dirigió y revisó el trabajo.
 
 ## Agradecimientos
 
